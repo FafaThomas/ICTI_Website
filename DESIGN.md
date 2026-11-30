@@ -25,7 +25,7 @@ typography:
     lineHeight: 1.2
   headline:
     fontFamily: "Roboto, Arial, sans-serif"
-    fontSize: "1.875rem"
+    fontSize: "2.25rem"
     fontWeight: 700
     lineHeight: 1.2
   title-large:
@@ -175,11 +175,11 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Original, Made Sound"**
+**Creative North Star: "The Original, Refined"** (Phase 3, Concept A, branch `design/concept-a-original-refined`)
 
 This is the company's own look, the one live at icontroltech.com (git commit `44bdaa1` matches the live stylesheet exactly), kept recognisable and rebuilt properly underneath. A gray-washed photo slideshow opens the page with the tagline and a navy "Get in touch" button. Below it the page is white, with the diagonal orange ribbon fixed behind everything as you scroll. Each section opens with a centred heading and its small black icon: Our Products, Our Services, About Us, Our Partners, Our Clients/Projects, Contact Us. Products are a carousel of light cards with big black arrows, services a grid of white cards, partners a grid of logos with captions, and clients a slow logo marquee.
 
-The owner's direction (30 November 2026): "I don't want to move away too much from the original design." So visible change stays small, and the work goes into what visitors don't see: accessibility, keyboard paths, contrast, speed, image weight, a secure form handler. A short "Engineer's Catalogue" redesign (navy bands, left-aligned headings with orange rules, a registry of credentials, a client grid) was retired for this reason. Three of its parts stay because the owner chose them: the desktop menu links, the hero facts row, and the Contact section.
+The owner's direction (30 November 2026): "I don't want to move away too much from the original design." So visible change stays small, and the work goes into what visitors don't see: accessibility, keyboard paths, contrast, speed, image weight, a secure form handler. Concept A keeps every element a returning visitor recognises and makes them consistent: one interface orange (Orange Strong; the bright orange survives only in the ribbon image), one drawn icon style, one type and spacing scale, and two radii with a rule. A short "Engineer's Catalogue" redesign (navy bands, left-aligned headings with orange rules, a registry of credentials, a client grid) was retired for this reason. Three of its parts stay because the owner chose them: the desktop menu links, the hero facts row, and the Contact section.
 
 **Key Characteristics:**
 - A white page over the fixed orange ribbon on landscape screens; plain white on portrait screens, as the original showed on phones.
@@ -230,7 +230,7 @@ The original palette: navy and orange on white, with a charcoal gray for the pho
 
 ### Hierarchy
 - **Display** (700, clamp(1.9rem, 3.6vw, 3.125rem), 1.2): the hero tagline. On phones clamp(1.6rem, 7vw, 2.1rem).
-- **Headline** (700, 1.875rem, 1.2; 1.75rem on phones): the centred section headings ("Our Products").
+- **Headline** (700, 2.25rem / 36px, 1.2; 1.875rem / 30px on phones): the centred section headings ("Our Products"), raised from 30px so sections read as chapters on a long page.
 - **Title Large** (700, clamp(1.25rem, 2.5vw, 1.625rem), 1.3): the family name at the top of a product popup.
 - **Title Service** (700, clamp(1.25rem, 1.7vw, 1.5rem), 1.35): service card titles.
 - **Title** (700, 1.125rem, 1.35): product card titles. Product names inside a popup use 1rem.
@@ -250,11 +250,11 @@ The original palette: navy and orange on white, with a charcoal gray for the pho
 
 - **Order (the original's):** Hero → scroll chevron → Our Products → Our Services → About Us → Our Partners → Our Clients/Projects → Contact Us → Footer.
 - **Widths:** text containers max 1300px; the product carousel and service grid max 1400px; the client marquee runs edge to edge. Side gutters 5%, 16px at 768px and below.
-- **Sections:** vertical padding clamp(56px, 7vw, 100px). The heading block is centred, 36px above its content (24px on phones). A 56px scroll margin keeps anchor jumps clear of the fixed bar.
+- **Sections:** padding clamp(56px, 7vw, 100px) above, clamp(40px, 5vw, 72px) below (the cards already add space). Spacing scale: 4, 8, 12, 16, 20, 24, 32, 40, 56, 72, 100px (`--space-1` … `--space-11`). The heading block is centred, 36px above its content (24px on phones). A 56px scroll margin keeps anchor jumps clear of the fixed bar.
 - **Hero:** at least 88% of the screen height. The text column (max 720px) sits on the left; on phones it anchors to the bottom. The black scroll chevron sits on the white page just below the hero.
 - **Products:** one row of cards that scrolls sideways, with an arrow each side: four cards in view from 1200px, three from 901px, two from 601px, one on phones (arrows still either side).
 - **Services:** an auto-fill grid (280px minimum, 20px gap): four columns at full width. At 600px and below, compact cards in one column: a 96px photo on the left, title, description and Inquire on the right, 12px apart (the Services section went from 2,492px to 1,905px tall at 390px wide).
-- **About:** text beside the hexagon collage; stacked below 900px with the collage centred.
+- **About:** text beside the hexagon collage, shown in neutral graphite (grayscale) instead of the original violet tint; stacked below 900px with the collage centred.
 - **Partners:** four columns. Schneider Electric's logo, EcoXpert and Certified Alliance in row one, Nidec, Danfoss and Narada in row two, and the certification badges spanning both rows on the right. Two columns below 900px.
 - **Clients:** the marquee, with the pause button centred under it.
 - **Contact:** the white panel, routes and guidance left, details and map right; one column below 900px.
@@ -277,22 +277,21 @@ Light, low shadows, as on the original. Product cards barely lift off the page; 
 ## Shapes
 
 Gently rounded, as on the original.
-- **5px:** product cards, Inquire, routes, Send, form fields, the topic chip, the nav Contact outline, the marquee toggle.
-- **10px:** service cards, popup item cards, the popup, the Contact panel, the map, the hero button.
+- **5px (controls):** every button including the hero's, product cards, form fields, the topic chip, the nav Contact outline, the marquee toggle, the call shortcut.
+- **10px (containers):** service cards, popup item cards, the popup, the Contact panel, the map.
 - **Round:** the popup's close button (a 44px white disc).
 
 Product photos sit uncropped (`object-fit: contain`) at 150px tall (130px on phones), because equipment must be shown whole.
 
-Icons: the original black raster icons for section headings, carousel arrows and the scroll chevron (WebP copies in `Images/web/icons/`); the original contact icons; drawn inline SVG (2.2 stroke, round caps, currentColor) for interface controls added later (close, clear topic, pause and play).
+Icons: one drawn style, inline SVG on a 24px grid with round caps and `currentColor`: the six section icons (gear, hard hat, building, handshake, briefcase, handset) at 1.75 stroke, 36px (30px on phones); the carousel and scroll chevrons at 2.4–2.6 stroke; the contact icons (clock, telephone, mobile, envelope, pin) at 1.6 stroke, 32px; and the interface icons (close, clear, call, pause, play). The raster icons in `Images/web/icons/` are no longer used.
 
 ## Components
 
 ### Buttons
-- **Get in touch:** navy fill, white 1.125rem medium, 16px × 36px, 10px radius, at least 48px tall; Orange Strong on hover. The hero's only button.
+- **Get in touch:** navy fill, white 1.125rem medium, 16px × 36px, 5px radius, at least 48px tall; Orange Strong on hover. The hero's only button.
 - **Nav Contact (desktop):** a 2px white outline at 70%, 5px radius; hover fills white with gray text.
 - **Inquire:** navy fill, 10px × 24px, 5px radius, at least 44px tall, Orange Strong on hover, presses to 97%. Its accessible name includes the item ("Inquire about Modicon PAC"), and it sets the Contact topic.
-  - **Service cards, pointer devices above 600px:** the original reveal, moved off the text. Pointing at the card, or focusing its Inquire, dims the photo area only (a 20% black layer over the top 180px) and fades Inquire in at the centre of the photo (95px from the card's top). The title and description are never covered.
-  - **Service cards on touch screens and at 600px and below:** Inquire sits under the text, always visible.
+  - **Service cards:** Inquire sits under the text at rest, on every device (every action is visible without hover). On pointer devices, pointing at the card still dims its photo (a 20% black layer over the top 180px), the original's gesture.
   - **Inside a product popup:** every item shows Inquire under its text at rest, on every device.
 - **Route buttons (Contact, form off):** "Email about a new project" filled navy; "Email for support on an existing system" outlined navy. Both 48px tall.
 - **Send (form on):** filled navy, min 220px, 48px; while sending, navy at 70% with a progress cursor.
@@ -306,6 +305,7 @@ Icons: the original black raster icons for section headings, carousel arrows and
 - The row scrolls natively (swipe, trackpad, Tab between cards) and snaps to card edges.
 - The original black arrows (44px, 26px on phones) in buttons of 56×56px (44×48px on phones, the minimum touch target) step it one card at a time; at either end the arrow dims to 25% but stays focusable (`aria-disabled`).
 - A card opens its family popup on click, Enter or Space.
+- Under the row, "1–4 of 7 product families" ("1 of 7" on phones) updates as it scrolls.
 
 ### Product Popup
 - A white 10px panel (max 1200px wide, 90% of the screen tall) over black at 70%. Partner logo, family name in Title Large, optional Hardware / Software group headings, then an auto-fill grid of item cards.
@@ -317,8 +317,10 @@ Icons: the original black raster icons for section headings, carousel arrows and
 - With reduced motion it stops and shows the logos once, in centred rows.
 
 ### Contact
-- **Topic chip:** "Asking about Altivar Process (ATV600 and ATV900)" on Tint with a clear button; it also fills the email subject and body.
-- **Routes:** "Email or call our engineers directly", the two route buttons, then a call line. "What to include" lists site, system and model numbers, the work needed, and timeline.
+- **Topic chip:** "Asking about Altivar Process (ATV600 and ATV900)" on Tint with a 44px clear button; it also fills the email subject and body.
+- **Order:** the lead, the chip, "What to include" (site, system and model numbers, work needed, timeline), then "Email or call our engineers directly" and the two route buttons. Both routes, and any topic email, open with the four "What to include" prompts in the body.
+- **Copy fallback:** under the routes, "No mail app on this device? Write to support@icontroltech.com from any email account." with the address as selectable text and a navy-outlined **Copy address** button (44px). It copies with the Clipboard API and announces "Copied …" in a polite live region; without clipboard access it selects the address and says so. The separate "Or call" line was removed; both numbers stay in the details column.
+- **Support route:** navy outline, hovers to Orange Strong fill like every other button.
 - **Form switch:** `data-form="off"` on `.contact-area` shows the routes; `"on"` shows the labelled form.
 - **Details:** hours, telephone (63) 7-2700-19284, mobile +(63) 917-7912660, support@icontroltech.com, 228 Chestnut St., Brgy. San Roque, 1801 Marikina City; the map loads only as it nears the screen.
 
@@ -334,19 +336,19 @@ Icons: the original black raster icons for section headings, carousel arrows and
 - **Footer:** the original gray bar: Facebook, LinkedIn and Staff webmail links, then "© [year] IControlTech Inc. All rights reserved."
 
 ### Hero
-- Seven field photos crossfade on a 42s loop (6s each, 1.5s fade) under the gray wash; each has its own horizontal focus point for narrow screens. The loop stops while the header is off screen and holds photo 1.
+- Seven field photos crossfade on a 42s loop (6s each, 1.5s fade) under a graded wash: graphite at 90% behind the text, easing to 45% on the right so the work shows (phones: 70% at the top to 90% under the text). White text measured 8.25:1 or better on every slide at 1440×900 and 390×844; each has its own horizontal focus point for narrow screens. The loop stops while the header is off screen and holds photo 1.
 - **Facts row** (kept from the redesign): a 1px rule at 20% white, then "2013" (Established), "24/7" (Technical support), "Schneider Electric" (Certified Alliance System Integrator), "PCAB · PhilGEPS" (Licensed contractor · Platinum member). One row on desktop, 2×2 on phones.
 - **Copy:** the tagline, and a paragraph in the About section's own wording (system integrator, design to maintenance, sectors served).
 
 ### Motion
 - **Ownership:** this section records the motion as built. Motion and interaction decisions follow the AI for UI skills, within the precedence rules and the motion identity (precise, damped, no bounce) in [docs/DESIGN-WORKFLOW.md](docs/DESIGN-WORKFLOW.md), where a motion design phase is proposed.
-- **Easing:** `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease-out`) for arrivals; ease-in for exits; exits faster than entrances.
+- **Easing:** `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease-out`) for arrivals; the same curve for exits, which are faster than entrances. Durations: press 150ms, hover 200ms, reveal 250ms, dialog 300ms.
 - **Hero:** photos crossfade (no zoom); content rises once on load (0.9s, staggered 0.12s).
 - **Cards:** product cards lift to 104% over 0.3s on hover, and their "View N products" chevron moves 3px over 0.2s; the service photo dim and Inquire fade in over 0.25s; Inquire presses to 97% over 0.15s; arrows and the scroll chevron grow to 110% on hover and press to 90%.
 - **Call shortcut:** fades in over 0.2s (opacity only) when it appears; disappears at once.
 - **Carousel:** smooth scroll by one card per arrow press.
 - **Marquee:** a linear 70s loop, paused on hover, off screen, or by the button.
-- **Popup:** in 0.3s (fade, rise 16px, scale from 0.98), out 0.16s; it closes only after its own exit ends.
+- **Popup:** in 0.3s (fade, rise 16px, scale from 0.98), out 0.2s with the same ease-out curve (no ease-in); it closes only after its own exit ends.
 - **Menu:** overlay 0.35s; items rise 16px over 0.4s, staggered 0.04s.
 - **Reduced motion:** the slideshow holds photo 1, the marquee stops and wraps, the carousel jumps, the popup opens and closes at once, cards and arrows do not scale, the card chevron does not move, and menu items appear without moving. The call shortcut keeps its short fade; Inquire keeps its fade and its 97% press.
 

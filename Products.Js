@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const cards = [...document.querySelectorAll(".card")];
   const prevButton = document.querySelector(".slider-prev");
   const nextButton = document.querySelector(".slider-next");
+  const position = document.getElementById("slider-position");
   const contactSection = document.getElementById("contact");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -54,6 +55,14 @@ document.addEventListener("DOMContentLoaded", function () {
     const atEnd = slider.scrollLeft >= slider.scrollWidth - slider.clientWidth - 2;
     prevButton.setAttribute("aria-disabled", String(atStart));
     nextButton.setAttribute("aria-disabled", String(atEnd));
+    // "1–4 of 7": which families are in view, so nobody misses the ones off screen
+    if (position && cards.length) {
+      const stepSize = cardStep() || 1;
+      const first = Math.min(cards.length, Math.round(slider.scrollLeft / stepSize) + 1);
+      const perView = Math.max(1, Math.round((slider.clientWidth + 20) / stepSize));
+      const last = Math.min(cards.length, first + perView - 1);
+      position.textContent = (first === last ? first : first + "–" + last) + " of " + cards.length + " product families";
+    }
   }
 
   function step(direction, button) {

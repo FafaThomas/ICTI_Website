@@ -1,8 +1,8 @@
 /* ==========================================================================
-   iControlTech Inc. — the original icontroltech.com look
-   A white page over the diagonal orange ribbon, a gray photo hero with the navy
-   button, centred "Our …" headings with their icons, light cards. Roboto only.
-   See DESIGN.md.
+   iControlTech Inc. — Concept A, "The Original, Refined"
+   The original icontroltech.com look (ribbon, gray hero, navy buttons, centred
+   headings with icons, carousel, marquee), made consistent: one interface orange,
+   one icon style, one type and spacing scale, two radii with a rule. See DESIGN.md.
    ========================================================================== */
 
 /* Font: Roboto, self-hosted. It is a variable font, so one file per character set
@@ -56,8 +56,8 @@
   --focus-on-dark: var(--accent-light);
 
   /* Shape and depth */
-  --radius-sm: 5px;
-  --radius: 10px;
+  --radius-sm: 5px;                    /* controls: buttons, fields, chips, product cards */
+  --radius: 10px;                      /* containers: service cards, popups, panels, map */
   --shadow-card: 0 2px 5px rgb(0 0 0 / 0.1);
   --shadow-card-hover: 0 8px 18px rgb(0 0 0 / 0.14);
   --shadow-sheet: 0 4px 8px rgb(0 0 0 / 0.2);
@@ -68,7 +68,7 @@
 
   /* Type (Roboto 400 / 500 / 700) */
   --fs-display: clamp(1.9rem, 3.6vw, 3.125rem);
-  --fs-section: 1.875rem;
+  --fs-section: 2.25rem;               /* 36px; 30px on phones */
   --fs-lead: 1.125rem;
   --fs-body: 1rem;
   --fs-small: 0.9375rem;
@@ -80,11 +80,28 @@
   --wide-width: 1400px;
   --gutter: 5%;
   --section-space: clamp(56px, 7vw, 100px);
+  --section-space-end: clamp(40px, 5vw, 72px);   /* below a section: its cards already add space */
+  /* Spacing scale: every margin, padding and gap uses one of these */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 56px;
+  --space-10: 72px;
+  --space-11: 100px;
   --logo-height: clamp(48px, 7vw, 104px);
   --card-gap: 20px;
 
   /* Motion */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);   /* every arrival and exit */
+  --dur-press: 150ms;
+  --dur-hover: 200ms;
+  --dur-reveal: 250ms;
+  --dur-dialog: 300ms;
 }
 
 /* Base ----------------------------------------------------------------- */
@@ -298,7 +315,21 @@ button,
   content: "";
   position: absolute;
   inset: 0;
-  background-color: rgb(var(--gray-rgb) / 0.8);
+  background: linear-gradient(100deg,
+    rgb(var(--gray-rgb) / 0.9) 0%,
+    rgb(var(--gray-rgb) / 0.86) 45%,
+    rgb(var(--gray-rgb) / 0.6) 72%,
+    rgb(var(--gray-rgb) / 0.45) 100%);
+}
+
+/* Phones: the text runs the full width, so the wash stays dark under it */
+@media (max-width: 768px) {
+  .banner::after {
+    background: linear-gradient(180deg,
+      rgb(var(--gray-rgb) / 0.7) 0%,
+      rgb(var(--gray-rgb) / 0.86) 30%,
+      rgb(var(--gray-rgb) / 0.9) 100%);
+  }
 }
 
 /* The slideshow stops while the header is off screen (Header.Js) and restarts on
@@ -652,7 +683,7 @@ button,
   justify-content: center;
   min-height: 48px;
   padding: 16px 36px;
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   background-color: var(--navy);
   color: var(--on-dark);
   font-size: var(--fs-lead);
@@ -702,6 +733,7 @@ button,
 
 /* Scroll-down chevron, on the page just under the hero */
 .DownLink {
+  color: var(--ink);
   display: block;
   width: fit-content;
   margin: 24px auto 0;
@@ -722,7 +754,7 @@ button,
 /* Sections --------------------------------------------------------------- */
 
 .section {
-  padding: var(--section-space) var(--gutter);
+  padding: var(--section-space) var(--gutter) var(--section-space-end);
   scroll-margin-top: 56px;
 }
 
@@ -1225,6 +1257,7 @@ html.dialog-open {
 }
 
 .about-collage {
+  filter: grayscale(1) contrast(1.05);
   width: clamp(200px, 22vw, 307px);
 }
 
@@ -1827,7 +1860,7 @@ html.dialog-open {
 @media (max-width: 768px) {
   :root {
     --gutter: 16px;
-    --fs-section: 1.75rem;
+    --fs-section: 1.875rem;
   }
 
   .navbar {
@@ -2143,5 +2176,19 @@ html.dialog-open {
 }
 
 .copy-status:empty {
+  display: none;
+}
+
+/* Carousel position: "1–4 of 7 product families" under the row */
+.slider-position {
+  margin-top: var(--space-2);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--ink);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider-position:empty {
   display: none;
 }
