@@ -73,13 +73,3 @@
     }, { rootMargin: "-60px 0px 0px 0px" }).observe(header);
   }
 
-
-  // CompanyLogo Click
-  const CompanyLogo = document.querySelector(".CompanyLogo");
-
-  CompanyLogo.addEventListener("click", ()=> {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  });
