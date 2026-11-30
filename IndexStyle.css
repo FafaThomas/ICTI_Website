@@ -130,7 +130,8 @@ h4 {
 }
 
 p,
-li {
+li,
+dd {
   text-wrap: pretty;
 }
 
@@ -1396,7 +1397,7 @@ html.dialog-open {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 18px;
-  padding: 2px 2px 2px 14px;
+  padding: 4px 4px 4px 14px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background-color: var(--tint);
