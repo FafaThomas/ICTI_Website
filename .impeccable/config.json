@@ -26,7 +26,7 @@
           "IndexStyle.css"
         ],
         "createdAt": "2026-11-30T06:52:18.005Z",
-        "reason": "User confirmed: chose to restore the original site's client logo marquee instead of the static grid (2026-11-30). It has a Pause button, pauses on hover and off screen, and is static rows under reduced motion."
+        "reason": "User confirmed: chose to restore the original site's client logo marquee instead of the static grid (2026-11-30). No visible button (owner's choice, 2026-11-30): the strip itself pauses on hover, keyboard focus (with a focus ring) and tap, and off screen; static rows under reduced motion."
       }
     ]
   }

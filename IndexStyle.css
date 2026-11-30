@@ -1292,60 +1292,13 @@ html.dialog-open {
   object-fit: contain;
 }
 
-.marquee-controls {
-  display: flex;
-  justify-content: center;
-  margin-top: 16px;
-  padding: 0 var(--gutter);
-}
 
-.marquee-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background-color: var(--surface);
-  color: var(--navy);
-  font: inherit;
-  font-size: var(--fs-label);
-  font-weight: 500;
-  cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s;
-}
 
-.marquee-toggle[hidden] {
-  display: none;
-}
 
-.marquee-toggle:hover {
-  border-color: var(--navy);
-}
 
-.marquee-toggle svg {
-  width: 16px;
-  height: 16px;
-  stroke: currentColor;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  fill: none;
-}
 
-.marquee-toggle .icon-play {
-  display: none;
-  fill: currentColor;
-}
 
-.client-marquee.is-paused + .marquee-controls .icon-play {
-  display: block;
-}
 
-.client-marquee.is-paused + .marquee-controls .icon-pause {
-  display: none;
-}
 
 /* Contact ---------------------------------------------------------------- */
 
@@ -2392,12 +2345,6 @@ html.dialog-open {
   object-fit: contain;
 }
 
-.register-mark--text {
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--navy);
-}
 
 .register-name h3,
 .register-name h4 {
@@ -2463,11 +2410,6 @@ html.dialog-open {
   break-inside: avoid;
 }
 
-.marquee-controls {
-  justify-content: flex-start;
-  max-width: var(--wide-width);
-  margin-inline: auto;
-}
 
 .DownLink {
   color: var(--navy);
@@ -2590,9 +2532,6 @@ html.dialog-open {
     max-height: 36px;
   }
 
-  .register-mark--text {
-    font-size: 1rem;
-  }
 
   .register-detail {
     grid-column: 1 / -1;
@@ -3100,9 +3039,6 @@ html.dialog-open {
   background-color: var(--canvas);
 }
 
-.register-mark--text {
-  background-color: var(--canvas);
-}
 
 /* Phones: service rows with a smaller photo so titles get the width */
 @media (max-width: 600px) {
@@ -3310,14 +3246,12 @@ h4,
 .slider-position,
 .section-meta,
 .record dt,
-.register-mark--text,
 .InqBtn,
 .ProdInqBtn,
 .submitbtn,
 .route-support,
 .route-call,
 .copy-address,
-.marquee-toggle,
 .client-index summary,
 .about-toggle,
 .footer-links a {
@@ -3462,3 +3396,24 @@ h4,
   color: var(--navy);
 }
 
+
+/* Client marquee: the strip is its own pause control. Focus pauses it and shows a
+   ring; a tap toggles .is-paused (IndexPage.Js); hover pauses on pointer devices. */
+.client-marquee {
+  cursor: pointer;
+}
+
+.client-marquee:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.client-marquee:focus-visible .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee {
+    cursor: default;
+  }
+}

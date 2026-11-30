@@ -259,7 +259,7 @@ The frontmatter keeps the original token keys so the tooling reads them: `icontr
 - **Services:** an auto-fill grid (280px minimum, 20px gap): four columns at full width. At 600px and below, compact cards in one column: a 96px photo on the left, title, description and Inquire on the right, 12px apart (the Services section went from 2,492px to 1,905px tall at 390px wide).
 - **About:** text beside the hexagon collage; stacked below 900px with the collage centred.
 - **Partners:** four columns. Schneider Electric's logo, EcoXpert and Certified Alliance in row one, Nidec, Danfoss and Narada in row two, and the certification badges spanning both rows on the right. Two columns below 900px.
-- **Clients:** the marquee, with the Pause logos button left-aligned under it and the A–Z index below that.
+- **Clients:** the marquee, with the A–Z index below it.
 - **Contact:** the white panel, routes and guidance left, details and map right; one column below 900px.
 - **Breakpoints:** 1200px, 1024px (desktop links above, hamburger below), 900px, 768px, 600px, plus `hover`/`pointer` for touch.
 
@@ -315,7 +315,7 @@ Icons: one drawn style, inline SVG on a 24px grid with round caps and `currentCo
 
 ### Client Marquee (signature)
 - All 26 logos at clamp(56px, 6vw, 88px) tall, 48px apart, scrolling left on a 70s loop. Two copies make the loop seamless; the copy is hidden from screen readers.
-- Pauses on hover, while off screen, and with the "Pause logos" / "Play logos" button. All logos load together once the row is near, so none slides in blank.
+- No visible pause button (the owner's choice). The strip is its own control, which meets WCAG 2.2.2: it pauses on pointer hover, on keyboard focus (it is in the Tab order, with a 3px navy focus ring and an aria-label that explains it), and a tap or click stops or restarts it; it also stops while off screen. All logos load together once the row is near, so none slides in blank.
 - With reduced motion it stops and shows the logos once, in centred rows.
 
 ### Contact
@@ -360,7 +360,6 @@ Icons: one drawn style, inline SVG on a 24px grid with round caps and `currentCo
 - **Company record (About):** a bordered definition list beside the story: Started, Incorporated, Scope, Systems, Technical support, Contractor licence, Government procurement, every value from the About copy. The collage (neutral graphite) sits beneath it.
 - **Register (Our Partners):** one bordered list of the four technology partners (Schneider Electric, Danfoss-Vacon, Control Techniques (Nidec), Narada): logo on a Canvas tile, name (h3) and scope, statement. Accreditations (PCAB, PhilGEPS) are not partners and are not listed here; they appear in the hero facts, the company record and the About story.
 - **Client index:** a "All 26 clients, A–Z" disclosure (`<details>`) under the marquee, listing the names in columns (two on phones). A drawn chevron points down when closed and up when open (0.2s; instant under reduced motion).
-- **Pause logos:** left-aligned under the marquee, in line with the section header.
 - **Product popup (spec sheet):** left-aligned: partner logo, family name in navy, the family summary in Steel, Hardware/Software group labels over a hairline, then products as rows in a two-column grid (one column below about 940px): a 132×112 photo well on the left; the product line in navy as the lead; the description in Steel at label size; Inquire at the foot of the text, always visible. Phones use 88px wells.
 - **Carousel position:** Steel metadata under the row: "1–4 of 7 product families" when several cards show, "1 of 7 · Family name" when one does; it updates as the row scrolls.
 - **About on phones:** the story shows its first paragraph and a "Read the full company story" button (44px, navy outline, `aria-expanded`); the rest stays in the page and opens in place. Wider screens show the whole story. The company record and register carry the same facts at a glance.

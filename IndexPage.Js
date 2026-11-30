@@ -6,29 +6,14 @@ if (yearElement) {
 
 // Client logos marquee
 const marquee = document.getElementById("client-marquee");
-const marqueeToggle = document.getElementById("marquee-toggle");
 
-if (marquee && marqueeToggle) {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const toggleLabel = marqueeToggle.querySelector(".marquee-toggle-label");
-
-  // The logos keep moving, so visitors get a way to stop them (hover also pauses them)
-  function setPaused(paused) {
-    marquee.classList.toggle("is-paused", paused);
-    toggleLabel.textContent = paused ? "Play logos" : "Pause logos";
-  }
-
-  marqueeToggle.addEventListener("click", () => {
-    setPaused(!marquee.classList.contains("is-paused"));
+if (marquee) {
+  // Moving content needs a way to stop it (WCAG 2.2.2). There is no button: the strip
+  // itself is the control. Pointing at it or giving it keyboard focus pauses it (CSS),
+  // and a tap or click stops or restarts it. Reduced motion shows the logos still.
+  marquee.addEventListener("click", () => {
+    marquee.classList.toggle("is-paused");
   });
-
-  // With reduced motion the logos sit still in rows (see the CSS), so there is
-  // nothing to pause and the button stays hidden
-  function syncMotion() {
-    marqueeToggle.hidden = reduceMotion.matches;
-  }
-  reduceMotion.addEventListener("change", syncMotion);
-  syncMotion();
 
   if ("IntersectionObserver" in window) {
     // The loop stops while the row is off screen

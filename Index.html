@@ -571,7 +571,7 @@
     </div>
     <!-- The logos scroll past in a loop. The second list repeats the first so the loop
          has no gap; it is hidden from screen readers. See IndexPage.Js for the pause. -->
-    <div class="client-marquee" id="client-marquee">
+    <div class="client-marquee" id="client-marquee" tabindex="0" aria-label="Client logos, scrolling. They stop while this has focus or is pointed at, and a tap stops or restarts them.">
       <div class="marquee-track">
         <ul class="marquee-set">
           <li><img src="Images/web/clients-logo/acenergy.webp" alt="ACEnergy" width="142" height="51" loading="lazy" decoding="async"></li>
@@ -630,13 +630,6 @@
           <li><img src="Images/web/clients-logo/unido.webp" alt="" width="134" height="118" loading="lazy" decoding="async"></li>
         </ul>
       </div>
-    </div>
-    <div class="marquee-controls">
-      <button type="button" class="marquee-toggle" id="marquee-toggle" aria-controls="client-marquee" hidden>
-        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14"/></svg>
-        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg>
-        <span class="marquee-toggle-label">Pause logos</span>
-      </button>
     </div>
     <details class="container client-index">
       <summary>All 26 clients, A&ndash;Z</summary>
