@@ -3169,3 +3169,91 @@ html.dialog-open {
   color: var(--muted);
   text-align: center;
 }
+
+/* ==========================================================================
+   About as one panel (build/spec-sheet)
+   ========================================================================== */
+
+/* Story, honeycomb, company record and field photos sit in one white panel, so
+   the section reads as a single, compact unit. Inside it the record and photos
+   drop their own borders and shadows (no box inside a box). */
+.about-panel {
+  max-width: var(--wide-width);
+  padding: 36px 40px 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  box-shadow: 0 1px 2px rgb(4 16 44 / 0.06), 0 6px 18px rgb(4 16 44 / 0.06);
+}
+
+.about-panel .about-content,
+.about-panel .record--strip,
+.about-panel .field-photos {
+  max-width: none;
+}
+
+.about-panel .about-content {
+  gap: 32px;
+}
+
+.about-panel .about-honeycomb img {
+  width: min(380px, 100%);
+}
+
+.about-panel .record--strip {
+  margin: 28px 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.about-panel .record--strip > div {
+  padding-inline: 0 18px;
+}
+
+.about-panel .record--strip > div:not(:nth-child(4n + 1)) {
+  padding-left: 18px;
+}
+
+.about-panel .field-photos {
+  margin-top: 28px;
+  gap: 12px;
+}
+
+.about-panel .field-photos img {
+  height: 220px;
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .about-panel {
+    padding: 24px;
+  }
+
+  .about-panel .record--strip > div,
+  .about-panel .record--strip > div:not(:nth-child(4n + 1)) {
+    padding: 10px 0;
+  }
+
+  .about-panel .field-photos img {
+    height: 170px;
+  }
+
+  .about-panel .about-honeycomb img {
+    width: min(260px, 75%);
+  }
+}
+
+@media (max-width: 600px) {
+  .about-panel {
+    margin-inline: calc(-1 * var(--gutter) + 8px);
+    padding: 20px 16px;
+  }
+
+  .about-panel .field-photos img {
+    height: 130px;
+  }
+}
