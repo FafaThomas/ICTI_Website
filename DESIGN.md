@@ -366,6 +366,7 @@ Icons: one drawn style, inline SVG on a 24px grid with round caps and `currentCo
 - **Hover only on pointers:** every button's hover fill (Get in touch, Inquire, routes, Send, Copy address) applies only under `(hover: hover) and (pointer: fine)`, so a tap on a phone never leaves a button orange; presses still give a 97% scale.
 - **Services, desktop:** an odd last service row is centred at the width of one column instead of leaving a hole.
 - **Scrolled bar:** its background fades in (0.3s, opacity only); the padding and logo size change instantly, so no layout property animates on scroll.
+- **Call routes (phones):** below 600px, under the two email routes, two outlined 48px buttons with a handset icon: "Call (63) 7-2700-19284" and "Call mobile +(63) 917-7912660" (the numbers as listed in the details; the landline's digits are still to be confirmed by the company). Wider screens show the numbers in the details column beside the routes. The telephone, mobile and email links in the details have a 44px tap area without changing the line spacing.
 ## Do's and Don'ts
 
 ### Do:
