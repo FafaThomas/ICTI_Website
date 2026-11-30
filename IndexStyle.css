@@ -2208,24 +2208,25 @@ html.dialog-open {
 .card {
   text-align: left;
   border: 1px solid var(--border);
-  padding: 0 0 16px;
+  padding: 8px 8px 16px;
   overflow: hidden;
 }
 
 .card img {
   height: 150px;
-  margin-bottom: 14px;
-  padding: 14px;
+  margin: 0 0 14px;
+  padding: 12px;
   background-color: var(--canvas);
+  border-radius: var(--radius-sm);
   box-sizing: content-box;
-  width: calc(100% - 28px);
+  width: calc(100% - 24px);
 }
 
 .card h3,
 .card .card-brand,
 .card .card-lines,
 .card .card-cue {
-  margin-inline: 16px;
+  margin-inline: 8px;
 }
 
 .card h3 {
