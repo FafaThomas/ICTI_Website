@@ -3462,18 +3462,3 @@ h4,
   color: var(--navy);
 }
 
-/* Partners & Accreditations: two groups, each with its own small heading */
-.register-group {
-  max-width: var(--wide-width);
-  margin: 0 auto 12px;
-  font-family: var(--font-display);
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--orange-text);
-}
-
-.register + .register-group {
-  margin-top: 36px;
-}
