@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T11:19:08.599Z",
+  "generatedAt": "2026-11-30T11:35:18.757Z",
   "title": "Design System: iControlTech Inc. Website",
   "extensions": {
     "colorMeta": {
@@ -127,31 +127,31 @@
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#222222",
+        "canonical": "#1F2A44",
         "tonalRamp": [
-          "#0B0B0B",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#A5A5A5",
-          "#C9C9C9",
-          "#EEEEEE"
+          "#050A1A",
+          "#19243E",
+          "#35415D",
+          "#54617E",
+          "#7482A1",
+          "#96A5C5",
+          "#BDC9E4",
+          "#EAEEF7"
         ]
       },
       "muted": {
         "role": "neutral",
         "displayName": "Steel",
-        "canonical": "#5C6370",
+        "canonical": "#4F5B6E",
         "tonalRamp": [
-          "#080B12",
-          "#1F2530",
-          "#3C424E",
-          "#5A616E",
-          "#7B8390",
-          "#9EA5B4",
-          "#C3C9D5",
-          "#ECEEF2"
+          "#050B16",
+          "#1B2536",
+          "#374355",
+          "#566275",
+          "#768397",
+          "#99A6BB",
+          "#BFCADB",
+          "#EBEFF4"
         ]
       },
       "border": {
@@ -485,8 +485,8 @@
         "section": "colors"
       },
       {
-        "name": "The One Family Rule",
-        "body": "Roboto is the only face. No second typeface, italics or gradient text.",
+        "name": "The Two Faces Rule",
+        "body": "Barlow Semi Condensed (600/700, self-hosted) for headings, names, labels, navigation and buttons; Roboto (400/500/700) for reading text. No third typeface, no italics, no gradient text.",
         "section": "typography"
       },
       {

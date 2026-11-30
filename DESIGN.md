@@ -10,36 +10,38 @@ colors:
   page: "#FFFFFF"
   surface: "#FFFFFF"
   card-gray: "#EEF1F6"
-  ink: "#222222"
-  muted: "#5C6370"
+  ink: "#1F2A44"
+  muted: "#4F5B6E"
   border: "#D3D9E2"
   border-soft: "#E2E7EE"
   field-border: "#8A9099"
   tint: "#EEF1F6"
   error-red: "#B3261E"
+  orange-text: "#B54200"
+  hero-accent: "#FF8A3D"
 typography:
   display:
-    fontFamily: "Roboto, Arial, sans-serif"
+    fontFamily: "Barlow Semi Condensed, Roboto, Arial, sans-serif"
     fontSize: "clamp(1.9rem, 3.6vw, 3.125rem)"
     fontWeight: 700
     lineHeight: 1.2
   headline:
-    fontFamily: "Roboto, Arial, sans-serif"
+    fontFamily: "Barlow Semi Condensed, Roboto, Arial, sans-serif"
     fontSize: "2.5rem"
     fontWeight: 700
     lineHeight: 1.2
   title-large:
-    fontFamily: "Roboto, Arial, sans-serif"
+    fontFamily: "Barlow Semi Condensed, Roboto, Arial, sans-serif"
     fontSize: "clamp(1.25rem, 2.5vw, 1.625rem)"
     fontWeight: 700
     lineHeight: 1.3
   title-service:
-    fontFamily: "Roboto, Arial, sans-serif"
+    fontFamily: "Barlow Semi Condensed, Roboto, Arial, sans-serif"
     fontSize: "clamp(1.25rem, 1.7vw, 1.5rem)"
     fontWeight: 700
     lineHeight: 1.35
   title:
-    fontFamily: "Roboto, Arial, sans-serif"
+    fontFamily: "Barlow Semi Condensed, Roboto, Arial, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 700
     lineHeight: 1.35
@@ -59,11 +61,11 @@ typography:
     fontWeight: 400
     lineHeight: 1.6
   button:
-    fontFamily: "Roboto, Arial, sans-serif"
+    fontFamily: "Barlow Semi Condensed, Roboto, Arial, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 500
   nav:
-    fontFamily: "Roboto, Arial, sans-serif"
+    fontFamily: "Barlow Semi Condensed, Roboto, Arial, sans-serif"
     fontSize: "1rem"
     fontWeight: 500
   label:
@@ -230,7 +232,7 @@ The frontmatter keeps the original token keys so the tooling reads them: `icontr
 
 ### Hierarchy
 - **Display** (700, clamp(1.9rem, 3.6vw, 3.125rem), 1.2): the hero tagline. On phones clamp(1.6rem, 7vw, 2.1rem).
-- **Headline** (700, 2.5rem / 40px, 1.2, -0.01em; 1.875rem / 30px on phones): left-aligned section titles in the header row, after the icon tile, with Steel metadata (label size, 500) on the right.
+- **Headline** (Barlow Semi Condensed 700, 2.75rem / 44px, navy; 2.06rem / 33px on phones): left-aligned section titles in the header row, after the icon tile, with uppercase Steel metadata on the right.
 - **Display** (hero): clamp(2.1rem, 4.4vw, 3.5rem), 56px at 1440, line-height 1.08, -0.015em.
 - **Title Large** (700, clamp(1.25rem, 2.5vw, 1.625rem), 1.3): the family name at the top of a product popup.
 - **Title Service** (700, clamp(1.25rem, 1.7vw, 1.5rem), 1.35): service card titles.
@@ -243,7 +245,7 @@ The frontmatter keeps the original token keys so the tooling reads them: `icontr
 - **Caption** (400, 0.8125rem): hero fact captions on phones.
 
 ### Named Rules
-**The One Family Rule.** Roboto is the only face. No second typeface, italics or gradient text.
+**The Two Faces Rule.** Barlow Semi Condensed (600/700, self-hosted) for headings, names, labels, navigation and buttons; Roboto (400/500/700) for reading text. No third typeface, no italics, no gradient text.
 
 **The Readable Floor Rule.** No functional text below 11px and no body text below 12px, including captions on phones.
 
@@ -377,6 +379,10 @@ Icons: one drawn style, inline SVG on a 24px grid with round caps and `currentCo
 - **Team honeycomb (About):** the hexagon collage of the team at work, the section's emotional anchor ("family"), shown up to 440px wide beside the story (240px under it on phones) with the caption "Our team, on site." in Steel. It is set in a warm brand duotone (an inline SVG filter, `#warm-duotone`: shadows Night Navy, mid-tones terracotta, highlights warm cream) with a soft navy drop shadow that follows the hexagons.
 - **Register:** partner logos sit on Canvas tiles; Schneider Electric's badges sit under its name, and its five certifications run in one column in the statement.
 - **Phones:** service rows use a 72px photo so titles get the width; the carousel position line reads "1 of 7 product families" (the card's own title is right above it).
+### Type and colour with more life
+- **Display face:** Barlow Semi Condensed, an engineered signage letter (narrow, like equipment nameplates), at 600/700 for the hero headline (up to 64px, -0.01em), section titles (44px desktop, navy), card, service, register and popup names (navy, 17–20px), navigation (600, 17px), buttons (600) and the small labels. Roboto stays for paragraphs, lists and details. The Barlow 700 Latin file is preloaded.
+- **Colour roles:** Ink `#1F2A44` (navy-tinted text, 14.3:1 on white, 12.6:1 on Canvas); Steel `#4F5B6E` (6.9:1 / 6.1:1); Orange Text `#B54200` for small orange text: product brand lines and record labels (5.6:1 on white, 4.95:1 on Canvas); Hero Accent `#FF8A3D` on the word "Innovation" in the hero (measured 5.3:1 or better over all seven photos). List markers are orange; text links are navy with a 2px orange underline.
+- **Labels:** section metadata and the carousel position line in 13px uppercase Barlow 600 with 0.06em tracking (Steel); record labels in 12px uppercase Barlow 700 with 0.07em tracking (Orange Text).
 ## Do's and Don'ts
 
 ### Do:

@@ -26,6 +26,44 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* Display face: Barlow Semi Condensed, an engineered signage letter for headings,
+   names and labels (Roboto stays the reading face). Self-hosted, 600 and 700. */
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/barlow-semi-condensed-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/barlow-semi-condensed-600-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/barlow-semi-condensed-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/barlow-semi-condensed-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 /* Tokens --------------------------------------------------------------- */
 
 :root {
@@ -3245,4 +3283,178 @@ html.dialog-open {
   .about-panel .field-photos img {
     height: 130px;
   }
+}
+
+/* ==========================================================================
+   Type and colour with more life (build/spec-sheet)
+   ========================================================================== */
+
+:root {
+  --font-display: "Barlow Semi Condensed", "Roboto", Arial, sans-serif;
+  --ink: #1F2A44;                      /* navy-tinted text: 14.3:1 on white, 12.6:1 on Canvas */
+  --muted: #4F5B6E;                    /* Steel, deeper: 6.9:1 on white, 6.1:1 on Canvas */
+  --orange-text: #B54200;              /* orange for small text: 5.6:1 on white, 4.95:1 on Canvas */
+  --hero-accent: #FF8A3D;              /* the hero's "Innovation" on night navy */
+}
+
+/* Headings, names and labels in the display face */
+h1,
+h2,
+h3,
+h4,
+.nav-links a,
+.dbtn,
+.hero-highlights strong,
+.card .card-cue,
+.slider-position,
+.section-meta,
+.record dt,
+.register-mark--text,
+.InqBtn,
+.ProdInqBtn,
+.submitbtn,
+.route-support,
+.route-call,
+.copy-address,
+.marquee-toggle,
+.client-index summary,
+.about-toggle,
+.footer-links a {
+  font-family: var(--font-display);
+}
+
+/* Section titles: navy, larger (the display face is narrower than Roboto) */
+.section-heading h2 {
+  font-size: calc(var(--fs-section) * 1.1);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--navy);
+}
+
+/* Hero: a bigger headline with the brand's orange on its last word */
+.dhero h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.hero-accent {
+  color: var(--hero-accent);
+}
+
+.hero-highlights strong {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+}
+
+/* Section metadata and record labels as small engineered labels */
+.section-meta {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.record dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--orange-text);
+}
+
+/* Names and titles: navy display face; brand lines in orange */
+.card h3,
+.service-card h3,
+.register-name h3,
+.Expanded-Header h3,
+.Product-Item-Card h4 {
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  color: var(--navy);
+}
+
+.card h3 {
+  font-size: 1.1875rem;
+}
+
+.service-card h3 {
+  font-size: 1.25rem;
+}
+
+.register-name h3 {
+  font-size: 1.1875rem;
+}
+
+.Product-Item-Card h4 {
+  font-size: 1.0625rem;
+}
+
+.card .card-brand {
+  font-weight: 600;
+  color: var(--orange-text);
+}
+
+.card .card-cue svg,
+.card-lines li::before,
+.register-certs li::before,
+.contact-include li::before {
+  color: var(--accent);
+}
+
+.card-lines li::before,
+.register-certs li::before,
+.contact-include li::before {
+  background-color: var(--orange-text);
+}
+
+.card .card-cue {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.slider-position {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Links: navy with an orange underline */
+.about-partners-link a,
+.contact-address {
+  color: var(--navy);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+/* Navigation: the display face, a touch of tracking */
+.nav-links a {
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: 0.01em;
+}
+
+/* Buttons: the display face at 600 */
+.dbtn,
+.InqBtn,
+.ProdInqBtn,
+.submitbtn,
+.route-support,
+.route-call,
+.copy-address {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.dbtn {
+  font-size: 1.125rem;
+}
+
+/* The quote of the About story: the company name in navy */
+.about_text strong {
+  color: var(--navy);
 }
