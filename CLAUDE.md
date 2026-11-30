@@ -8,7 +8,7 @@ Before building or changing UI, read:
 3. [docs/DESIGN-WORKFLOW.md](docs/DESIGN-WORKFLOW.md): which skill collection owns which decision, the precedence rules, and the proposed motion design phase
 
 In short:
-- **Stay close to the original.** The site keeps the look of the live icontroltech.com. Improve it under the hood; propose visible departures before building them.
+- **Direction: Concept C, "Spec Sheet".** Chosen by the owner on 30 November 2026 after comparing three built concepts (docs/PHASE3_COMPARISON.md on `design/phase3-comparison`). Build on this branch's DESIGN.md; propose large visible departures before building them.
 - **Visual design** (layout, type, color, components, refinement): the Impeccable skill.
 - **Motion and interaction** (animation, timing, easing, micro-interactions, choreography, performance, mobile interaction): the AI for UI skills. Impeccable's `animate` is not used here.
 - **No new dependencies.** Motion stops at CSS and WAAPI unless a migration is approved.

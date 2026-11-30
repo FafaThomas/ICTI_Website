@@ -1,8 +1,9 @@
 /* ==========================================================================
-   iControlTech Inc. — the original icontroltech.com look
-   A white page over the diagonal orange ribbon, a gray photo hero with the navy
-   button, centred "Our …" headings with their icons, light cards. Roboto only.
-   See DESIGN.md.
+   iControlTech Inc. — Concept C, "Spec Sheet"
+   Technical information set like a well-made catalogue: section headers with
+   plain metadata, product cards that list their lines, a register of partners
+   and accreditations, a company record. The hero, About story and Contact stay
+   human. White and cool-grey bands; navy as structure, one orange action. See DESIGN.md.
    ========================================================================== */
 
 /* Font: Roboto, self-hosted. It is a variable font, so one file per character set
@@ -25,42 +26,80 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* Display face: Barlow Semi Condensed, an engineered signage letter for headings,
+   names and labels (Roboto stays the reading face). Self-hosted, 600 and 700. */
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/barlow-semi-condensed-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/barlow-semi-condensed-600-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/barlow-semi-condensed-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/barlow-semi-condensed-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 /* Tokens --------------------------------------------------------------- */
 
 :root {
   /* Brand */
-  --navy: #001E5E;                     /* buttons and links */
-  --accent: #FF6600;                   /* the ribbon's orange; never behind white text */
-  --accent-strong: #CC4A00;            /* button hover: white text 4.6:1 */
-  --accent-light: #FFB27A;             /* focus ring on the gray hero and footer */
-  --gray: #333333;                     /* photo wash, scrolled bar, menu, footer */
-  --gray-rgb: 51 51 51;
+  --navy: #001E5E;                     /* structure and actions: buttons, links, markers. White on it 15.6:1 */
+  --accent: #CC4A00;                   /* the one orange: the hero call to action. White on it 4.6:1 */
+  --accent-strong: #A83C00;            /* hover for every filled button. White on it 6.3:1 */
+  --accent-light: #FFB27A;             /* focus and highlights on night navy */
+  --gray: #04102C;                     /* NIGHT NAVY: hero wash, scrolled bar, menu, footer */
+  --gray-rgb: 4 16 44;
 
   /* Neutrals */
   --page: #FFFFFF;
-  --surface: #FFFFFF;                  /* service cards, popups, the contact sheet */
-  --card: #F9F9F9;                     /* product cards */
-  --ink: #222222;                      /* text and headings: 15.9:1 on white, and 4.5:1 or
-                                          more over all but the ribbon's fold shadow */
-  --muted: #666666;                    /* card descriptions: 5.7:1 on white */
-  --border: #CCCCCC;
-  --border-soft: #DDDDDD;
-  --field-border: #8A9099;             /* form fields: 3.2:1 on white */
-  --tint: #F4F4F4;                     /* the "Asking about" chip */
+  --surface: #FFFFFF;
+  --canvas: #EEF1F6;                   /* alternate bands (About, Clients) and image wells */
+  --card: #FFFFFF;
+  --ink: #222222;                      /* 15.9:1 on white, 14.0:1 on canvas */
+  --muted: #5C6370;                    /* STEEL: metadata, scopes; 6.0:1 on white, 5.3:1 on canvas */
+  --border: #D3D9E2;                   /* hairlines */
+  --border-soft: #E2E7EE;
+  --field-border: #8A9099;
+  --tint: #EEF1F6;
   --on-dark: #FFFFFF;
-  --on-dark-muted: rgb(255 255 255 / 0.8);
+  --on-dark-muted: rgb(255 255 255 / 0.78);
 
   /* States */
-  --error: #B3261E;                    /* 6.6:1 on white */
+  --error: #B3261E;
   --focus: var(--navy);
   --focus-on-dark: var(--accent-light);
 
   /* Shape and depth */
-  --radius-sm: 5px;
-  --radius: 10px;
-  --shadow-card: 0 2px 5px rgb(0 0 0 / 0.1);
-  --shadow-card-hover: 0 8px 18px rgb(0 0 0 / 0.14);
-  --shadow-sheet: 0 4px 8px rgb(0 0 0 / 0.2);
+  --radius-sm: 4px;                    /* controls */
+  --radius: 6px;                       /* containers */
+  --shadow-card: none;
+  --shadow-card-hover: 0 8px 22px rgb(4 16 44 / 0.12);
+  --shadow-sheet: none;
   --shadow-panel: 0 4px 12px rgb(0 0 0 / 0.12);
   --shadow-action: 0 6px 18px rgb(0 0 0 / 0.3);
   --shadow-pop: 0 8px 30px rgb(0 0 0 / 0.35);
@@ -68,7 +107,7 @@
 
   /* Type (Roboto 400 / 500 / 700) */
   --fs-display: clamp(1.9rem, 3.6vw, 3.125rem);
-  --fs-section: 1.875rem;
+  --fs-section: 2rem;
   --fs-lead: 1.125rem;
   --fs-body: 1rem;
   --fs-small: 0.9375rem;
@@ -113,25 +152,7 @@ body {
   overflow-wrap: break-word;
 }
 
-/* The orange ribbon stays put behind the page while it scrolls. It lives on a fixed
-   layer rather than background-attachment: fixed, which phones ignore and which
-   repaints the whole page on every scroll. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: url("Images/web/background-ribbon.webp") center / cover no-repeat;
-  pointer-events: none;
-}
-
-/* On portrait screens the ribbon would fill the width with orange behind long text;
-   the original site showed a white page there too */
-@media (max-aspect-ratio: 1/1) {
-  body::before {
-    display: none;
-  }
-}
+/* No background graphic: white and cool-grey bands carry the structure */
 
 img {
   display: block;
@@ -147,7 +168,8 @@ h4 {
 }
 
 p,
-li {
+li,
+dd {
   text-wrap: pretty;
 }
 
@@ -298,7 +320,20 @@ button,
   content: "";
   position: absolute;
   inset: 0;
-  background-color: rgb(var(--gray-rgb) / 0.8);
+  background: linear-gradient(100deg,
+    rgb(var(--gray-rgb) / 0.92) 0%,
+    rgb(var(--gray-rgb) / 0.85) 45%,
+    rgb(var(--gray-rgb) / 0.6) 75%,
+    rgb(var(--gray-rgb) / 0.48) 100%);
+}
+
+@media (max-width: 768px) {
+  .banner::after {
+    background: linear-gradient(180deg,
+      rgb(var(--gray-rgb) / 0.72) 0%,
+      rgb(var(--gray-rgb) / 0.88) 30%,
+      rgb(var(--gray-rgb) / 0.93) 100%);
+  }
 }
 
 /* The slideshow stops while the header is off screen (Header.Js) and restarts on
@@ -327,7 +362,6 @@ button,
   align-items: center;
   gap: 24px;
   padding: 20px var(--gutter);
-  transition: padding 0.3s var(--ease-out);
 }
 
 /*Company Logo Section --Start-- */
@@ -366,7 +400,6 @@ button,
   height: var(--logo-height);
   width: auto;
   max-width: none;
-  transition: height 0.3s var(--ease-out);
 }
 
 .navbar.scrolled .CompanyLogo {
@@ -430,7 +463,7 @@ button,
 }
 
 .nav-links a:hover {
-  color: #CCCCCC;
+  color: var(--accent-light);
 }
 
 /* Desktop: links always visible; Contact is outlined in white */
@@ -456,6 +489,82 @@ button,
     color: var(--gray);
     background-color: var(--on-dark);
     border-color: var(--on-dark);
+  }
+}
+
+/* Call shortcut: only below 1024px, and only once the page has scrolled (Header.Js
+   adds .scrolled past 40px), so calling is one tap from anywhere on a phone. Styled
+   like the desktop Contact outline. Hidden while the menu is open, which has its own
+   call link. */
+.nav-quick-call {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  /* Out of the layout until the page scrolls, so it never crowds the full-size logo */
+  .navbar.scrolled .nav-quick-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: none;
+    margin-left: auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 2px solid rgb(255 255 255 / 0.7);
+    border-radius: var(--radius-sm);
+    color: var(--on-dark);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s, background-color 0.2s;
+    animation: QuickCallIn 0.2s var(--ease-out);
+  }
+
+  .navbar:has(.nav-container.open) .nav-quick-call {
+    display: none;
+  }
+
+  .nav-quick-call:hover {
+    color: var(--gray);
+    background-color: var(--on-dark);
+  }
+
+  .nav-quick-call svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+/* Phones: the icon alone (its spoken name stays "Call (63) 7-2700-19284"), so it fits
+   beside the logo and the menu button at any text size */
+@media (max-width: 479px) {
+  .navbar.scrolled .nav-quick-call {
+    padding: 0;
+    width: 44px;
+  }
+
+  .nav-quick-call span {
+    display: none;
+  }
+}
+
+/* The narrowest phones: a slightly smaller scrolled logo leaves room for all three */
+@media (max-width: 359px) {
+  .header .navbar.scrolled .CompanyLogo {
+    height: 34px;
+  }
+}
+
+@keyframes QuickCallIn {
+  from {
+    opacity: 0;
   }
 }
 
@@ -587,8 +696,10 @@ button,
   transition: background-color 0.3s;
 }
 
-.dbtn:hover {
-  background-color: var(--accent-strong);
+@media (hover: hover) and (pointer: fine) {
+  .dbtn:hover {
+    background-color: var(--accent-strong);
+  }
 }
 
 .dbtn:focus-visible {
@@ -634,7 +745,12 @@ button,
 }
 
 .DownLogo {
-  width: 72px;
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   transition: transform 0.3s var(--ease-out);
 }
 
@@ -657,13 +773,13 @@ button,
 
 .section-icon {
   flex: none;
-  width: 40px;
-  margin-bottom: 20px;
-}
-
-.section-icon--narrow {
-  width: 30px;
-  margin-bottom: 10px;
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .section-heading h2 {
@@ -697,9 +813,13 @@ button,
   transition: transform 0.2s var(--ease-out), opacity 0.2s;
 }
 
-.slider-btn img {
-  width: 44px;
-  height: 44px;
+.slider-icon {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .slider-btn:active {
@@ -779,6 +899,30 @@ button,
   color: var(--muted);
 }
 
+/* "View N products": tells the visitor the card opens, and how much is inside */
+.card .card-cue {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.card-cue svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s var(--ease-out);
+}
+
 /* The card title is the button that opens the product popup. Its ::after
    stretches over the whole card, so the card is one large target and the
    focus ring traces the card's edge. */
@@ -842,11 +986,11 @@ button,
 
 /* Exit is quicker than entrance */
 .expanded-card[open].is-closing {
-  animation: PopupOut 0.16s ease-in both;
+  animation: PopupOut 0.2s var(--ease-out) both;
 }
 
 .expanded-card.is-closing::backdrop {
-  animation: OverlayOut 0.16s ease-in both;
+  animation: OverlayOut 0.2s var(--ease-out) both;
 }
 
 @keyframes OverlayIn {
@@ -998,27 +1142,8 @@ html.dialog-open {
   color: var(--muted);
 }
 
-/* Inquire: as on the original site, pointing at a card dims it and shows the
-   button in its centre. Keyboard focus shows it the same way, and touch screens,
-   which cannot point, show it under the text instead (see Responsive). */
-.service-card::after,
-.Product-Item-Card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background-color: rgb(0 0 0 / 0.2);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s var(--ease-out);
-}
-
 .InqBtn,
 .ProdInqBtn {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1030,30 +1155,61 @@ html.dialog-open {
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
+  transition: opacity 0.25s var(--ease-out), transform 0.15s var(--ease-out), background-color 0.2s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .InqBtn:hover,
+  .ProdInqBtn:hover {
+    background-color: var(--accent-strong);
+  }
+}
+
+/* Service cards keep the original reveal: pointing at a card (or focusing its link)
+   dims the photo and shows Inquire over it. The dim and the button sit over the photo
+   only, so the title and description stay fully readable. Touch screens and phones
+   show Inquire under the text instead (see Responsive). */
+.service-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 180px;                       /* card padding 20 + photo 150 + gap 10 */
+  border-radius: var(--radius) var(--radius) 0 0;
+  background-color: rgb(0 0 0 / 0.2);
   opacity: 0;
-  transform: translate(-50%, -50%);
-  transition: opacity 0.3s var(--ease-out), background-color 0.2s;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease-out);
 }
 
-.service-card:hover::after,
-.service-card:focus-within::after,
-.Product-Item-Card:hover::after,
-.Product-Item-Card:focus-within::after,
-.service-card:hover .InqBtn,
-.service-card:focus-within .InqBtn,
-.Product-Item-Card:hover .ProdInqBtn,
-.Product-Item-Card:focus-within .ProdInqBtn {
-  opacity: 1;
+.InqBtn {
+  margin-top: auto;
 }
 
-.InqBtn:hover,
-.ProdInqBtn:hover {
-  background-color: var(--accent-strong);
+.service-card p {
+  margin-bottom: 16px;
 }
 
-.InqBtn:active,
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover::after {
+    opacity: 1;
+  }
+}
+
+.InqBtn:active {
+  transform: scale(0.97);
+}
+
+/* Inside a popup, every product shows its Inquire under the text, without hover */
+.ProdInqBtn {
+  margin-top: auto;
+}
+
 .ProdInqBtn:active {
-  transform: translate(-50%, -50%) scale(0.95);
+  transform: scale(0.97);
+}
+
+.Product-Item-Card p {
+  margin-bottom: 16px;
 }
 
 /* Services ------------------------------------------------------------- */
@@ -1081,74 +1237,12 @@ html.dialog-open {
   line-height: 1.7;
 }
 
-.about_text p + p,
-.about_text p + ul,
-.about_text ul + p {
+.about_text > * + * {
   margin-top: 1em;
-}
-
-.about-partners {
-  list-style: none;
-  display: grid;
-  gap: 1em;
-}
-
-.about-partners li {
-  position: relative;
-  padding-left: 1.4em;
-}
-
-/* The original site's star markers */
-.about-partners li::before {
-  content: "\2605";
-  position: absolute;
-  left: 0;
 }
 
 .about-collage {
   width: clamp(200px, 22vw, 307px);
-}
-
-/* Partners: logos with their partnership under them ------------------------- */
-
-.partners-grid {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: center;
-  gap: 48px 24px;
-}
-
-.partners-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  text-align: center;
-}
-
-.partners-card img {
-  width: auto;
-  max-width: 80%;
-  max-height: 110px;
-  object-fit: contain;
-}
-
-.partners-card .partners-badge {
-  max-height: 170px;
-}
-
-.partners-card--tall {
-  grid-row: span 2;
-}
-
-.partners-card--tall img {
-  max-height: 300px;
-}
-
-.partners-card p {
-  max-width: 32ch;
-  font-weight: 700;
 }
 
 /* Clients: the logo marquee ------------------------------------------------- */
@@ -1198,60 +1292,13 @@ html.dialog-open {
   object-fit: contain;
 }
 
-.marquee-controls {
-  display: flex;
-  justify-content: center;
-  margin-top: 16px;
-  padding: 0 var(--gutter);
-}
 
-.marquee-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background-color: var(--surface);
-  color: var(--navy);
-  font: inherit;
-  font-size: var(--fs-label);
-  font-weight: 500;
-  cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s;
-}
 
-.marquee-toggle[hidden] {
-  display: none;
-}
 
-.marquee-toggle:hover {
-  border-color: var(--navy);
-}
 
-.marquee-toggle svg {
-  width: 16px;
-  height: 16px;
-  stroke: currentColor;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  fill: none;
-}
 
-.marquee-toggle .icon-play {
-  display: none;
-  fill: currentColor;
-}
 
-.client-marquee.is-paused + .marquee-controls .icon-play {
-  display: block;
-}
 
-.client-marquee.is-paused + .marquee-controls .icon-pause {
-  display: none;
-}
 
 /* Contact ---------------------------------------------------------------- */
 
@@ -1281,7 +1328,7 @@ html.dialog-open {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 18px;
-  padding: 6px 6px 6px 14px;
+  padding: 4px 4px 4px 14px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background-color: var(--tint);
@@ -1308,8 +1355,8 @@ html.dialog-open {
   display: grid;
   place-items: center;
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: var(--radius-sm);
   background: none;
@@ -1338,13 +1385,6 @@ html.dialog-open {
   margin-bottom: 16px;
 }
 
-.contact-call {
-  margin-bottom: 28px;
-  font-size: var(--fs-small);
-  color: var(--muted);
-}
-
-.contact-call a,
 .Info a {
   color: var(--navy);
   font-weight: 700;
@@ -1353,13 +1393,11 @@ html.dialog-open {
 
 /* Phone numbers stay on one line where there is room; the email address may wrap */
 @media (min-width: 360px) {
-  .contact-call a[href^="tel:"],
   .Info a[href^="tel:"] {
     white-space: nowrap;
   }
 }
 
-.contact-call a:hover,
 .Info a:hover {
   color: var(--accent-strong);
   text-decoration: underline;
@@ -1367,6 +1405,7 @@ html.dialog-open {
 }
 
 .contact-include {
+  margin-bottom: 24px;
   padding-top: 20px;
   border-top: 1px solid var(--border-soft);
 }
@@ -1402,6 +1441,7 @@ html.dialog-open {
 /* The form switch: data-form="off" swaps the form for the email routes */
 .contact-area[data-form="off"] .contact-form,
 .contact-area:not([data-form="off"]) .contact-offline,
+.contact-area:not([data-form="off"]) .contact-copy,
 .contact-area:not([data-form="off"]) .contact-routes {
   display: none;
 }
@@ -1429,8 +1469,10 @@ html.dialog-open {
   color: var(--on-dark);
 }
 
-.submitbtn:hover {
-  background-color: var(--accent-strong);
+@media (hover: hover) and (pointer: fine) {
+  .submitbtn:hover {
+    background-color: var(--accent-strong);
+  }
 }
 
 /* While sending: still navy, so it reads as busy rather than unavailable */
@@ -1446,9 +1488,12 @@ html.dialog-open {
   color: var(--navy);
 }
 
-.route-support:hover {
-  background-color: var(--navy);
-  color: var(--on-dark);
+@media (hover: hover) and (pointer: fine) {
+  .route-support:hover {
+    border-color: var(--accent-strong);
+    background-color: var(--accent-strong);
+    color: var(--on-dark);
+  }
 }
 
 .contact-form {
@@ -1559,6 +1604,11 @@ html.dialog-open {
 
 .Info_Icon,
 .Double_Icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   width: 32px;
   height: 32px;
   object-fit: contain;
@@ -1648,6 +1698,10 @@ html.dialog-open {
     transform: scale(1.1);
   }
 
+  .card:hover .card-cue svg {
+    transform: translateX(3px);
+  }
+
   .client-marquee:hover .marquee-track {
     animation-play-state: paused;
   }
@@ -1655,27 +1709,8 @@ html.dialog-open {
 
 /* Touch screens cannot point at a card, so Inquire sits under the text, always shown */
 @media (hover: none), (pointer: coarse) {
-  .service-card::after,
-  .Product-Item-Card::after {
+  .service-card::after {
     display: none;
-  }
-
-  .InqBtn,
-  .ProdInqBtn {
-    position: static;
-    margin-top: auto;
-    opacity: 1;
-    transform: none;
-  }
-
-  .InqBtn:active,
-  .ProdInqBtn:active {
-    transform: scale(0.95);
-  }
-
-  .service-card p,
-  .Product-Item-Card p {
-    margin-bottom: 16px;
   }
 }
 
@@ -1698,10 +1733,6 @@ html.dialog-open {
   .about-collage {
     width: min(260px, 70%);
     margin: 0 auto;
-  }
-
-  .partners-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .contact-main {
@@ -1765,7 +1796,8 @@ html.dialog-open {
   }
 
   .DownLogo {
-    width: 52px;
+    width: 44px;
+    height: 44px;
   }
 
   .section-heading {
@@ -1773,13 +1805,8 @@ html.dialog-open {
   }
 
   .section-icon {
-    width: 34px;
-    margin-bottom: 16px;
-  }
-
-  .section-icon--narrow {
-    width: 26px;
-    margin-bottom: 8px;
+    width: 30px;
+    height: 30px;
   }
 
   .expanded-card-scroll {
@@ -1804,13 +1831,13 @@ html.dialog-open {
   }
 
   .slider-btn {
-    width: 36px;
+    width: 44px;
     height: 48px;
   }
 
-  .slider-btn img {
-    width: 26px;
-    height: 26px;
+  .slider-icon {
+    width: 24px;
+    height: 24px;
   }
 
   .slider-container {
@@ -1822,12 +1849,49 @@ html.dialog-open {
     height: 130px;
   }
 
+  /* Services: compact cards, photo on the left, Inquire always shown under the text,
+     whatever the pointer (narrow windows on a desktop too) */
   .service-grid {
-    gap: 16px;
+    gap: 12px;
+  }
+
+  .service-card {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
+    padding: 14px;
+    text-align: left;
+  }
+
+  .service-card > :not(img) {
+    grid-column: 2;
   }
 
   .service-card img {
-    height: 130px;
+    grid-row: 1 / span 3;
+    width: 96px;
+    height: 96px;
+    margin: 0;
+  }
+
+  .service-card h3 {
+    margin: 0 0 4px;
+    font-size: 1.0625rem;
+  }
+
+  .service-card p {
+    margin-bottom: 12px;
+    font-size: var(--fs-small);
+  }
+
+  .service-card::after {
+    display: none;
+  }
+
+  .InqBtn {
+    justify-self: start;
+    padding: 8px 18px;
   }
 
   .expanded-card {
@@ -1841,26 +1905,6 @@ html.dialog-open {
   .Expanded-Content {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
-  }
-
-  .partners-grid {
-    gap: 36px 16px;
-  }
-
-  .partners-card img {
-    max-height: 80px;
-  }
-
-  .partners-card .partners-badge {
-    max-height: 130px;
-  }
-
-  .partners-card--tall img {
-    max-height: 220px;
-  }
-
-  .partners-card p {
-    font-size: var(--fs-small);
   }
 
   .marquee-set {
@@ -1914,14 +1958,16 @@ html.dialog-open {
   .nav-links li,
   .card,
   .slider-btn,
-  .DownLogo {
+  .DownLogo,
+  .card-cue svg {
     transition: none;
   }
 
   .nav-links li,
   .card:hover,
   .slider-btn:hover,
-  .DownLink:hover .DownLogo {
+  .DownLink:hover .DownLogo,
+  .card:hover .card-cue svg {
     transform: none;
   }
 
@@ -1943,41 +1989,1622 @@ html.dialog-open {
   }
 }
 
-
-/*Navigation Menu Section --End-- */
-
-/*Navigation Bar Section --End-- */
-
-/*Hero Section --Start-- */
-.dhero {
-  padding-left: 5%;
-  padding-right: 10%;
+/* Contact fallback for visitors without a mail app: the address as selectable text,
+   a Copy button, and a spoken confirmation */
+.contact-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 20px;
+  font-size: var(--fs-small);
 }
 
-.dhero h2{
-  font-size: 40px;
+.contact-copy p:first-child {
+  flex: 1 1 260px;
 }
 
-.dhero p{
-  font-size: 25px;
+.contact-address {
+  font-weight: 700;
+  color: var(--navy);
+  user-select: all;
+  -webkit-user-select: all;
+  overflow-wrap: anywhere;
 }
 
+.copy-address {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .copy-address:hover {
+    border-color: var(--accent-strong);
+    background-color: var(--accent-strong);
+    color: var(--on-dark);
+  }
+}
+
+.copy-address:active {
+  transform: scale(0.97);
+}
+
+.copy-status {
+  flex-basis: 100%;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.copy-status:empty {
+  display: none;
+}
+
+/* ==========================================================================
+   Concept C layer
+   ========================================================================== */
+
+/* The one orange action: Get in touch */
+.dbtn {
+  background-color: var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dbtn:hover {
+    background-color: var(--accent-strong);
+  }
+}
+
+/* Bands: About and Clients sit on cool grey, everything else on white */
+#about,
+#clients {
+  background-color: var(--canvas);
+}
+
+/* Section header: icon and title on the left, plain metadata on the right, a hairline under */
+.section-heading {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  max-width: var(--wide-width);
+  margin: 0 auto 32px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.section-icon {
+  width: 30px;
+  height: 30px;
+  color: var(--navy);
+}
+
+.section-heading h2 {
+  font-size: var(--fs-section);
+  letter-spacing: -0.01em;
+}
+
+.section-meta {
+  margin-left: auto;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#clients .section-heading {
+  margin-inline: var(--gutter);
+}
+
+@media (min-width: 1500px) {
+  #clients .section-heading {
+    margin-inline: auto;
+  }
+}
+
+/* Product cards: spec sheets. Image well, family name, brand line, product lines */
+.card {
+  text-align: left;
+  border: 1px solid var(--border);
+  padding: 8px 8px 16px;
+  overflow: hidden;
+}
+
+.card img {
+  height: 150px;
+  margin: 0 0 14px;
+  padding: 12px;
+  background-color: var(--canvas);
+  border-radius: var(--radius-sm);
+  box-sizing: content-box;
+  width: calc(100% - 24px);
+}
+
+.card h3,
+.card .card-brand,
+.card .card-lines,
+.card .card-cue {
+  margin-inline: 8px;
+}
+
+.card h3 {
+  font-size: 1.0625rem;
+  color: var(--navy);
+}
+
+.card .card-brand {
+  margin-top: -4px;
+  margin-bottom: 10px;
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.card .card-summary {
+  display: none;
+}
+
+.card-lines {
+  list-style: none;
+  display: grid;
+  gap: 5px;
+  font-size: var(--fs-label);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-lines li {
+  position: relative;
+  padding-left: 13px;
+}
+
+.card-lines li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 5px;
+  height: 5px;
+  background-color: var(--navy);
+}
+
+.card-lines .card-lines-more {
+  color: var(--muted);
+}
+
+.card-lines .card-lines-more::before {
+  display: none;
+}
+
+.card .card-cue {
+  align-self: stretch;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.card .card-cue {
+  margin-top: 14px;
+}
+
+.Non-Expanded {
+  justify-content: flex-start;
+}
+
+.Non-Expanded .card-cue {
+  margin-top: auto !important;
+}
+
+/* Popup: the family summary opens it */
+.Expanded-Intro {
+  max-width: 68ch;
+  margin: -12px auto 24px;
+  font-size: var(--fs-small);
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Services: a two-column list of service rows, photo left */
+.service-grid {
+  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+  gap: 16px;
+}
+
+.service-card {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  column-gap: 20px;
+  align-items: start;
+  padding: 18px;
+  text-align: left;
+  border: 1px solid var(--border);
+}
+
+.service-card > :not(img) {
+  grid-column: 2;
+}
+
+.service-card img {
+  grid-row: 1 / span 3;
+  width: 150px;
+  height: 120px;
+  margin: 0;
+  padding: 8px;
+  background-color: var(--canvas);
+  border-radius: var(--radius-sm);
+}
+
+.service-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.125rem;
+  color: var(--navy);
+}
+
+.service-card p {
+  margin-bottom: 14px;
+  font-size: var(--fs-small);
+}
+
+.service-card .InqBtn {
+  justify-self: start;
+  padding: 8px 18px;
+}
+
+.service-card::after {
+  display: none;
+}
+
+/* About: the story, and a company record beside it */
+.about-content {
+  max-width: var(--wide-width);
+  grid-template-columns: minmax(0, 68ch) minmax(280px, 400px);
+}
+
+.about_text {
+  font-size: 1.0625rem;
+}
+
+.about-aside {
+  display: grid;
+  gap: 24px;
+  justify-items: center;
+}
+
+.record {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+}
+
+.record > div {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 16px;
+}
+
+.record > div + div {
+  border-top: 1px solid var(--border-soft);
+}
+
+.record dt {
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.record dd {
+  font-size: var(--fs-small);
+}
+
+.about-collage {
+  width: min(220px, 60%);
+  filter: grayscale(1) contrast(1.05);
+}
+
+/* Partners and accreditations: a register */
+.register {
+  list-style: none;
+  max-width: var(--wide-width);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+}
+
+.register-row {
+  display: grid;
+  grid-template-columns: 180px minmax(200px, 1fr) minmax(0, 1.6fr);
+  gap: 28px;
+  align-items: start;
+  padding: 22px 26px;
+}
+
+.register-row + .register-row {
+  border-top: 1px solid var(--border-soft);
+}
+
+.register-mark {
+  display: flex;
+  align-items: center;
+  height: 56px;
+}
+
+.register-mark img {
+  max-height: 50px;
+  width: auto;
+  object-fit: contain;
+}
+
+
+.register-name h3,
+.register-name h4 {
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.register-scope {
+  margin-top: 4px;
+  font-size: var(--fs-label);
+  color: var(--muted);
+}
+
+.register-detail {
+  font-size: var(--fs-small);
+}
+
+.register-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.register-badges img {
+  height: 64px;
+  width: auto;
+}
+
+/* Clients: the marquee, then an A–Z index for anyone checking a reference */
+.client-index {
+  max-width: var(--wide-width);
+  margin-top: 24px;
+  padding: 0 var(--gutter);
+}
+
+.client-index summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--navy);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.client-index ul {
+  list-style: none;
+  columns: 4 200px;
+  column-gap: 32px;
+  margin-top: 16px;
+  font-size: var(--fs-small);
+}
+
+.client-index li {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border-soft);
+  break-inside: avoid;
+}
+
+
+.DownLink {
+  color: var(--navy);
+}
+
+@media (max-width: 1023px) {
+  .register-row {
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 12px 24px;
+  }
+
+  .register-detail {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 900px) {
+  .service-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .section-meta {
+    flex-basis: 100%;
+    margin-left: 44px;
+  }
+
+  .service-card {
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: 14px;
+    padding: 14px;
+  }
+
+  .service-card img {
+    width: 96px;
+    height: 96px;
+    padding: 4px;
+  }
+
+  .register-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+  }
+
+  .register-detail {
+    grid-column: auto;
+  }
+
+  .record > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+
+/* ==========================================================================
+   Build pass 1 (build/spec-sheet): phones carry the same content in less height
+   ========================================================================== */
+@media (max-width: 600px) {
+  /* Popup products as compact rows: photo left, name, description and Inquire right */
+  .Product-Item-Card {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
+    padding: 12px;
+    text-align: left;
+  }
+
+  .Product-Item-Card > :not(img) {
+    grid-column: 2;
+  }
+
+  .Product-Item-Card img {
+    grid-row: 1 / span 3;
+    width: 88px;
+    height: 88px;
+    margin: 0;
+    padding: 4px;
+    background-color: var(--canvas);
+    border-radius: var(--radius-sm);
+  }
+
+  .Product-Item-Card h4 {
+    margin: 0 0 4px;
+    font-size: var(--fs-small);
+  }
+
+  .Product-Item-Card p {
+    margin-bottom: 10px;
+    font-size: var(--fs-label);
+    line-height: 1.5;
+  }
+
+  .Product-Item-Card .ProdInqBtn {
+    justify-self: start;
+    padding: 8px 16px;
+  }
+
+  .Expanded-Content {
+    gap: 10px;
+  }
+
+  /* Register: logo beside the name, the statement beneath, smaller badges */
+  .register-row {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 8px 14px;
+    padding: 16px;
+  }
+
+  .register-mark {
+    height: 40px;
+  }
+
+  .register-mark img {
+    max-height: 36px;
+  }
+
+
+  .register-detail {
+    grid-column: 1 / -1;
+  }
+
+  .register-badges {
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .register-badges img {
+    height: 44px;
+  }
+
+  /* Company record: label and value side by side */
+  .record > div {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 10px;
+    padding: 9px 12px;
+  }
+
+  .about-collage {
+    width: min(160px, 50%);
+  }
+}
+
+/* ==========================================================================
+   Build pass 2 (build/spec-sheet)
+   ========================================================================== */
+
+/* Product popup as a spec sheet: left-aligned header, products as rows with the
+   photo in a well on the left, the product line as the lead, the description in
+   Steel, Inquire in the same place on every row */
+.expanded-card .Expanded-Logo {
+  margin: 0 0 8px;
+  width: 180px;
+}
+
+.Expanded-Header h3 {
+  margin: 0 56px 8px 0;
+  text-align: left;
+  color: var(--navy);
+}
+
+.Expanded-Intro {
+  max-width: 72ch;
+  margin: 0 0 20px;
+  text-align: left;
+}
+
+.Expanded-Category {
+  margin: 24px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.Expanded-Content {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+  gap: 12px;
+}
+
+.Product-Item-Card {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: start;
+  padding: 14px;
+  text-align: left;
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.Product-Item-Card > :not(img) {
+  grid-column: 2;
+}
+
+.Product-Item-Card img {
+  grid-row: 1 / span 3;
+  width: 132px;
+  height: 112px;
+  margin: 0;
+  padding: 8px;
+  background-color: var(--canvas);
+  border-radius: var(--radius-sm);
+  box-sizing: border-box;
+}
+
+.Product-Item-Card h4 {
+  margin: 0 0 6px;
+  font-size: var(--fs-body);
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.Product-Item-Card p {
+  margin-bottom: 12px;
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.Product-Item-Card .ProdInqBtn {
+  justify-self: start;
+  margin-top: 0;
+  padding: 8px 18px;
+}
+
+/* Carousel position: plain Steel metadata under the row */
+.slider-position {
+  max-width: var(--wide-width);
+  margin: 8px auto 0;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider-position:empty {
+  display: none;
+}
+
+/* A–Z client index: a drawn chevron shows whether it is open */
+.client-index summary {
+  gap: 8px;
+  list-style: none;
+}
+
+.client-index summary::-webkit-details-marker {
+  display: none;
+}
+
+.client-index summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s var(--ease-out), margin 0.2s var(--ease-out);
+}
+
+.client-index[open] summary::after {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .client-index summary:hover {
+    border-color: var(--navy);
+  }
+}
+
+/* About story toggle: phones only */
+.about-toggle {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  /* Popup rows: the phone sizes from pass 1 */
+  .Product-Item-Card {
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 14px;
+    padding: 12px;
+  }
+
+  .Product-Item-Card img {
+    width: 88px;
+    height: 88px;
+    padding: 4px;
+  }
+
+  .Product-Item-Card h4 {
+    font-size: var(--fs-small);
+  }
+
+  /* Carousel: the next card peeks in, and cards are as tall as their content */
+  .card {
+    flex-basis: 86%;
+  }
+
+  .card-slider {
+    align-items: flex-start;
+  }
+
+  .client-index ul {
+    columns: 2;
+    column-gap: 20px;
+  }
+
+  .about_text.is-collapsed > :not(:first-child) {
+    display: none;
+  }
+
+  .about-toggle {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 4px;
+    padding: 8px 18px;
+    border: 1.5px solid var(--navy);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--navy);
+    font: inherit;
+    font-size: var(--fs-label);
+    font-weight: 500;
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-index summary::after {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Polish pass (build/spec-sheet)
+   ========================================================================== */
+
+/* Schneider certifications as text: the badges beside them are too small to read */
+.register-certs {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 4px 20px;
+  margin-top: 12px;
+  font-size: var(--fs-label);
+  line-height: 1.45;
+}
+
+.register-certs li {
+  position: relative;
+  padding-left: 13px;
+}
+
+.register-certs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  background-color: var(--navy);
+}
+
+.register-badges {
+  margin-top: 12px;
+}
+
+/* Product cards: the product lines keep their distance from the footer rule */
+.card-lines {
+  margin-bottom: 16px;
+}
+
+/* Services: the odd seventh row centres instead of leaving a hole */
+@media (min-width: 901px) {
+  .service-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 8px);
+  }
+}
+
+/* Clients: the A–Z toggle sits close under the Pause control */
+.client-index {
+  margin-top: 12px;
+}
+
+/* About: the partner names link to the register, where each partnership is stated once */
+.about-partners-link a {
+  color: var(--navy);
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   Phone call routes (build/spec-sheet)
+   ========================================================================== */
+
+/* "Email or call our engineers directly": on phones, calling is a button beside the
+   email routes, not a text link further down. Wider screens show the numbers in the
+   details column beside the routes. */
+.contact-calls {
+  display: none;
+}
+
+.route-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--navy);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.15s var(--ease-out);
+}
+
+.route-call svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.route-call:active {
+  transform: scale(0.97);
+}
+
+/* Contact details: the phone, mobile and email links get a 44px-tall tap area
+   without changing how the lines look */
+.Info a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -12px;
+}
+
+@media (max-width: 600px) {
+  .contact-area[data-form="off"] .contact-calls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+}
+
+/* ==========================================================================
+   Richer pass (build/spec-sheet): more finish, same structure
+   ========================================================================== */
+
+/* Type: section titles read as chapter heads */
+:root {
+  --fs-section: 2.5rem;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --fs-section: 1.875rem;
+  }
+}
+
+/* Section header: the drawn icon sits in a navy tile */
+.section-icon {
+  box-sizing: content-box;
+  width: 24px;
+  height: 24px;
+  padding: 9px;
+  border-radius: var(--radius);
+  background-color: var(--navy);
+  color: var(--on-dark);
+  stroke-width: 1.6;
+}
+
+.section-heading {
+  align-items: center;
+  gap: 10px 16px;
+  padding-bottom: 18px;
+}
+
+@media (max-width: 600px) {
+  .section-icon {
+    width: 20px;
+    height: 20px;
+    padding: 8px;
+  }
+
+  .section-meta {
+    margin-left: 52px;
+  }
+}
+
+/* Hero: a larger headline and a quiet second route beside the orange action */
+.dhero h1 {
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dbtn-ghost {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.75);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dbtn-ghost:hover {
+    background-color: var(--on-dark);
+    color: var(--gray);
+  }
+}
+
+/* Depth: cards sit just above the page and lift a little under the pointer */
+.card,
+.service-card,
+.record,
+.register,
+.contact-main {
+  box-shadow: 0 1px 2px rgb(4 16 44 / 0.06), 0 6px 18px rgb(4 16 44 / 0.06);
+}
+
+.service-card {
+  transition: box-shadow 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover {
+    box-shadow: 0 2px 4px rgb(4 16 44 / 0.06), 0 14px 30px rgb(4 16 44 / 0.12);
+    transform: translateY(-2px);
+  }
+}
+
+/* About: story and record side by side (wide screens), then the field photos */
+@media (min-width: 901px) {
+  .about-content {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+    gap: 48px;
+  }
+}
+
+.about_text {
+  max-width: 64ch;                     /* about 75 characters a line */
+}
+
+.field-photos {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 16px;
+  max-width: var(--wide-width);
+  margin: 40px auto 0;
+}
+
+.field-photos img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgb(4 16 44 / 0.08), 0 8px 22px rgb(4 16 44 / 0.12);
+}
+
+@media (max-width: 900px) {
+  .field-photos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .field-photos li:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .field-photos img {
+    height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .field-photos {
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .field-photos img {
+    height: 150px;
+  }
+}
+
+/* Register: Schneider's badges under its name; certifications in one clean column */
+.register-name .register-badges {
+  margin-top: 14px;
+}
+
+.register-name .register-badges img {
+  height: 56px;
+}
+
+.register-certs {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.register-mark {
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--canvas);
+}
+
+
+/* Phones: service rows with a smaller photo so titles get the width */
+@media (max-width: 600px) {
+  .service-card {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .service-card img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .hero-actions .dbtn {
+    flex: 1 1 auto;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card {
+    transition: none;
+  }
+
+  .service-card:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   About: the honeycomb, emphasised (build/spec-sheet)
+   ========================================================================== */
+
+/* The team's honeycomb sits beside the story, at its natural size, in a warm
+   tone drawn from the brand orange; the shadow follows the hexagons */
+.about-honeycomb {
+  width: 100%;
+  margin: 0;
+  align-self: center;
+}
+
+.about-honeycomb img {
+  margin-inline: auto;
+}
+
+.about-honeycomb img {
+  width: min(440px, 100%);
+  filter: url("#warm-duotone") drop-shadow(0 14px 28px rgb(4 16 44 / 0.22));
+}
+
+.duotone-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+@media (min-width: 901px) {
+  .about-content {
+    grid-template-columns: minmax(0, 64ch) minmax(280px, 460px);
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .about-honeycomb img {
+    width: min(240px, 70vw);
+  }
+}
+
+/* Company record: a full-width strip under the story */
+.record--strip {
+  max-width: var(--wide-width);
+  margin: 40px auto 0;
+}
+
+@media (min-width: 901px) {
+  .record--strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .record--strip > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 14px 18px;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .record--strip > div:nth-child(-n + 4) {
+    border-top: 0;
+  }
+
+  .record--strip > div:not(:nth-child(4n + 1)) {
+    border-left: 1px solid var(--border-soft);
+  }
+}
+
+.about-honeycomb figcaption {
+  margin-top: 14px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   About as one panel (build/spec-sheet)
+   ========================================================================== */
+
+/* Story, honeycomb, company record and field photos sit in one white panel, so
+   the section reads as a single, compact unit. Inside it the record and photos
+   drop their own borders and shadows (no box inside a box). */
+.about-panel {
+  max-width: var(--wide-width);
+  padding: 36px 40px 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  box-shadow: 0 1px 2px rgb(4 16 44 / 0.06), 0 6px 18px rgb(4 16 44 / 0.06);
+}
+
+.about-panel .about-content,
+.about-panel .record--strip,
+.about-panel .field-photos {
+  max-width: none;
+}
+
+.about-panel .about-content {
+  gap: 32px;
+}
+
+.about-panel .about-honeycomb img {
+  width: min(380px, 100%);
+}
+
+.about-panel .record--strip {
+  margin: 28px 0 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--canvas);
+  box-shadow: none;
+}
+
+.about-panel .record--strip > div {
+  padding: 12px 14px;
+}
+
+.about-panel .field-photos {
+  margin-top: 28px;
+  gap: 12px;
+}
+
+.about-panel .field-photos img {
+  height: 220px;
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .about-panel {
+    padding: 24px;
+  }
+
+  .about-panel .field-photos img {
+    height: 170px;
+  }
+
+  .about-panel .about-honeycomb img {
+    width: min(260px, 75%);
+  }
+}
+
+@media (max-width: 600px) {
+  .about-panel {
+    margin-inline: calc(-1 * var(--gutter) + 8px);
+    padding: 20px 16px;
+  }
+
+  .about-panel .field-photos img {
+    height: 130px;
+  }
+}
+
+/* ==========================================================================
+   Type and colour with more life (build/spec-sheet)
+   ========================================================================== */
+
+:root {
+  --font-display: "Barlow Semi Condensed", "Roboto", Arial, sans-serif;
+  --ink: #1F2A44;                      /* navy-tinted text: 14.3:1 on white, 12.6:1 on Canvas */
+  --muted: #4F5B6E;                    /* Steel, deeper: 6.9:1 on white, 6.1:1 on Canvas */
+  --orange-text: #B54200;              /* orange for small text: 5.6:1 on white, 4.95:1 on Canvas */
+  --hero-accent: #FF8A3D;              /* the hero's "Innovation" on night navy */
+}
+
+/* Headings, names and labels in the display face */
+h1,
+h2,
+h3,
+h4,
+.nav-links a,
+.dbtn,
+.hero-highlights strong,
+.card .card-cue,
+.slider-position,
+.section-meta,
+.record dt,
+.InqBtn,
+.ProdInqBtn,
+.submitbtn,
+.route-support,
+.route-call,
+.copy-address,
+.client-index summary,
+.about-toggle,
+.footer-links a {
+  font-family: var(--font-display);
+}
+
+/* Section titles: navy, larger (the display face is narrower than Roboto) */
+.section-heading h2 {
+  font-size: calc(var(--fs-section) * 1.1);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--navy);
+}
+
+/* Hero: a bigger headline with the brand's orange on its last word */
+.dhero h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.hero-accent {
+  color: var(--hero-accent);
+}
+
+.hero-highlights strong {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+}
+
+/* Section metadata and record labels as small engineered labels */
+.section-meta {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.record dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--orange-text);
+}
+
+/* Names and titles: navy display face; brand lines in orange */
+.card h3,
+.service-card h3,
+.register-name h3,
+.register-name h4,
+.Expanded-Header h3,
+.Product-Item-Card h4 {
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  color: var(--navy);
+}
+
+.card h3 {
+  font-size: 1.1875rem;
+}
+
+.service-card h3 {
+  font-size: 1.25rem;
+}
+
+.register-name h3,
+.register-name h4 {
+  font-size: 1.1875rem;
+}
+
+.Product-Item-Card h4 {
+  font-size: 1.0625rem;
+}
+
+.card .card-brand {
+  font-weight: 600;
+  color: var(--orange-text);
+}
+
+.card .card-cue svg,
+.card-lines li::before,
+.register-certs li::before,
+.contact-include li::before {
+  color: var(--accent);
+}
+
+.card-lines li::before,
+.register-certs li::before,
+.contact-include li::before {
+  background-color: var(--orange-text);
+}
+
+.card .card-cue {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.slider-position {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Links: navy with an orange underline */
+.about-partners-link a,
+.contact-address {
+  color: var(--navy);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+/* Navigation: the display face, a touch of tracking */
+.nav-links a {
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: 0.01em;
+}
+
+/* Buttons: the display face at 600 */
+.dbtn,
+.InqBtn,
+.ProdInqBtn,
+.submitbtn,
+.route-support,
+.route-call,
+.copy-address {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
 
 .dbtn {
-  display: inline-block;
-  padding: 15px 25px;
-  border-radius: 5px;
-  background-color: #1900f7;
-  text-decoration: none;
-  font-size: 18px; /* Adjust the font size as needed */
-  font-weight: bold;
-  color: rgb(190, 190, 190);
-  cursor: pointer;
-  transition-duration: .5s;
+  font-size: 1.125rem;
 }
 
-.dbtn:hover {
-  background-color: #fc8f00;
+/* The quote of the About story: the company name in navy */
+.about_text strong {
+  color: var(--navy);
 }
-/*Hero Section --End-- */
-/*Header Section --End-- */
+
+
+/* Client marquee: the strip is its own pause control. Focus pauses it and shows a
+   ring; a tap toggles .is-paused (IndexPage.Js); hover pauses on pointer devices. */
+.client-marquee {
+  cursor: pointer;
+}
+
+.client-marquee:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.client-marquee:focus-visible .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee {
+    cursor: default;
+  }
+}
+
+/* ==========================================================================
+   About: the story wraps around the honeycomb (build/spec-sheet)
+   ========================================================================== */
+
+/* Wide screens: the honeycomb floats right and the story follows its hexagon
+   outline, so there is no box of white space between them. The outline is a
+   polygon traced from the image's transparent edge, in percentages, so it scales
+   with the honeycomb. The company record joins the flow as a two-column block and
+   fills the space left of the lower hexagons. */
+@media (min-width: 901px) {
+  .about-panel .about-content {
+    display: flow-root;
+  }
+
+  .about-panel .about-honeycomb {
+    position: relative;
+    float: right;
+    width: min(46%, 560px);
+    margin: 0 0 36px 24px;
+    shape-outside: polygon(100% 0%, 12.1% 0%, 6.8% 4.9%, 4.9% 6.7%, 2.9% 8.3%, 1% 10.1%, 0.7% 11.7%, 4.2% 15%, 6.2% 16.6%, 11.7% 21.7%, 11.1% 23.3%, 9.1% 24.9%, 3.6% 30%, 0% 33.4%, 2% 35%, 7.2% 39.9%, 9.1% 41.7%, 11.1% 43.3%, 11.4% 45.1%, 6.2% 50%, 4.2% 51.6%, 0.7% 54.9%, 1.3% 56.7%, 4.9% 60.1%, 6.8% 61.7%, 12.1% 66.6%, 10.4% 68.4%, 6.8% 71.7%, 4.9% 73.3%, 1.3% 76.7%, 1.3% 78.3%, 3.3% 80%, 5.2% 81.6%, 10.7% 86.8%, 12.4% 88.3%, 37.8% 89.9%, 39.7% 91.7%, 41.7% 93.3%, 47.2% 98.4%, 48.9% 100%, 38% 100%, 38% calc(100% + 30px), 100% calc(100% + 30px)) border-box;
+    shape-margin: 18px;
+  }
+
+  .about-panel .about-honeycomb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+  /* The caption hangs under the bottom hexagon, outside the float's box, so the
+     outline percentages measure the image alone; the outline's last step reaches
+     down around the caption (inside the float's bottom margin) to keep text off it */
+  .about-panel .about-honeycomb figcaption {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 38%;
+    margin-top: 6px;
+  }
+
+  .about-panel .about_text {
+    max-width: none;
+    font-size: 1.125rem;
+  }
+
+  /* Lines that pass the honeycomb keep a readable measure */
+  .about-panel .about_text p {
+    max-width: 66ch;
+  }
+
+  .about-panel .record--strip {
+    width: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 24px 0 0;
+  }
+
+  .about-panel .record--strip > div:nth-child(-n + 4) {
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .about-panel .record--strip > div:nth-child(-n + 2) {
+    border-top: 0;
+  }
+
+  .about-panel .record--strip > div:not(:nth-child(4n + 1)) {
+    border-left: 0;
+  }
+
+  .about-panel .record--strip > div:nth-child(even) {
+    border-left: 1px solid var(--border-soft);
+  }
+
+  /* An odd last fact spans both columns */
+  .about-panel .record--strip > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Narrow screens: story, honeycomb, then the record (the markup puts the figure
+   first so the float can wrap on wide screens) */
+@media (max-width: 900px) {
+  .about-panel .about-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-panel .about-honeycomb {
+    order: 2;
+  }
+
+  .about-panel .record--strip {
+    order: 3;
+    margin-top: 28px;
+  }
+}
+
+/* Company record: each value sits right under its label, whatever the row height */
+.record--strip > div {
+  align-content: start;
+}
+
+/* Hero sentence: a readable measure at every width */
+.hero-text {
+  max-width: 62ch;
+}
+
+/* ==========================================================================
+   Showcase bands (build/spec-sheet): Products and Services lead the page
+   ========================================================================== */
+
+/* Products: a full-width brand-navy band, so the white spec cards read as a
+   catalogue display. Brand navy (not the hero's night navy) marks a clear step
+   below the hero. */
+#products {
+  --focus: var(--focus-on-dark);
+  background-color: var(--navy);
+  color: var(--on-dark);
+}
+
+#products .section-heading {
+  border-bottom-color: rgb(255 255 255 / 0.2);
+}
+
+#products .section-heading h2 {
+  color: var(--on-dark);
+}
+
+/* The icon tile turns over: white tile, navy drawing */
+#products .section-icon {
+  background-color: var(--on-dark);
+  color: var(--navy);
+}
+
+#products .section-meta,
+#products .slider-position {
+  color: var(--on-dark-muted);
+}
+
+#products .slider-btn {
+  color: var(--on-dark);
+}
+
+#products .slider-btn[aria-disabled="true"] {
+  opacity: 0.35;
+}
+
+/* Cards keep dark text; on the navy their white edge is enough, so no shadow
+   (a blurred shadow on a dark band reads as a glow) */
+#products .card {
+  color: var(--ink);
+  box-shadow: none;
+}
+
+#products .card:has(.card-open:focus-visible) {
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #products .card:hover {
+    box-shadow: none;
+  }
+}
+
+/* Services: the Canvas band, each service numbered 01 to 07 in the orange label
+   style, so the list reads as a sequence from design to maintenance */
+#services {
+  background-color: var(--canvas);
+}
+
+#services .service-grid {
+  counter-reset: service;
+}
+
+#services .service-card h3::before {
+  counter-increment: service;
+  content: counter(service, decimal-leading-zero);
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--orange-text);
+}
+
+/* About moves to white, so it does not merge with the Services band; its panel
+   keeps its hairline and shadow */
+#about {
+  background-color: var(--page);
+}

@@ -17,6 +17,7 @@ Both are Claude Code skill collections, installed per machine. None of their fil
   - The files live in `.agents/skills/`, linked into `.claude/skills/`.
   - `skills-lock.json` (committed) pins the exact source commit, so every machine gets the same version.
   - `npx skills update` updates them; review the lockfile change before committing it.
+- **Versions this workflow was written against:** Impeccable 4.12.0, and AI for UI at `emilkowalski/skills@cdc447a` (all 20 skills). After an update, re-read the changed skills' instructions and check the rules below still hold.
 
 | | **Impeccable** | **AI for UI** (Emil Kowalski) |
 |---|---|---|
@@ -74,7 +75,7 @@ Both are Claude Code skill collections, installed per machine. None of their fil
 
    Where current code differs, that is a finding for the motion phase, not something to change during visual work.
 6. **Reduced motion is gentler, not zero.** Under `prefers-reduced-motion: reduce`, remove movement and position changes but keep short opacity and color changes that explain a state. Both collections agree on this.
-7. **One authored moment.** Impeccable's craft floor and AI for UI's frequency gate say the same thing: the hero is the page's one authored motion. Everything else is quiet feedback. No identical scroll-reveal on every section, and no motion added because it is possible.
+7. **One authored moment.** Impeccable's craft floor and AI for UI's frequency gate say the same thing: the hero is the page's one authored motion. Everything else is quiet feedback. No identical scroll-reveal on every section, and no motion added because it is possible. The one sanctioned exception is the client logo marquee, kept because it is part of the original site; it must stay pausable, stop off screen, and stand still under reduced motion (it is recorded as an approved exception in `.impeccable/config.json`).
 8. **Learned rules go into DESIGN.md's existing sections.** `/learn-taste` must not add new top-level sections, because Impeccable reads DESIGN.md's eight fixed sections. Map its sections like this:
 
    | learn-taste section | Goes in |
@@ -95,7 +96,7 @@ Both are Claude Code skill collections, installed per machine. None of their fil
 1. Every animation has a purpose: feedback, spatial consistency, state indication, preventing a jarring change, or (on the hero only) explanation.
 2. Don't animate an element just because it can be animated.
 3. Responsiveness and performance come first. An interaction must answer within one frame; motion never delays it.
-4. No excessive or distracting motion: no infinite decorative loops outside the hero, no parallax, no bounce.
+4. No excessive or distracting motion: no infinite decorative loops outside the hero (the client marquee is the one owner-approved exception, see rule 7), no parallax, no bounce.
 5. Accessibility and reduced motion ship with the change, not as a follow-up.
 6. Motion matches the company's industrial engineering identity (below).
 7. No unnecessary dependencies.
@@ -145,6 +146,18 @@ Bring every motion on the site up to AI for UI's standard and the motion identit
 
 **Run the read-only audit whenever you're ready.** The restored layout is the one the motion attaches to. The structural items from the retired redesign's critique (Services as a lifecycle strip, popups as spec lists, the phone catalogue) no longer apply.
 
+**Drift from the 30 November merge.** Merging `main` from GitHub (commit `036ea8a`) brought in an older commit, `a1fcd2b` "CSS Reconfigure Pt 1" from December 2024. It appends rules to the end of IndexStyle.css that override the restored hero, plus a logo click handler in Header.Js. Measured in the browser:
+
+| Change | Effect | DESIGN.md says |
+|---|---|---|
+| `.dbtn` background `#1900f7`, text `rgb(190, 190, 190)` bold, 5px radius | "Get in touch" turns bright blue with grey text (4.74:1) | Navy `#001E5E`, white text (15.6:1), 10px radius |
+| `.dbtn:hover` background `#fc8f00` | Grey text on orange measures 1.25:1, which fails | Orange Strong `#CC4A00` with white text (4.6:1) |
+| `.dhero p` font-size 25px at every width | On a 390px phone the paragraph runs to 14 lines; the button lands at the bottom of the first screen and the facts row below it | clamp(1rem, 1.4vw, 1.25rem); 0.97rem on phones |
+| `.dhero` padding 5% / 10% after the media queries | Replaces the 16px phone gutter | 5%, 16px at 768px and below |
+| Logo click calls `window.scrollTo({ behavior: "smooth" })` | Duplicates the logo link's own jump to `#header` and ignores reduced motion | Reduced motion is honoured everywhere |
+
+**Resolved (30 November 2026):** at the owner's request the appended CSS rules and the Header.Js logo handler were removed. The hero measures as DESIGN.md says again (navy button with white text, 10px radius, 20px paragraph on desktop and 15.5px on phones), and the logo link's own jump to `#header` handles the scroll to top. The section-marker comments from the same commit stay.
+
 ### Current motion inventory
 
 | Element | Trigger | How often | Current motion |
@@ -154,6 +167,7 @@ Bring every motion on the site up to AI for UI's standard and the motion identit
 | Scroll-down chevron | Hover | Occasional | Grows to 110% over 0.3s (pointer devices only); otherwise still |
 | Navbar on scroll | Crossing 40px of scroll | Frequent | Padding 20px → 6px and logo height shrink over 0.3s; frosted gray background fades in over 0.3s |
 | Nav links, buttons | Hover | Frequent | Color and fill change in 0.2–0.3s (navy to Orange Strong) |
+| Logo | Click | Occasional | The link jumps to `#header`; the page's `scroll-behavior: smooth` animates it, and reduced motion makes it instant |
 | Product cards | Hover | Frequent | Scale to 1.04 with a deeper shadow over 0.3s `--ease-out` (pointer devices only); keyboard focus deepens the shadow only |
 | Carousel arrows | Hover, press | Frequent | Grow to 110% on hover (pointer only), press to 90%; the row smooth-scrolls one card per press |
 | Inquire reveal | Hover or focus on a service or popup item card | Frequent | A 20% black dim and the navy Inquire fade in over 0.3s; touch screens show Inquire statically |

@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#333333">
+<meta name="theme-color" content="#04102C">
 <title>IControlTech Inc.</title>
+<meta name="description" content="iControlTech Inc. is an experienced system integrator for automation and power and energy management systems, from design, supply and installation to testing, commissioning and preventive maintenance.">
 <link rel="icon" href="Images/Company Logo/iCTI ShortLogo.png" type="image/png">
 <!-- Roboto is served from this site (assets/fonts); the Latin file covers this page's text -->
 <link rel="preload" href="assets/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" type="text/css" href="IndexStyle.css">
 </head>
 <body>
@@ -32,6 +34,12 @@
           </a>
         </div>
 
+        <!-- Below 1024px, once the page scrolls, a call shortcut appears in the bar -->
+        <a class="nav-quick-call" href="tel:+637270019284" aria-label="Call (63) 7-2700-19284">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Call</span>
+        </a>
+
         <div class="nav-container">
           
           <button type="button" class="hamburger-btn" id="burger-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">
@@ -55,9 +63,12 @@
         
       </nav>
       <div class="dhero" id="dhero">
-        <h1>Enabling business to stay ahead through Innovation</h1>
+        <h1>Enabling business to stay ahead through <span class="hero-accent">Innovation</span></h1>
         <p class="hero-text"><strong>iControlTech Inc.</strong> is an experienced system integrator for automation and power and energy management systems, from design, supply and installation to testing, commissioning and preventive maintenance. Our clients include critical infrastructure in airports and the power and water sector, as well as manufacturing and commercial sites.</p>
-        <a href="#contact" class="dbtn">Get in touch</a>
+        <div class="hero-actions">
+          <a href="#contact" class="dbtn">Get in touch</a>
+          <a href="#products" class="dbtn dbtn-ghost">Explore products</a>
+        </div>
         <ul class="hero-highlights">
           <li><strong>2013</strong><span>Established</span></li>
           <li><strong>24/7</strong><span>Technical support</span></li>
@@ -70,20 +81,21 @@
   <script src="Header.Js"></script>
 
   <a href="#products" class="DownLink" aria-label="Scroll to products">
-    <img src="Images/web/downlogo.webp" alt="" class="DownLogo" id="scrollToProducts" width="192" height="192">
+    <svg class="DownLogo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path stroke-width="2.4" d="M5 9l7 7 7-7"/></svg>
   </a>
 
   <main id="main">
   <section id="products" class="section">
     <div class="section-heading">
-      <img src="Images/web/icons/products.webp" alt="" class="section-icon" width="96" height="96">
+      <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6"/><path stroke-width="3" d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
       <h2>Our Products</h2>
+      <p class="section-meta">7 product families &middot; 30 product lines</p>
     </div>
     <!-- A row of cards that scrolls sideways: the arrows step one card, touch screens
          swipe, and Tab moves through the cards (see Products.Js) -->
     <div class="product-carousel">
       <button type="button" class="slider-btn slider-prev" aria-label="Previous products" aria-controls="product-slider">
-        <img src="Images/web/icons/arrow-left.webp" alt="" width="96" height="96">
+        <svg class="slider-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path stroke-width="2.6" d="M15 5l-7 7 7 7"/></svg>
       </button>
       <div class="slider-container" id="product-slider">
         <div class="card-slider">
@@ -385,16 +397,18 @@
         </div>
       </div>
       <button type="button" class="slider-btn slider-next" aria-label="Next products" aria-controls="product-slider">
-        <img src="Images/web/icons/arrow-right.webp" alt="" width="96" height="96">
+        <svg class="slider-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path stroke-width="2.6" d="M9 5l7 7-7 7"/></svg>
       </button>
     </div>
+    <p class="slider-position" id="slider-position"></p>
   </section>
   <script src="Products.Js"></script>
 
   <section id="services" class="section">
     <div class="section-heading">
-      <img src="Images/web/icons/services.webp" alt="" class="section-icon" width="96" height="96">
+      <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17.5h18"/><path d="M5 17.5V15a7 7 0 0 1 14 0v2.5"/><path d="M10 8.5V6h4v2.5"/><path d="M12 6v5"/></svg>
       <h2>Our Services</h2>
+      <p class="section-meta">7 services &middot; design to maintenance</p>
     </div>
     <div class="container">
       <div class="service-grid">
@@ -447,68 +461,117 @@
 
   <section id="about" class="section">
     <div class="section-heading">
-      <img src="Images/web/icons/about.webp" alt="" class="section-icon" width="98" height="96">
+      <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V3h14v18"/><path d="M3 21h18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/><path d="M11 21v-3h2v3"/></svg>
       <h2>About Us</h2>
     </div>
+    <div class="container about-panel">
     <div class="container about-content">
+      <figure class="about-honeycomb">
+        <!-- Warm duotone: shadows in Night Navy, highlights in a warm cream from the brand orange -->
+        <svg class="duotone-defs" aria-hidden="true" focusable="false" width="0" height="0">
+          <filter id="warm-duotone" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0"/>
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues="0.016 0.78 1"/>
+              <feFuncG type="table" tableValues="0.063 0.42 0.92"/>
+              <feFuncB type="table" tableValues="0.173 0.27 0.84"/>
+            </feComponentTransfer>
+          </filter>
+        </svg>
+        <img src="Images/web/about/collage4-560.webp" alt="A honeycomb of photos of the iControlTech team at work on site" loading="lazy" decoding="async" width="560" height="925">
+        <figcaption>Our team, on site.</figcaption>
+      </figure>
       <div class="about_text">
         <p><strong>iControlTech Inc.</strong> is an experienced system integrator and offers various services from the design, supply, installation, testing, commissioning, and preventive maintenance services for Automation and Power/Energy Management systems.</p>
         <p>We pride ourselves on delivering high-quality products and services to our clients. With our strong track record, we have earned the trust and loyalty of a diverse range of clients from industries such as critical infrastructure in the airports, power and water sector, manufacturing, and commercial sector.</p>
         <p>The company was started in January 2013 under sole proprietorship with IControlTech Electrical and Industrial Services as its registered name and was formally incorporated as IControlTech Inc. in May. Since then, the company has established partnerships and achieved certifications and accreditations with the following leaders in Drives, Automation, and Digital Energy.</p>
-        <ul class="about-partners">
-          <li>Certified Alliance System Integrator Partner of Schneider Electric for Automation, SCADA System &amp; Power Management System.</li>
-          <li>Authorized System Integrator &amp; Service Partner of Danfoss-Vacon Power Conversion units for Hybrid Electrification solution.</li>
-          <li>Authorized Service Partner of Control Techniques (NIDEC) Drives.</li>
-          <li>Authorized partner of NARADA for Battery Energy Storage System.</li>
-        </ul>
+        <p class="about-partners-link">Schneider Electric, Danfoss-Vacon, Control Techniques (Nidec) and Narada: <a href="#partners">see each partnership under Our Partners</a>.</p>
         <p>The company employs experienced and certified System Engineers, who provide 24/7 technical support. It is also a licensed contractor under the Philippine Contractors Accreditation Board (PCAB) and holds a Platinum Membership under Philippine Government Electronic Procurement System (PhilGEPS).</p>
       </div>
-      <img src="Images/web/about/collage4.webp" alt="" class="about-collage" loading="lazy" decoding="async" width="307" height="507">
+      <dl class="record record--strip" aria-label="Company record">
+        <div><dt>Started</dt><dd>January 2013, as IControlTech Electrical and Industrial Services (sole proprietorship)</dd></div>
+        <div><dt>Incorporated</dt><dd>IControlTech Inc.</dd></div>
+        <div><dt>Scope</dt><dd>Design, supply, installation, testing, commissioning and preventive maintenance</dd></div>
+        <div><dt>Systems</dt><dd>Automation and Power/Energy Management</dd></div>
+        <div><dt>Technical support</dt><dd>24/7, by certified System Engineers</dd></div>
+        <div><dt>Contractor licence</dt><dd>PCAB (Philippine Contractors Accreditation Board)</dd></div>
+        <div><dt>Government procurement</dt><dd>PhilGEPS Platinum Membership</dd></div>
+      </dl>
+    </div>
+    <!-- Field work, from the same photos as the hero -->
+    <ul class="container field-photos" aria-label="Our engineers at work">
+      <li><img src="Images/Welcome Banner/BannerPhoto4.jpg" alt="Engineers reviewing a SCADA screen in a control room" loading="lazy" decoding="async" width="1169" height="1004"></li>
+      <li><img src="Images/Welcome Banner/BannerPhoto6.jpg" alt="An engineer working inside an open control panel" loading="lazy" decoding="async" width="1618" height="927"></li>
+      <li><img src="Images/Welcome Banner/BannerPhoto2.jpg" alt="Wiring a control cabinet on site" loading="lazy" decoding="async" width="1169" height="882"></li>
+    </ul>
     </div>
   </section>
 
   <section id="partners" class="section">
     <div class="section-heading">
-      <img src="Images/web/icons/partners.webp" alt="" class="section-icon section-icon--wide" width="151" height="96">
+      <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 11l5-5 4 1.5"/><path d="M22 11l-5-5-5 2-3 3 2 2 3-2"/><path d="M6 12l5 5a1.4 1.4 0 0 0 2 0l1-1 1 1a1.4 1.4 0 0 0 2 0l2-2"/></svg>
       <h2>Our Partners</h2>
+      <p class="section-meta">4 technology partners</p>
     </div>
-    <ul class="container partners-grid">
-      <li class="partners-card">
-        <img src="Images/web/partners-section/schneider-1.webp" alt="Schneider Electric" loading="lazy" decoding="async" width="350" height="105">
-        <p>Certified Partner - Industrial Automation &amp; Digital Energy</p>
+    <ol class="container register">
+      <li class="register-row">
+        <div class="register-mark"><img src="Images/web/partners-section/schneider-1.webp" alt="Schneider Electric" loading="lazy" decoding="async" width="350" height="105"></div>
+        <div class="register-name">
+          <h3>Schneider Electric</h3>
+          <p class="register-scope">Certified Partner - Industrial Automation &amp; Digital Energy</p>
+          <div class="register-badges" aria-hidden="true">
+            <img src="Images/web/partners-section/schneider-4.webp" alt="" loading="lazy" decoding="async" width="276" height="159">
+            <img src="Images/web/partners-section/schneider-2.webp" alt="" loading="lazy" decoding="async" width="216" height="216">
+            <img src="Images/web/partners-section/schneider-3.webp" alt="" loading="lazy" decoding="async" width="137" height="216">
+          </div>
+        </div>
+        <div class="register-detail">
+          <p>Certified Alliance System Integrator Partner of Schneider Electric for Automation, SCADA System &amp; Power Management System.</p>
+          <ul class="register-certs" aria-label="Schneider Electric certifications">
+            <li>Certified Alliance System Integrator</li>
+            <li>EcoXpert Critical Power Certified</li>
+            <li>EcoStruxure Plant Certified: Control System</li>
+            <li>EcoStruxure Plant Certified: SCADA &amp; Telemetry</li>
+            <li>EcoStruxure Plant Certified: PLC Modernization</li>
+          </ul>
+        </div>
       </li>
-      <li class="partners-card">
-        <img src="Images/web/partners-section/schneider-2.webp" alt="EcoXpert Critical Power Certified by Schneider Electric" class="partners-badge" loading="lazy" decoding="async" width="216" height="216">
+      <li class="register-row">
+        <div class="register-mark"><img src="Images/web/partners-section/danfoss.webp" alt="Danfoss" loading="lazy" decoding="async" width="316" height="156"></div>
+        <div class="register-name">
+          <h3>Danfoss-Vacon</h3>
+          <p class="register-scope">Authorized Partner for Intelligent Power Conversion System for Smart Grid</p>
+        </div>
+        <div class="register-detail"><p>Authorized System Integrator &amp; Service Partner of Danfoss-Vacon Power Conversion units for Hybrid Electrification solution.</p></div>
       </li>
-      <li class="partners-card">
-        <img src="Images/web/partners-section/schneider-4.webp" alt="Certified Alliance System Integrator, Schneider Electric" loading="lazy" decoding="async" width="276" height="159">
+      <li class="register-row">
+        <div class="register-mark"><img src="Images/web/partners-section/nidec.webp" alt="Nidec Control Techniques" loading="lazy" decoding="async" width="413" height="93"></div>
+        <div class="register-name">
+          <h3>Control Techniques (Nidec)</h3>
+          <p class="register-scope">Authorized Drive Service Partner</p>
+        </div>
+        <div class="register-detail"><p>Authorized Service Partner of Control Techniques (NIDEC) Drives.</p></div>
       </li>
-      <li class="partners-card partners-card--tall">
-        <img src="Images/web/partners-section/schneider-3.webp" alt="Schneider Electric EcoStruxure Plant certifications: Control System, SCADA and Telemetry, PLC Modernization" loading="lazy" decoding="async" width="137" height="216">
+      <li class="register-row">
+        <div class="register-mark"><img src="Images/web/partners-section/narada.webp" alt="Narada Battery Energy Storage Systems" loading="lazy" decoding="async" width="359" height="85"></div>
+        <div class="register-name">
+          <h3>Narada</h3>
+          <p class="register-scope">Authorized Partner</p>
+        </div>
+        <div class="register-detail"><p>Authorized partner of NARADA for Battery Energy Storage System.</p></div>
       </li>
-      <li class="partners-card">
-        <img src="Images/web/partners-section/nidec.webp" alt="Nidec Control Techniques" loading="lazy" decoding="async" width="413" height="93">
-        <p>Authorized Drive Service Partner</p>
-      </li>
-      <li class="partners-card">
-        <img src="Images/web/partners-section/danfoss.webp" alt="Danfoss" loading="lazy" decoding="async" width="316" height="156">
-        <p>Authorized Partner for Intelligent Power Conversion System for Smart Grid</p>
-      </li>
-      <li class="partners-card">
-        <img src="Images/web/partners-section/narada.webp" alt="Narada Battery Energy Storage Systems" loading="lazy" decoding="async" width="359" height="85">
-        <p>Authorized Partner</p>
-      </li>
-    </ul>
+    </ol>
   </section>
 
   <section id="clients" class="section">
     <div class="section-heading">
-      <img src="Images/web/icons/clients.webp" alt="" class="section-icon" width="96" height="96">
+      <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 13h18"/></svg>
       <h2>Our Clients/Projects</h2>
+      <p class="section-meta">26 organizations</p>
     </div>
     <!-- The logos scroll past in a loop. The second list repeats the first so the loop
          has no gap; it is hidden from screen readers. See IndexPage.Js for the pause. -->
-    <div class="client-marquee" id="client-marquee">
+    <div class="client-marquee" id="client-marquee" tabindex="0" aria-label="Client logos, scrolling. They stop while this has focus or is pointed at, and a tap stops or restarts them.">
       <div class="marquee-track">
         <ul class="marquee-set">
           <li><img src="Images/web/clients-logo/acenergy.webp" alt="ACEnergy" width="142" height="51" loading="lazy" decoding="async"></li>
@@ -568,18 +631,42 @@
         </ul>
       </div>
     </div>
-    <div class="marquee-controls">
-      <button type="button" class="marquee-toggle" id="marquee-toggle" aria-controls="client-marquee" hidden>
-        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14"/></svg>
-        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg>
-        <span class="marquee-toggle-label">Pause logos</span>
-      </button>
-    </div>
+    <details class="container client-index">
+      <summary>All 26 clients, A&ndash;Z</summary>
+      <ul>
+          <li>ACEnergy</li>
+          <li>ACRE</li>
+          <li>Amorita</li>
+          <li>BDO</li>
+          <li>Clark Water</li>
+          <li>Cushman &amp; Wakefield</li>
+          <li>DENR</li>
+          <li>Dusit Thani</li>
+          <li>FSI</li>
+          <li>IONICS</li>
+          <li>Mactan-Cebu</li>
+          <li>Manila Water</li>
+          <li>Mariveles Water District</li>
+          <li>Maynilad</li>
+          <li>MCWD</li>
+          <li>Midori</li>
+          <li>MNL</li>
+          <li>One Subic</li>
+          <li>Pepsi</li>
+          <li>PMFTC</li>
+          <li>PrimeWater</li>
+          <li>Sagara Metro Plastics</li>
+          <li>Shell</li>
+          <li>Sofitel</li>
+          <li>Twin Aces Industries</li>
+          <li>UNIDO</li>
+      </ul>
+    </details>
   </section>
 
   <section id="contact" class="section">
     <div class="section-heading">
-      <img src="Images/web/icons/contact.webp" alt="" class="section-icon section-icon--narrow" width="71" height="96">
+      <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       <h2>Contact Us</h2>
     </div>
 
@@ -594,10 +681,29 @@
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
           </button>
         </p>
+        <div class="contact-include">
+          <h3>What to include</h3>
+          <ul>
+            <li>The site or facility, and where it is</li>
+            <li>The system or equipment involved, with model numbers if you have them</li>
+            <li>What you need: design, supply, installation, commissioning or maintenance</li>
+            <li>Your timeline</li>
+          </ul>
+        </div>
         <p class="contact-offline">Email or call our engineers directly.</p>
         <div class="contact-routes">
-          <a class="submitbtn route-project" href="mailto:support@icontroltech.com?subject=New%20project%20inquiry">Email about a new project</a>
-          <a class="route-support" href="mailto:support@icontroltech.com?subject=Support%20request">Email for support on an existing system</a>
+          <a class="submitbtn route-project" href="mailto:support@icontroltech.com?subject=New%20project%20inquiry&amp;body=%0A%0ASite%20or%20facility%3A%0ASystem%20and%20model%20numbers%3A%0AWork%20needed%3A%0ATimeline%3A%0A">Email about a new project</a>
+          <a class="route-support" href="mailto:support@icontroltech.com?subject=Support%20request&amp;body=%0A%0ASite%20or%20facility%3A%0ASystem%20and%20model%20numbers%3A%0AWork%20needed%3A%0ATimeline%3A%0A">Email for support on an existing system</a>
+        </div>
+        <!-- Phones: call routes beside the email routes (both numbers as listed in the details) -->
+        <div class="contact-calls">
+          <a class="route-call" href="tel:+637270019284"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call (63) 7-2700-19284</span></a>
+          <a class="route-call" href="tel:+639177912660"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call mobile +(63) 917-7912660</span></a>
+        </div>
+        <div class="contact-copy">
+          <p>No mail app on this device? Write to <span class="contact-address">support@icontroltech.com</span> from any email account.</p>
+          <button type="button" class="copy-address" data-copy="support@icontroltech.com">Copy address</button>
+          <p class="copy-status" role="status" aria-live="polite"></p>
         </div>
         <form class="contact-form" id="contactForm" action="Email.php" method="post">
           <div class="field">
@@ -630,39 +736,29 @@
           <p class="form-status" role="status" aria-live="polite"></p>
           <button type="submit" class="submitbtn contact-send">Send message</button>
         </form>
-        <p class="contact-call">Or call <a href="tel:+637270019284">(63) 7-2700-19284</a> or <a href="tel:+639177912660">+(63) 917-7912660</a>.</p>
-        <div class="contact-include">
-          <h3>What to include</h3>
-          <ul>
-            <li>The site or facility, and where it is</li>
-            <li>The system or equipment involved, with model numbers if you have them</li>
-            <li>What you need: design, supply, installation, commissioning or maintenance</li>
-            <li>Your timeline</li>
-          </ul>
-        </div>
       </div>
 
       <div class="contact-info">
         <address class="contact-details">
           <div class="Info">
-            <img src="Images/web/contact-logo/hours.webp" alt="" class="Double_Icon" width="96" height="96" loading="lazy" decoding="async">
+            <svg class="Double_Icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             <p>Business Hours: 8:00 am - 5:00 pm / Monday - Friday</p>
             <p>8:00 am - 2:00 pm / Saturday</p>
           </div>
           <div class="Info">
-            <img src="Images/web/contact-logo/telephone.webp" alt="" class="Info_Icon" width="96" height="90" loading="lazy" decoding="async">
+            <svg class="Info_Icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19h16v-4l-3-5H7l-3 5z"/><path d="M7 7c3-2 7-2 10 0"/><circle cx="12" cy="15" r="2"/></svg>
             <p>Telephone Number: <a href="tel:+637270019284">(63) 7-2700-19284</a></p>
           </div>
           <div class="Info">
-            <img src="Images/web/contact-logo/mobile.webp" alt="" class="Info_Icon" width="96" height="96" loading="lazy" decoding="async">
+            <svg class="Info_Icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg>
             <p>Mobile Number: <a href="tel:+639177912660">+(63) 917-7912660</a></p>
           </div>
           <div class="Info">
-            <img src="Images/web/contact-logo/email.webp" alt="" class="Info_Icon" width="96" height="69" loading="lazy" decoding="async">
+            <svg class="Info_Icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
             <p>Email: <a href="mailto:support@icontroltech.com">support@icontroltech.com</a></p>
           </div>
           <div class="Info">
-            <img src="Images/web/contact-logo/location.webp" alt="" class="Double_Icon" width="96" height="96" loading="lazy" decoding="async">
+            <svg class="Double_Icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
             <p>228 Chestnut St., Brgy. San Roque, 1801 Marikina City, Metro Manila</p>
           </div>
         </address>

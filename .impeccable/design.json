@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T01:46:22.298Z",
+  "generatedAt": "2026-11-30T15:26:31.031Z",
   "title": "Design System: iControlTech Inc. Website",
   "extensions": {
     "colorMeta": {
       "icontrol-navy": {
         "role": "primary",
-        "displayName": "iControl Navy",
+        "displayName": "Navy",
         "canonical": "#001E5E",
         "tonalRamp": [
           "#000728",
@@ -21,22 +21,7 @@
       },
       "icontrol-orange": {
         "role": "secondary",
-        "displayName": "iControl Orange",
-        "canonical": "#FF6600",
-        "tonalRamp": [
-          "#1A0400",
-          "#421500",
-          "#6F2801",
-          "#A03E04",
-          "#D45509",
-          "#FC7A3D",
-          "#FDB699",
-          "#FFE9E1"
-        ]
-      },
-      "icontrol-orange-strong": {
-        "role": "secondary",
-        "displayName": "iControl Orange Strong",
+        "displayName": "Orange Action",
         "canonical": "#CC4A00",
         "tonalRamp": [
           "#1A0400",
@@ -47,6 +32,21 @@
           "#FE7842",
           "#FEB59A",
           "#FEE9E2"
+        ]
+      },
+      "icontrol-orange-strong": {
+        "role": "secondary",
+        "displayName": "Orange Deep",
+        "canonical": "#A83C00",
+        "tonalRamp": [
+          "#1A0400",
+          "#431401",
+          "#712703",
+          "#A23C08",
+          "#CB5D2E",
+          "#F38053",
+          "#FEB59A",
+          "#FFE9E2"
         ]
       },
       "orange-light": {
@@ -66,17 +66,17 @@
       },
       "hero-gray": {
         "role": "neutral",
-        "displayName": "Hero Gray",
-        "canonical": "#333333",
+        "displayName": "Night Navy",
+        "canonical": "#04102C",
         "tonalRamp": [
-          "#0B0B0B",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#A5A5A5",
-          "#C9C9C9",
-          "#EEEEEE"
+          "#030A1D",
+          "#152442",
+          "#314262",
+          "#4F6184",
+          "#6F83A7",
+          "#91A6CB",
+          "#B9CAE9",
+          "#E9EFF9"
         ]
       },
       "page": {
@@ -111,77 +111,77 @@
       },
       "card-gray": {
         "role": "neutral",
-        "displayName": "Card Gray",
-        "canonical": "#F9F9F9",
+        "displayName": "Canvas",
+        "canonical": "#EEF1F6",
         "tonalRamp": [
-          "#0B0B0B",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#A5A5A5",
-          "#C9C9C9",
-          "#EEEEEE"
+          "#0A0B0D",
+          "#232529",
+          "#404246",
+          "#5F6166",
+          "#808287",
+          "#A2A5AA",
+          "#C7C9CD",
+          "#EEEEF0"
         ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#222222",
+        "canonical": "#1F2A44",
         "tonalRamp": [
-          "#0B0B0B",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#A5A5A5",
-          "#C9C9C9",
-          "#EEEEEE"
+          "#050A1A",
+          "#19243E",
+          "#35415D",
+          "#54617E",
+          "#7482A1",
+          "#96A5C5",
+          "#BDC9E4",
+          "#EAEEF7"
         ]
       },
       "muted": {
         "role": "neutral",
-        "displayName": "Muted",
-        "canonical": "#666666",
+        "displayName": "Steel",
+        "canonical": "#4F5B6E",
         "tonalRamp": [
-          "#0B0B0B",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#A5A5A5",
-          "#C9C9C9",
-          "#EEEEEE"
+          "#050B16",
+          "#1B2536",
+          "#374355",
+          "#566275",
+          "#768397",
+          "#99A6BB",
+          "#BFCADB",
+          "#EBEFF4"
         ]
       },
       "border": {
         "role": "neutral",
-        "displayName": "Border",
-        "canonical": "#CCCCCC",
+        "displayName": "Hairline",
+        "canonical": "#D3D9E2",
         "tonalRamp": [
-          "#0B0B0B",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#A5A5A5",
-          "#C9C9C9",
-          "#EEEEEE"
+          "#090B0F",
+          "#21252C",
+          "#3D424A",
+          "#5C6269",
+          "#7D838B",
+          "#A0A5AE",
+          "#C5C9D0",
+          "#EDEEF1"
         ]
       },
       "border-soft": {
         "role": "neutral",
-        "displayName": "Border Soft",
-        "canonical": "#DDDDDD",
+        "displayName": "Hairline Soft",
+        "canonical": "#E2E7EE",
         "tonalRamp": [
-          "#0B0B0B",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#A5A5A5",
-          "#C9C9C9",
-          "#EEEEEE"
+          "#090B0F",
+          "#22252A",
+          "#3E4248",
+          "#5D6268",
+          "#7E8389",
+          "#A1A5AC",
+          "#C6C9CF",
+          "#EDEEF0"
         ]
       },
       "field-border": {
@@ -202,16 +202,16 @@
       "tint": {
         "role": "neutral",
         "displayName": "Tint",
-        "canonical": "#F4F4F4",
+        "canonical": "#EEF1F6",
         "tonalRamp": [
-          "#0B0B0B",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#A5A5A5",
-          "#C9C9C9",
-          "#EEEEEE"
+          "#0A0B0D",
+          "#232529",
+          "#404246",
+          "#5F6166",
+          "#808287",
+          "#A2A5AA",
+          "#C7C9CD",
+          "#EEEEF0"
         ]
       },
       "error-red": {
@@ -391,25 +391,25 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The original navy \"Get in touch\" button; turns Orange Strong on hover.",
+      "description": "The one orange button, \"Get in touch\"; turns Orange Deep on hover.",
       "html": "<div class=\"ds-gray-stage\"><a href=\"#\" class=\"ds-btn-primary\">Get in touch</a></div>",
-      "css": ".ds-gray-stage { padding: 24px; background-color: #333333; border-radius: 10px; } .ds-btn-primary { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 16px 36px; border-radius: 10px; background-color: var(--navy, #001E5E); color: #fff; font-size: 1.125rem; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.3s; } .ds-btn-primary:hover { background-color: var(--accent-strong, #CC4A00); } .ds-btn-primary:focus-visible { outline: 3px solid #FFB27A; outline-offset: 3px; }"
+      "css": ".ds-gray-stage { padding: 24px; background-color: #04102C; border-radius: 6px; } .ds-btn-primary { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 16px 36px; border-radius: 6px; background-color: #CC4A00; color: #fff; font-size: 1.125rem; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.3s; } .ds-btn-primary:hover { background-color: var(--accent-strong, #A83C00); } .ds-btn-primary:focus-visible { outline: 3px solid #FFB27A; outline-offset: 3px; }"
     },
     {
       "name": "Service Card with Inquire",
       "kind": "card",
       "refersTo": "card-service",
-      "description": "White, centred service card. Pointing at it (or focusing its link) dims it and shows the navy Inquire in its centre, as on the original; touch screens show Inquire under the text.",
+      "description": "White, centred service card. Pointing at it (or focusing its link) dims the photo only and shows the navy Inquire over the photo, so the title and text stay readable; touch screens and phones show Inquire under the text.",
       "html": "<div class=\"ds-stage\"><div class=\"ds-service\"><div class=\"ds-media\" aria-hidden=\"true\"><svg width=\"56\" height=\"56\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#9A9A9A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1.5\"/><rect x=\"7\" y=\"6\" width=\"10\" height=\"6\" rx=\"0.5\"/><path d=\"M8 16h2M14 16h2\"/></svg></div><h3>Electrical Energy Audit</h3><p>Power Quality Analysis &amp; Load Profiling Services for compliance to RA11285 - Energy Efficiency and Conservation Act.</p><a href=\"#\" class=\"ds-inq\">Inquire<span class=\"ds-vh\"> about Electrical Energy Audit</span></a></div></div>",
-      "css": ".ds-stage { padding: 24px; background-color: #FFFFFF; } .ds-service { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); position: relative; display: flex; flex-direction: column; align-items: center; width: 300px; padding: 20px; text-align: center; background-color: #fff; border: 1px solid #CCCCCC; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); } .ds-media { display: flex; align-items: center; justify-content: center; height: 150px; margin-bottom: 10px; } .ds-service h3 { margin: 8px 0 10px; font-size: 1.375rem; line-height: 1.35; color: #222222; } .ds-service p { margin: 0; color: #666666; line-height: 1.6; } .ds-service::after { content: \"\"; position: absolute; inset: 0; border-radius: inherit; background-color: rgba(0, 0, 0, 0.2); opacity: 0; pointer-events: none; transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-inq { position: absolute; top: 50%; left: 50%; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 24px; border-radius: 5px; background-color: #001E5E; color: #fff; font-weight: 500; text-decoration: none; opacity: 0; transform: translate(-50%, -50%); transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s; } .ds-service:hover::after, .ds-service:focus-within::after, .ds-service:hover .ds-inq, .ds-service:focus-within .ds-inq { opacity: 1; } .ds-inq:hover { background-color: #CC4A00; } .ds-inq:focus-visible { outline: 3px solid #001E5E; outline-offset: 2px; } .ds-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } @media (hover: none), (pointer: coarse) { .ds-service::after { display: none; } .ds-inq { position: static; margin-top: 16px; opacity: 1; transform: none; } }"
+      "css": ".ds-stage { padding: 24px; background-color: #FFFFFF; } .ds-service { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); position: relative; display: flex; flex-direction: column; align-items: center; width: 300px; padding: 20px; text-align: center; background-color: #fff; border: 1px solid #D3D9E2; border-radius: 6px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); } .ds-media { display: flex; align-items: center; justify-content: center; height: 150px; margin-bottom: 10px; } .ds-service h3 { margin: 8px 0 10px; font-size: 1.375rem; line-height: 1.35; color: #222222; } .ds-service p { margin: 0; color: #5C6370; line-height: 1.6; } .ds-service::after { content: \"\"; position: absolute; inset: 0 0 auto; height: 180px; border-radius: 6px 10px 0 0; background-color: rgba(0, 0, 0, 0.2); opacity: 0; pointer-events: none; transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-inq { position: absolute; top: 95px; left: 50%; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 24px; border-radius: 4px; background-color: #001E5E; color: #fff; font-weight: 500; text-decoration: none; opacity: 0; transform: translate(-50%, -50%); transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s; } .ds-service:hover::after, .ds-service:focus-within::after, .ds-service:hover .ds-inq, .ds-service:focus-within .ds-inq { opacity: 1; } .ds-inq:hover { background-color: #A83C00; } .ds-inq:focus-visible { outline: 3px solid #001E5E; outline-offset: 2px; } .ds-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } @media (hover: none), (pointer: coarse) { .ds-service::after { display: none; } .ds-inq { position: static; margin-top: 16px; opacity: 1; transform: none; } }"
     },
     {
       "name": "Product Card",
       "kind": "card",
       "refersTo": "card-product",
-      "description": "Light gray product family card from the carousel: photo shown whole, title (a button covering the card), summary. Lifts to 104% on hover with pointer devices.",
-      "html": "<div class=\"ds-stage\"><div class=\"ds-pcard\"><div class=\"ds-media\" aria-hidden=\"true\"><svg width=\"56\" height=\"56\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#9A9A9A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1.5\"/><rect x=\"7\" y=\"6\" width=\"10\" height=\"6\" rx=\"0.5\"/><path d=\"M8 16h2M14 16h2\"/></svg></div><h3><button type=\"button\" class=\"ds-open\">Motor Variable Frequency Drives and Soft Starters</button></h3><p>Boost energy efficiency and sustainability with Altivar's motor control solutions.</p></div></div>",
-      "css": ".ds-pcard { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); position: relative; display: flex; flex-direction: column; width: 290px; padding: 20px; text-align: center; background-color: #F9F9F9; border: 1px solid #CCCCCC; border-radius: 5px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); cursor: pointer; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s; } .ds-pcard h3 { margin: 0 0 10px; font-size: 1.125rem; line-height: 1.35; color: #222222; } .ds-pcard p { margin: 0; font-size: 0.875rem; line-height: 1.6; color: #666666; } .ds-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; } .ds-open::after { content: \"\"; position: absolute; inset: 0; border-radius: 5px; } .ds-open:focus-visible { outline: none; } .ds-open:focus-visible::after { outline: 3px solid #001E5E; } @media (hover: hover) and (pointer: fine) { .ds-pcard:hover { transform: scale(1.04); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14); } }"
+      "description": "Light gray product family card from the carousel: photo shown whole, title (a button covering the card), summary, and a navy \"View N products\" line counted from the popup. Lifts to 104% on hover with pointer devices.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-pcard\"><div class=\"ds-media\" aria-hidden=\"true\"><svg width=\"56\" height=\"56\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#9A9A9A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1.5\"/><rect x=\"7\" y=\"6\" width=\"10\" height=\"6\" rx=\"0.5\"/><path d=\"M8 16h2M14 16h2\"/></svg></div><h3><button type=\"button\" class=\"ds-open\">Motor Variable Frequency Drives and Soft Starters</button></h3><p>Boost energy efficiency and sustainability with Altivar's motor control solutions.</p><p class=\"ds-cue\">View 5 products ›</p></div></div>",
+      "css": ".ds-pcard { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); position: relative; display: flex; flex-direction: column; width: 290px; padding: 20px; text-align: center; background-color: #FFFFFF; border: 1px solid #D3D9E2; border-radius: 4px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); cursor: pointer; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s; } .ds-pcard h3 { margin: 0 0 10px; font-size: 1.125rem; line-height: 1.35; color: #222222; } .ds-pcard p { margin: 0; font-size: 0.875rem; line-height: 1.6; color: #5C6370; } .ds-pcard .ds-cue { margin-top: 14px; font-weight: 500; color: #001E5E; } .ds-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; } .ds-open::after { content: \"\"; position: absolute; inset: 0; border-radius: 4px; } .ds-open:focus-visible { outline: none; } .ds-open:focus-visible::after { outline: 3px solid #001E5E; } @media (hover: hover) and (pointer: fine) { .ds-pcard:hover { transform: scale(1.04); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14); } }"
     },
     {
       "name": "Carousel Arrow",
@@ -425,7 +425,7 @@
       "refersTo": "marquee-toggle",
       "description": "Pauses and resumes the client logo marquee; label switches between \"Pause logos\" and \"Play logos\". Hidden with reduced motion.",
       "html": "<button type=\"button\" class=\"ds-toggle\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"><path d=\"M8 5v14M16 5v14\"/></svg><span>Pause logos</span></button>",
-      "css": ".ds-toggle { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border: 1px solid #CCCCCC; border-radius: 5px; background-color: #fff; color: #001E5E; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: border-color 0.2s; } .ds-toggle:hover { border-color: #001E5E; } .ds-toggle:focus-visible { outline: 3px solid #001E5E; outline-offset: 2px; }"
+      "css": ".ds-toggle { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border: 1px solid #D3D9E2; border-radius: 4px; background-color: #fff; color: #001E5E; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: border-color 0.2s; } .ds-toggle:hover { border-color: #001E5E; } .ds-toggle:focus-visible { outline: 3px solid #001E5E; outline-offset: 2px; }"
     },
     {
       "name": "Send Button",
@@ -433,7 +433,7 @@
       "refersTo": "button-submit",
       "description": "Filled navy button for the contact routes and the form; Orange Strong on hover, navy at 70% while sending.",
       "html": "<button type=\"button\" class=\"ds-btn-submit\">Email about a new project</button> <button type=\"button\" class=\"ds-btn-submit\" disabled>Sending…</button>",
-      "css": ".ds-btn-submit { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: inline-flex; align-items: center; justify-content: center; min-width: 220px; min-height: 48px; padding: 12px 22px; font-size: 1rem; font-weight: 500; color: #fff; background-color: var(--navy, #001E5E); border: none; border-radius: 5px; cursor: pointer; transition: background-color 0.2s; } .ds-btn-submit:hover { background-color: var(--accent-strong, #CC4A00); } .ds-btn-submit:focus-visible { outline: 3px solid var(--navy, #001E5E); outline-offset: 2px; } .ds-btn-submit:disabled { background-color: var(--navy, #001E5E); opacity: 0.7; cursor: progress; }"
+      "css": ".ds-btn-submit { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: inline-flex; align-items: center; justify-content: center; min-width: 220px; min-height: 48px; padding: 12px 22px; font-size: 1rem; font-weight: 500; color: #fff; background-color: var(--navy, #001E5E); border: none; border-radius: 4px; cursor: pointer; transition: background-color 0.2s; } .ds-btn-submit:hover { background-color: var(--accent-strong, #A83C00); } .ds-btn-submit:focus-visible { outline: 3px solid var(--navy, #001E5E); outline-offset: 2px; } .ds-btn-submit:disabled { background-color: var(--navy, #001E5E); opacity: 0.7; cursor: progress; }"
     },
     {
       "name": "Topic Chip",
@@ -441,7 +441,7 @@
       "refersTo": "topic-chip",
       "description": "\"Asking about …\" in Contact, set by any Inquire; it also fills the email subject. The clear button resets it.",
       "html": "<p class=\"ds-chip\"><span>Asking about <strong>Altivar Process (ATV600 and ATV900)</strong></span><button type=\"button\" class=\"ds-chip-clear\" aria-label=\"Clear the product you're asking about\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg></button></p>",
-      "css": ".ds-chip { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 520px; margin: 0; padding: 6px 6px 6px 14px; border: 1px solid #CCCCCC; border-radius: 5px; background-color: #F4F4F4; font-size: 0.9375rem; color: #222222; } .ds-chip strong { color: var(--navy, #001E5E); } .ds-chip-clear { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 5px; background: none; color: #666666; cursor: pointer; } .ds-chip-clear:hover { background-color: #DDDDDD; color: #222222; } .ds-chip-clear:focus-visible { outline: 3px solid var(--navy, #001E5E); outline-offset: 2px; }"
+      "css": ".ds-chip { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 520px; margin: 0; padding: 6px 6px 6px 14px; border: 1px solid #D3D9E2; border-radius: 4px; background-color: #EEF1F6; font-size: 0.9375rem; color: #222222; } .ds-chip strong { color: var(--navy, #001E5E); } .ds-chip-clear { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 4px; background: none; color: #5C6370; cursor: pointer; } .ds-chip-clear:hover { background-color: #DDDDDD; color: #222222; } .ds-chip-clear:focus-visible { outline: 3px solid var(--navy, #001E5E); outline-offset: 2px; }"
     },
     {
       "name": "Text Field",
@@ -449,39 +449,44 @@
       "refersTo": "input-field",
       "description": "Contact form field: visible label, white fill, Field Border edge, navy focus outline, Error Red when invalid.",
       "html": "<div class=\"ds-field\"><label for=\"ds-name\">Name</label><input class=\"ds-input\" id=\"ds-name\" type=\"text\" autocomplete=\"name\"></div>",
-      "css": ".ds-field { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: flex; flex-direction: column; gap: 6px; max-width: 360px; } .ds-field label { font-size: 0.9375rem; font-weight: 500; color: #222222; } .ds-input { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); width: 100%; padding: 12px; font-size: 1rem; color: #222222; border: 1px solid #8A9099; border-radius: 5px; background-color: #fff; box-sizing: border-box; } .ds-input:focus { outline: 2px solid var(--navy, #001E5E); outline-offset: 1px; } .ds-input[aria-invalid=\"true\"] { border-color: #B3261E; box-shadow: inset 0 0 0 1px #B3261E; }"
+      "css": ".ds-field { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: flex; flex-direction: column; gap: 6px; max-width: 360px; } .ds-field label { font-size: 0.9375rem; font-weight: 500; color: #222222; } .ds-input { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); width: 100%; padding: 12px; font-size: 1rem; color: #222222; border: 1px solid #8A9099; border-radius: 4px; background-color: #fff; box-sizing: border-box; } .ds-input:focus { outline: 2px solid var(--navy, #001E5E); outline-offset: 1px; } .ds-input[aria-invalid=\"true\"] { border-color: #B3261E; box-shadow: inset 0 0 0 1px #B3261E; }"
     }
   ],
   "narrative": {
-    "northStar": "The Original, Made Sound",
-    "overview": "This is the company's own look, the one live at icontroltech.com (git commit `44bdaa1` matches the live stylesheet exactly), kept recognisable and rebuilt properly underneath. A gray-washed photo slideshow opens the page with the tagline and a navy \"Get in touch\" button. Below it the page is white, with the diagonal orange ribbon fixed behind everything as you scroll. Each section opens with a centred heading and its small black icon: Our Products, Our Services, About Us, Our Partners, Our Clients/Projects, Contact Us. Products are a carousel of light cards with big black arrows, services a grid of white cards, partners a grid of logos with captions, and clients a slow logo marquee.\n\nThe owner's direction (30 November 2026): \"I don't want to move away too much from the original design.\" So visible change stays small, and the work goes into what visitors don't see: accessibility, keyboard paths, contrast, speed, image weight, a secure form handler. A short \"Engineer's Catalogue\" redesign (navy bands, left-aligned headings with orange rules, a registry of credentials, a client grid) was retired for this reason. Three of its parts stay because the owner chose them: the desktop menu links, the hero facts row, and the Contact section.",
+    "northStar": "Spec Sheet",
+    "overview": "Engineers buy by product line and model number, and procurement buyers check credentials. Concept C sets that information the way a good technical catalogue does: each section opens with a header row (icon, title, and plain metadata such as \"7 product families · 30 product lines\" on the right, over a hairline); product cards are spec sheets that name their brand line and list their product lines; services are scannable rows; the four technology partners form a register; About pairs the company's story with a short company record; clients keep their marquee and gain an A–Z index.\n\nIt deliberately does not make the whole site a datasheet. The photographic hero, the About story, and Contact stay human. One mid-page navy band only: Products, chosen by the owner on 30 November 2026 to give the core offer emphasis. An earlier catalogue build (29–30 November, never committed) was rolled back because it felt bland, then too heavy, and lost the original's identity. This version keeps what worked there (model lines on cards, the register) and drops what didn't (big count figures, navy bands, a static client grid, a stock orange rule under every heading).",
     "keyCharacteristics": [
-      "A white page over the fixed orange ribbon on landscape screens; plain white on portrait screens, as the original showed on phones.",
-      "A gray (#333 at 80%) wash over the hero photos, the scrolled bar, the phone menu, and a plain gray footer bar.",
-      "Navy is the button and link color; orange is the ribbon and the hover color of buttons.",
-      "Centred section headings with the original black icons.",
-      "Light, quiet cards: #F9F9F9 product cards with a thin #CCC edge, white service cards with a soft shadow.",
-      "One family, Roboto, at 400, 500 and 700."
+      "Section header rows: drawn icon, left-aligned title, plain metadata at right, hairline beneath.",
+      "Product cards as spec sheets: image well, family name, brand line, up to four product lines, \"View N products\".",
+      "A register of the four technology partners; a company record in About (accreditations live there and in the hero facts, not with the partners).",
+      "White and cool-grey bands for structure, plus one brand-navy showcase band for Products; night navy only for the hero, bar, menu and footer.",
+      "One orange action: Get in touch. Every other button is navy.",
+      "The client marquee stays, with an A–Z index beneath for checking a reference."
     ],
     "rules": [
       {
-        "name": "The Navy Button Rule",
-        "body": "Buttons are navy and turn orange (Orange Strong) on hover, as on the original site. The only outlined buttons are the nav Contact link and the support route.",
+        "name": "The Metadata Rule",
+        "body": "Counts and labels are plain Steel text in a header row or a record, never giant figures.",
         "section": "colors"
       },
       {
-        "name": "The White-on-Orange Rule",
-        "body": "White text sits only on Orange Strong or darker, never on the ribbon orange.",
+        "name": "The One Orange Rule",
+        "body": "Only Get in touch is orange; every other button is navy and hovers to Orange Deep.",
         "section": "colors"
       },
       {
-        "name": "The Gray Wash Rule",
-        "body": "A photo behind text always sits under the #333 wash at 80%, so white text reads on every slide.",
+        "name": "The Human Edges Rule",
+        "body": "The hero, the About story and Contact stay photographic or prose; the spec-sheet treatment is for products, services, credentials and the client index only.",
         "section": "colors"
       },
       {
-        "name": "The One Family Rule",
-        "body": "Roboto is the only face. No second typeface, italics or gradient text.",
+        "name": "The Night Navy Wash Rule",
+        "body": "Photos behind text sit under Night Navy, darkest behind the text. White text measured 12.4:1 or better on every slide at 1440×900 and 390×844.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Faces Rule",
+        "body": "Barlow Semi Condensed (600/700, self-hosted) for headings, names, labels, navigation and buttons; Roboto (400/500/700) for reading text. No third typeface, no italics, no gradient text.",
         "section": "typography"
       },
       {
@@ -496,19 +501,18 @@
       }
     ],
     "dos": [
-      "Do keep the site recognisable as icontroltech.com: the ribbon, the gray hero, the navy button, the centred headings with their icons, the carousel, the marquee.",
-      "Do put improvements under the hood first (accessibility, speed, contrast) and propose visible departures before building them.",
-      "Do keep buttons navy with the Orange Strong hover, and white text only on navy or Orange Strong.",
-      "Do keep page text at Ink (#222222) wherever it can sit over the ribbon.",
-      "Do show Inquire on keyboard focus and on touch screens, not only on hover.",
-      "Do give every moving thing a way to stop: pause off screen, a pause control for anything that loops, and a reduced-motion version.",
-      "Do show equipment photos whole (`object-fit: contain`)."
+      "Do open every section with the header row: icon, title, plain metadata, hairline.",
+      "Do list product lines on product cards, read from each card's own popup, so nothing can drift.",
+      "Do present the technology partners as one register, with each statement in the company's own wording; keep accreditations (PCAB, PhilGEPS) out of it.",
+      "Do keep the hero, the About story and Contact human: photographs and prose.",
+      "Do keep every action visible at rest, and give everything that moves a way to stop and a reduced-motion version.",
+      "Do show equipment photos whole (`object-fit: contain`) in their image wells."
     ],
     "donts": [
-      "Don't put white text on the ribbon orange (#FF6600); it measures 2.9:1.",
-      "Don't reintroduce the retired redesign's navy bands, left-aligned headings with orange rules, credential register or client grid without the owner asking.",
-      "Don't use background-attachment: fixed for the ribbon; it lives on a fixed layer behind the page.",
-      "Don't put muted gray text (#666) directly on the page where the ribbon can pass behind it; keep it inside cards.",
+      "Don't turn counts into big-number \"hero metric\" figures.",
+      "Don't add navy bands mid-page beyond the one Products band, or set the whole page as a datasheet.",
+      "Don't add eyebrow labels above section titles; metadata sits beside the title.",
+      "Don't add any fact, figure, certificate number or project that the company hasn't supplied.",
       "Don't introduce a second typeface or gradient text.",
       "Don't drop functional text below 11px, even on phones."
     ]
