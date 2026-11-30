@@ -21,6 +21,27 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
+  // Each card says how many products its popup holds. The count is read from the popup
+  // itself, so it can't drift from the content, and the card's button points at the line
+  // so screen readers hear it with the family name.
+  const chevron = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>';
+  cards.forEach((card, index) => {
+    const count = card.querySelectorAll(".Expanded .Product-Item-Card").length;
+    const face = card.querySelector(".Non-Expanded");
+    const opener = card.querySelector(".card-open");
+    if (!count || !face) {
+      return;
+    }
+    const cue = document.createElement("p");
+    cue.className = "card-cue";
+    cue.id = "card-cue-" + (index + 1);
+    cue.innerHTML = "View " + count + (count === 1 ? " product " : " products ") + chevron;
+    face.append(cue);
+    if (opener) {
+      opener.setAttribute("aria-describedby", cue.id);
+    }
+  });
+
   // Carousel: the row scrolls natively (swipe, trackpad, Tab), and the arrows step it
   // one card at a time. An arrow at the end of the row dims but keeps focus, so a
   // keyboard user pressing it is not dropped back to the top of the page.

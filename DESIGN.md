@@ -253,7 +253,7 @@ The original palette: navy and orange on white, with a charcoal gray for the pho
 - **Sections:** vertical padding clamp(56px, 7vw, 100px). The heading block is centred, 36px above its content (24px on phones). A 56px scroll margin keeps anchor jumps clear of the fixed bar.
 - **Hero:** at least 88% of the screen height. The text column (max 720px) sits on the left; on phones it anchors to the bottom. The black scroll chevron sits on the white page just below the hero.
 - **Products:** one row of cards that scrolls sideways, with an arrow each side: four cards in view from 1200px, three from 901px, two from 601px, one on phones (arrows still either side).
-- **Services:** an auto-fill grid (280px minimum, 20px gap): four columns at full width, one on phones.
+- **Services:** an auto-fill grid (280px minimum, 20px gap): four columns at full width. At 600px and below, compact cards in one column: a 96px photo on the left, title, description and Inquire on the right, 12px apart (the Services section went from 2,492px to 1,905px tall at 390px wide).
 - **About:** text beside the hexagon collage; stacked below 900px with the collage centred.
 - **Partners:** four columns. Schneider Electric's logo, EcoXpert and Certified Alliance in row one, Nidec, Danfoss and Narada in row two, and the certification badges spanning both rows on the right. Two columns below 900px.
 - **Clients:** the marquee, with the pause button centred under it.
@@ -290,18 +290,21 @@ Icons: the original black raster icons for section headings, carousel arrows and
 ### Buttons
 - **Get in touch:** navy fill, white 1.125rem medium, 16px × 36px, 10px radius, at least 48px tall; Orange Strong on hover. The hero's only button.
 - **Nav Contact (desktop):** a 2px white outline at 70%, 5px radius; hover fills white with gray text.
-- **Inquire:** navy fill, 10px × 24px, 5px radius, at least 44px tall, Orange Strong on hover. On a pointer device it appears in the centre of a service or popup item card when the card is pointed at or receives keyboard focus, over a 20% black dim, as on the original. On touch screens it sits under the text, always visible. Its accessible name includes the item ("Inquire about Modicon PAC"), and it sets the Contact topic.
+- **Inquire:** navy fill, 10px × 24px, 5px radius, at least 44px tall, Orange Strong on hover, presses to 97%. Its accessible name includes the item ("Inquire about Modicon PAC"), and it sets the Contact topic.
+  - **Service cards, pointer devices above 600px:** the original reveal, moved off the text. Pointing at the card, or focusing its Inquire, dims the photo area only (a 20% black layer over the top 180px) and fades Inquire in at the centre of the photo (95px from the card's top). The title and description are never covered.
+  - **Service cards on touch screens and at 600px and below:** Inquire sits under the text, always visible.
+  - **Inside a product popup:** every item shows Inquire under its text at rest, on every device.
 - **Route buttons (Contact, form off):** "Email about a new project" filled navy; "Email for support on an existing system" outlined navy. Both 48px tall.
 - **Send (form on):** filled navy, min 220px, 48px; while sending, navy at 70% with a progress cursor.
 
 ### Cards / Containers
-- **Product card:** card gray, 1px #CCC edge, 5px radius, centred: photo, title (a real button whose hit area covers the card), the family summary in Muted label size. Hover lifts it to 104% with a deeper shadow (pointer devices only).
-- **Service card:** white, 1px #CCC edge, 10px radius, centred: photo, title, description, Inquire.
+- **Product card:** card gray, 1px #CCC edge, 5px radius, centred: photo, title (a real button whose hit area covers the card), the family summary in Muted label size, then a navy "View N products ›" line (label size, 500) at the foot. N is counted by Products.Js from the card's own popup (3, 6, 8, 5, 3, 2, 3), and the title button is described by that line for screen readers. Hover lifts the card to 104% with a deeper shadow and nudges the chevron 3px right (pointer devices only).
+- **Service card:** white, 1px #CCC edge, 10px radius, centred: photo, title, description, Inquire. Compact and left-aligned at 600px and below (see Layout).
 - **Partner card:** no container: the logo, then its caption in Ink bold beneath (Schneider Electric, Nidec, Danfoss, Narada).
 
 ### Product Carousel (signature)
 - The row scrolls natively (swipe, trackpad, Tab between cards) and snaps to card edges.
-- The original black arrows (44px, 26px on phones) in 56px buttons step it one card at a time; at either end the arrow dims to 25% but stays focusable (`aria-disabled`).
+- The original black arrows (44px, 26px on phones) in buttons of 56×56px (44×48px on phones, the minimum touch target) step it one card at a time; at either end the arrow dims to 25% but stays focusable (`aria-disabled`).
 - A card opens its family popup on click, Enter or Space.
 
 ### Product Popup
@@ -326,7 +329,8 @@ Icons: the original black raster icons for section headings, carousel arrows and
 - **At rest:** transparent over the hero; the logo clamp(48px, 7vw, 104px) tall.
 - **Desktop (1024px and up):** links inline (Products, Services, About Us, Partners, Clients), then the outlined Contact. Links turn #CCC on hover, as on the original.
 - **Below 1024px:** the hamburger opens a full-screen gray layer: links at 1.75rem bold, then "Call (63) 7-2700-19284" in Orange Light. The page behind is inert and does not scroll.
-- **Scrolled (past 40px):** the frosted gray bar fades in and the logo shrinks to 48px (40px on phones).
+- **Scrolled (past 40px):** the frosted gray bar fades in and the logo shrinks to 48px (40px on phones, 34px below 360px).
+- **Call shortcut (below 1024px, scrolled only):** a phone-handset link (`tel:`) appears between the logo and the hamburger, outlined in white like the desktop Contact, at least 44×44px. From 480px it reads "Call" beside the icon; below 480px it is the icon alone. Its spoken name is "Call (63) 7-2700-19284". It is absent at the top of the page (the hero has Get in touch) and while the menu is open (the menu has its own call link).
 - **Footer:** the original gray bar: Facebook, LinkedIn and Staff webmail links, then "© [year] IControlTech Inc. All rights reserved."
 
 ### Hero
@@ -338,12 +342,13 @@ Icons: the original black raster icons for section headings, carousel arrows and
 - **Ownership:** this section records the motion as built. Motion and interaction decisions follow the AI for UI skills, within the precedence rules and the motion identity (precise, damped, no bounce) in [docs/DESIGN-WORKFLOW.md](docs/DESIGN-WORKFLOW.md), where a motion design phase is proposed.
 - **Easing:** `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease-out`) for arrivals; ease-in for exits; exits faster than entrances.
 - **Hero:** photos crossfade (no zoom); content rises once on load (0.9s, staggered 0.12s).
-- **Cards:** product cards lift to 104% over 0.3s on hover; the Inquire dim and button fade in over 0.3s; arrows and the chevron grow to 110% on hover and press to 90%.
+- **Cards:** product cards lift to 104% over 0.3s on hover, and their "View N products" chevron moves 3px over 0.2s; the service photo dim and Inquire fade in over 0.25s; Inquire presses to 97% over 0.15s; arrows and the scroll chevron grow to 110% on hover and press to 90%.
+- **Call shortcut:** fades in over 0.2s (opacity only) when it appears; disappears at once.
 - **Carousel:** smooth scroll by one card per arrow press.
 - **Marquee:** a linear 70s loop, paused on hover, off screen, or by the button.
 - **Popup:** in 0.3s (fade, rise 16px, scale from 0.98), out 0.16s; it closes only after its own exit ends.
 - **Menu:** overlay 0.35s; items rise 16px over 0.4s, staggered 0.04s.
-- **Reduced motion:** the slideshow holds photo 1, the marquee stops and wraps, the carousel jumps, the popup opens and closes at once, cards and arrows do not scale, and menu items appear without moving.
+- **Reduced motion:** the slideshow holds photo 1, the marquee stops and wraps, the carousel jumps, the popup opens and closes at once, cards and arrows do not scale, the card chevron does not move, and menu items appear without moving. The call shortcut keeps its short fade; Inquire keeps its fade and its 97% press.
 
 ## Do's and Don'ts
 
