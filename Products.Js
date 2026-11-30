@@ -1,140 +1,178 @@
 document.addEventListener("DOMContentLoaded", function () {
-  const cardSlider = document.querySelector(".card-slider");
-  const cards = document.querySelectorAll(".card");
-  const cardWidth = cards[0].offsetWidth;
-  const totalCards = cards.length;
-  let currentSlide = 0;
-  let touchStartX = 0;
-  let touchEndX = 0;
+  const slider = document.querySelector(".slider-container");
+  const cards = [...document.querySelectorAll(".card")];
+  const prevButton = document.querySelector(".slider-prev");
+  const nextButton = document.querySelector(".slider-next");
+  const contactSection = document.getElementById("contact");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  function slideToNext() {
-    if (currentSlide < totalCards - 1) {
-      currentSlide++;
-      slideTo(currentSlide);
+  const clean = (text) => text.trim().replace(/\s+/g, " ");
+
+  // Every Inquire link inside a popup names its product for screen readers,
+  // so the links list reads "Inquire about Modicon PAC", not thirty times "Inquire".
+  document.querySelectorAll(".Expanded .Product-Item-Card").forEach((item) => {
+    const link = item.querySelector(".ProdInqBtn");
+    const name = item.querySelector("h4");
+    if (link && name) {
+      const hidden = document.createElement("span");
+      hidden.className = "visually-hidden";
+      hidden.textContent = " about " + clean(name.textContent);
+      link.append(hidden);
     }
-  }
-
-  function slideToPrevious() {
-    if (currentSlide > 0) {
-      currentSlide--;
-      slideTo(currentSlide);
-    }
-  }
-
-  function slideTo(index) {
-    currentSlide = index;
-    const maxTranslateX = -(totalCards - 1) * cardWidth;
-    let factor = 0.7; // Default factor value
-
-    if (window.innerWidth <= 1024) {
-      factor = 0.8;
-    } else if (window.innerWidth >= 1200) {
-      factor = 0.65;
-    }
-
-    const translateX = Math.min(
-      0,
-      Math.max(maxTranslateX, -currentSlide * cardWidth * factor)
-    );
-    cardSlider.style.transition = "transform 0.5s ease";
-    cardSlider.style.transform = `translateX(${translateX}px)`;
-  }
-
-
-
-
-
-  
-
-  const leftButton = document.querySelector(".Left_Product_Button");
-  const rightButton = document.querySelector(".Right_Product_Button");
-
-  leftButton.addEventListener("click", () => {
-    slideToPrevious();
   });
 
-  rightButton.addEventListener("click", () => {
-    slideToNext();
-  });
+  // Carousel: the row scrolls natively (swipe, trackpad, Tab), and the arrows step it
+  // one card at a time. An arrow at the end of the row dims but keeps focus, so a
+  // keyboard user pressing it is not dropped back to the top of the page.
+  function cardStep() {
+    return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : slider.clientWidth;
+  }
 
-  cards.forEach((card, index) => {
-    card.addEventListener("click", () => {
-      toggleCardContent(index);
-      expandCard(index);
-      toggleCardContent(index);
-    });
-  });
+  function updateArrows() {
+    const atStart = slider.scrollLeft <= 2;
+    const atEnd = slider.scrollLeft >= slider.scrollWidth - slider.clientWidth - 2;
+    prevButton.setAttribute("aria-disabled", String(atStart));
+    nextButton.setAttribute("aria-disabled", String(atEnd));
+  }
 
-  function expandCard(index) {
-    const card = cards[index];
-    const cardClone = card.cloneNode(true);
-    cardClone.classList.add("expanded-card");
-    const overlay = document.createElement("div");
-    overlay.classList.add("expanded-card-overlay");
-    overlay.appendChild(cardClone);
-  
-    // Append a back button to the overlay
-    const backButton = document.createElement("img");
-    backButton.src = "Images/Product Section/BackBtn.png";
-    backButton.alt = "back";
-    backButton.className = "ExBackLogo";
-    overlay.appendChild(backButton);
-  
-    document.body.appendChild(overlay);
-    document.body.style.overflow = "hidden";
-  
-    // Show the popup when clicking on the overlay or back button
-    overlay.addEventListener("click", (event) => {
-      const className = event.target.className;
-      const targetElement = document.getElementById('contact');
-      if (className == "ExBackLogo"){
-        document.body.removeChild(overlay);
-        document.body.style.overflow = "auto";
-      }else if (className == "ProdCardOpacityGray" || className == "ProdInqBtn"){
-        targetElement.scrollIntoView({ behavior: 'smooth' });
-        document.body.removeChild(overlay);
-        document.body.style.overflow = "auto";
+  function step(direction, button) {
+    if (button.getAttribute("aria-disabled") === "true") {
+      return;
+    }
+    slider.scrollBy({ left: direction * cardStep(), behavior: reducedMotion.matches ? "auto" : "smooth" });
+  }
+
+  if (slider && prevButton && nextButton) {
+    prevButton.addEventListener("click", () => step(-1, prevButton));
+    nextButton.addEventListener("click", () => step(1, nextButton));
+    slider.addEventListener("scroll", updateArrows, { passive: true });
+    window.addEventListener("resize", updateArrows);
+    updateArrows();
+  }
+
+  // Product details open in a modal <dialog>: the browser keeps keyboard focus
+  // inside it, Escape closes it, and the rest of the page is inert while it is open.
+  function openCard(card) {
+    const opener = card.querySelector(".card-open");
+    const content = card.querySelector(".Expanded").cloneNode(true);
+    const closeButton = content.querySelector(".ExBackLogo");
+    const title = content.querySelector(".Expanded-Title");
+    let goToContact = false;
+
+    const dialog = document.createElement("dialog");
+    dialog.className = "expanded-card";
+    if (title) {
+      title.id = "product-dialog-title";
+      dialog.setAttribute("aria-labelledby", title.id);
+    }
+
+    // The close button sits outside the scrolling area so it is always visible
+    if (closeButton) {
+      dialog.appendChild(closeButton);
+    }
+
+    const scrollArea = document.createElement("div");
+    scrollArea.className = "expanded-card-scroll";
+    scrollArea.appendChild(content);
+    dialog.appendChild(scrollArea);
+
+    document.body.appendChild(dialog);
+    document.documentElement.classList.add("dialog-open");
+    dialog.showModal();
+    if (closeButton) {
+      closeButton.focus();
+    }
+
+    // Closing plays a short exit, then closes for real. Without motion it closes at once.
+    function requestClose() {
+      if (!dialog.open || dialog.classList.contains("is-closing")) {
+        return;
       }
-      
+      if (reducedMotion.matches) {
+        dialog.close();
+        return;
+      }
+      dialog.classList.add("is-closing");
+      // Only the dialog's own exit counts: the ::backdrop fade also reports animationend
+      // on the dialog element
+      dialog.addEventListener("animationend", function done(event) {
+        if (event.target === dialog && !event.pseudoElement) {
+          dialog.removeEventListener("animationend", done);
+          dialog.close();
+        }
+      });
+      // Safety net if the animation never reports its end
+      setTimeout(() => dialog.open && dialog.close(), 400);
+    }
 
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      requestClose();
+    });
 
+    dialog.addEventListener("click", (event) => {
+      const target = event.target;
+      const inquire = target.closest(".ProdInqBtn");
+
+      if (target.closest(".ExBackLogo")) {
+        requestClose();
+      } else if (inquire) {
+        event.preventDefault();
+        const item = inquire.closest(".Product-Item-Card");
+        const name = item && item.querySelector("h4");
+        if (name) {
+          document.dispatchEvent(new CustomEvent("icti:inquire", { detail: { topic: clean(name.textContent) } }));
+        }
+        goToContact = true;
+        requestClose();
+      } else if (target === dialog) {
+        // A click on the dimmed backdrop lands on the dialog itself, outside its box
+        const box = dialog.getBoundingClientRect();
+        const inside = event.clientX >= box.left && event.clientX <= box.right &&
+          event.clientY >= box.top && event.clientY <= box.bottom;
+        if (!inside) {
+          requestClose();
+        }
+      }
+    });
+
+    dialog.addEventListener("close", () => {
+      dialog.remove();
+      document.documentElement.classList.remove("dialog-open");
+
+      if (goToContact) {
+        // Send focus where the visitor was sent, so the next Tab continues there
+        contactSection.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth" });
+        const heading = contactSection.querySelector("h2");
+        heading.setAttribute("tabindex", "-1");
+        heading.focus({ preventScroll: true });
+      } else if (opener) {
+        opener.focus({ preventScroll: true });
+      }
     });
   }
-  
-  
-  
 
-  function toggleCardContent(index) {
-    const card = cards[index];
-    const nonExpandedContent = card.querySelector(".Non-Expanded");
-    const expandedContent = card.querySelector(".Expanded");
-
-    if (nonExpandedContent.style.display === "none") {
-      nonExpandedContent.style.display = "block";
-      expandedContent.style.display = "none";
-    } else {
-      nonExpandedContent.style.display = "none";
-      expandedContent.style.display = "block";
+  // The popup images are lazy, so nothing downloads until a popup opens. When a visitor
+  // points at, focuses or touches a card, its family's images start loading early so
+  // the popup is usually ready by the time it opens.
+  function warmUp(card) {
+    if (card.dataset.warm) {
+      return;
     }
+    card.dataset.warm = "1";
+    card.querySelectorAll(".Expanded img").forEach((img) => {
+      const preload = new Image();
+      preload.decoding = "async";
+      preload.src = img.currentSrc || img.src;
+    });
   }
 
-  // Add touch event listeners to enable touch screen scrolling
-  cardSlider.addEventListener("touchstart", (event) => {
-    touchStartX = event.touches[0].clientX;
-  });
-
-  cardSlider.addEventListener("touchmove", (event) => {
-    touchEndX = event.touches[0].clientX;
-  });
-
-  cardSlider.addEventListener("touchend", () => {
-    const touchDiff = touchStartX - touchEndX;
-    if (touchDiff > 0) {
-      // Swiped left (next slide)
-      slideToNext();
-    } else if (touchDiff < 0) {
-      // Swiped right (previous slide)
-      slideToPrevious();
-    }
+  // The title inside each card is a real <button>; its hit area covers the whole
+  // card, so a click anywhere on the card, Enter or Space all land here.
+  cards.forEach((card) => {
+    card.addEventListener("click", () => openCard(card));
+    ["pointerenter", "focusin", "touchstart"].forEach((type) => {
+      card.addEventListener(type, () => warmUp(card), { once: true, passive: true });
+    });
   });
 });

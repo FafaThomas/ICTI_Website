@@ -1,37 +1,53 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title> IControlTech Inc. </title>
-<link rel="icon" href="Images/Company Logo/Logo Short_GreenLit.png" type="image/icon type">
+<meta name="theme-color" content="#333333">
+<title>IControlTech Inc.</title>
+<link rel="icon" href="Images/Company Logo/iCTI ShortLogo.png" type="image/png">
+<!-- Roboto is served from this site (assets/fonts); the Latin file covers this page's text -->
+<link rel="preload" href="assets/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" type="text/css" href="IndexStyle.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto">
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header class="header" id="header">
+    <!-- Rolling banner photos; --focus sets which part of each photo stays in view on narrow screens -->
+    <div class="banner" aria-hidden="true">
+      <img src="Images/web/welcome-banner/bannerphoto1.webp" alt="" class="banner-img" style="--focus: 35%" fetchpriority="high" width="700" height="380">
+      <img src="Images/Welcome Banner/BannerPhoto2.jpg" alt="" class="banner-img" style="--focus: 50%" decoding="async" width="1169" height="882" fetchpriority="low">
+      <img src="Images/web/welcome-banner/bannerphoto3.webp" alt="" class="banner-img" style="--focus: 75%" decoding="async" width="650" height="415" fetchpriority="low">
+      <img src="Images/Welcome Banner/BannerPhoto4.jpg" alt="" class="banner-img" style="--focus: 55%" decoding="async" width="1169" height="1004" fetchpriority="low">
+      <img src="Images/Welcome Banner/BannerPhoto5.jpg" alt="" class="banner-img" style="--focus: 70%" decoding="async" width="1502" height="828" fetchpriority="low">
+      <img src="Images/Welcome Banner/BannerPhoto6.jpg" alt="" class="banner-img" style="--focus: 25%" decoding="async" width="1618" height="927" fetchpriority="low">
+      <img src="Images/Welcome Banner/BannerPhoto7.jpg" alt="" class="banner-img" style="--focus: 70%" decoding="async" width="1900" height="972" fetchpriority="low">
+    </div>
     <div class="content">
       
       <nav class="navbar">
         <div class="logo">
-          <img src="Images/Company Logo/Logo Green Lit.png" alt="IControlTech Inc. Logo" class="CompanyLogo">
+          <a href="#header" class="logo-link" aria-label="IControlTech Inc., back to top">
+            <img src="Images/web/company-logo/logo-green-lit.webp" alt="" class="CompanyLogo" width="880" height="186">
+          </a>
         </div>
 
         <div class="nav-container">
           
-          <div class="hamburger-btn" id="burger-btn">
-              <div class="bar"></div>
-              <div class="bar"></div>
-              <div class="bar"></div>
-            </div>
-          <div class="menu-container">
+          <button type="button" class="hamburger-btn" id="burger-btn" aria-label="Menu" aria-expanded="false" aria-controls="site-menu">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </button>
+          <div class="menu-container" id="site-menu">
             <ul class="nav-links">
               <li><a href="#products">Products</a></li>
               <li><a href="#services">Services</a></li>
               <li><a href="#about">About Us</a></li>
               <li><a href="#partners">Partners</a></li>
-              <li><a href="https://webmail.icontroltech.com" tabindex="-1">Login</a></li>
+              <li><a href="#clients">Clients</a></li>
+              <li class="nav-contact"><a href="#contact">Contact</a></li>
+              <li class="nav-call"><a href="tel:+637270019284">Call (63) 7-2700-19284</a></li>
             </ul>
           </div>
           
@@ -39,653 +55,637 @@
         
       </nav>
       <div class="dhero" id="dhero">
-        <h2>Enabling business to stay ahead through Innovation</h2>
-        <p><strong>iControlTech Inc.</strong> is a dynamic and forward-thinking technology company that specializes in delivering innovative automation solutions and power and energy management systems for businesses. We help our clients design or streamline their business processes and operations to improve efficiency, reduce cost, and increase productivity.</p>
-        <a href=#contact class="dbtn">Get in touch</a>
+        <h1>Enabling business to stay ahead through Innovation</h1>
+        <p class="hero-text"><strong>iControlTech Inc.</strong> is an experienced system integrator for automation and power and energy management systems, from design, supply and installation to testing, commissioning and preventive maintenance. Our clients include critical infrastructure in airports and the power and water sector, as well as manufacturing and commercial sites.</p>
+        <a href="#contact" class="dbtn">Get in touch</a>
+        <ul class="hero-highlights">
+          <li><strong>2013</strong><span>Established</span></li>
+          <li><strong>24/7</strong><span>Technical support</span></li>
+          <li><strong>Schneider Electric</strong><span>Certified Alliance System Integrator</span></li>
+          <li><strong>PCAB · PhilGEPS</strong><span>Licensed contractor · Platinum member</span></li>
+        </ul>
       </div>
-    </div>  
+    </div>
   </header>
   <script src="Header.Js"></script>
 
+  <a href="#products" class="DownLink" aria-label="Scroll to products">
+    <img src="Images/web/downlogo.webp" alt="" class="DownLogo" id="scrollToProducts" width="192" height="192">
+  </a>
 
-  <img src="Images/DownLogo.png" alt="DownLogo" class="DownLogo" id="scrollToProducts">
-
+  <main id="main">
   <section id="products" class="section">
     <div class="section-heading">
-      <img src="Images/Product.png" alt="ProductLogo" class="Product">
-      <h2 class="section-heading">Our Products</h2>
+      <img src="Images/web/icons/products.webp" alt="" class="section-icon" width="96" height="96">
+      <h2>Our Products</h2>
     </div>
-    <div class="container">
-      <img src="Images/Product Section/Button Left.png" alt="Arrow Left" class="Left_Product_Button">
-      <div class="slider-container">
+    <!-- A row of cards that scrolls sideways: the arrows step one card, touch screens
+         swipe, and Tab moves through the cards (see Products.Js) -->
+    <div class="product-carousel">
+      <button type="button" class="slider-btn slider-prev" aria-label="Previous products" aria-controls="product-slider">
+        <img src="Images/web/icons/arrow-left.webp" alt="" width="96" height="96">
+      </button>
+      <div class="slider-container" id="product-slider">
         <div class="card-slider">
           <div class="card">
             <div class="Non-Expanded">
-              <img src="Images\Product Section\ProgrammableLogicControllers.png" alt="Product 1">
-              <h3>Industrial Programmable Controllers (PLC & PAC) and Remote Terminal Unit (RTU)</h3>
+              <img src="Images/web/product-section/programmablelogiccontrollers.webp" alt="" width="415" height="250" loading="lazy" decoding="async">
+              <h3><button type="button" class="card-open" aria-haspopup="dialog">Industrial Programmable Controllers (PLC & PAC) and Remote Terminal Unit (RTU)</button></h3>
               <p>Delivers robust performance and scalability for industrial applications, including high-performance machinery, redundant processes, and autonomous control</p>  
             </div>
             <div class="Expanded">
-              <img src="Images/SEIA.png" alt="Logo" class="Expanded-Logo">
+              <img src="Images/web/seia.webp" alt="Schneider Electric Industrial Automation" class="Expanded-Logo" width="400" height="154" loading="lazy" decoding="async">
               <div class="Expanded-Header">
                 <h3 class="Expanded-Title">Industrial Programmable Controllers (PLC & PAC) and Remote Terminal Unit (RTU)</h3>
               </div>
-              <img src="Images/Product Section/BackBtn.png" alt="back" class="ExBackLogo">
+              <button type="button" class="ExBackLogo" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
               <div class="Expanded-Content">
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/PLC/PAC.png" alt="Product-Item 1">
+                  <img src="Images/web/product-section/product-item/plc/pac.webp" alt="" width="420" height="263" loading="lazy" decoding="async">
                   <h4>Modicon PAC</h4>
                   <p>Future-proof your plant with Modicon PAC controllers, offering advanced features and high performance tailored for process automation, from small-scale to large-scale operations</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/PLC/PLC.png" alt="Product-Item 2">
+                  <img src="Images/web/product-section/product-item/plc/plc.webp" alt="" width="398" height="289" loading="lazy" decoding="async">
                   <h4>Modicon PLC</h4>
                   <p>Innovative solutions for enhancing industrial processes, from small machines to advanced automation, empowering your plant's efficiency and performance</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/PLC/RTU.png" alt="Product-Item 3">
+                  <img src="Images/web/product-section/product-item/plc/rtu.webp" alt="" width="351" height="262" loading="lazy" decoding="async">
                   <h4>ScadaPack RTU</h4>
                   <p>Combine the monitoring and communication capabilities of a remote terminal unit (RTU) with the processing and data-logging power of a programmable logic controller (PLC)</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
               </div>
             </div>
           </div>
           <div class="card">
             <div class="Non-Expanded">
-              <img src="Images\Product Section\HumanMachineInterface.png" alt="Product 2">
-              <h3>Human Machine Interface and SCADA Platform</h3>
+              <img src="Images/web/product-section/humanmachineinterface.webp" alt="" width="319" height="249" loading="lazy" decoding="async">
+              <h3><button type="button" class="card-open" aria-haspopup="dialog">Human Machine Interface and SCADA Platform</button></h3>
               <p>Operator interfaces and configuration software designed for a wide range of needs, and a high-performance Supervisory Control and Data Acquisition (SCADA) software for industrial process, telemetry, and remote solutions</p>
             </div>
             <div class="Expanded">
-              <img src="Images/SEIA.png" alt="Logo" class="Expanded-Logo">
+              <img src="Images/web/seia.webp" alt="Schneider Electric Industrial Automation" class="Expanded-Logo" width="400" height="154" loading="lazy" decoding="async">
               <div class="Expanded-Header">
                 <h3 class="Expanded-Title">Human Machine Interface and SCADA Platform</h3>
               </div>
-              <img src="Images/Product Section/BackBtn.png" alt="back" class="ExBackLogo">
+              <button type="button" class="ExBackLogo" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
               <div class="Expanded-Content">
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/HMI/XBT.png" alt="Product-Item 1">
+                  <img src="Images/web/product-section/product-item/hmi/xbt.webp" alt="" width="450" height="216" loading="lazy" decoding="async">
                   <h4>Magelis XBT GT/GTO/GTU/GK/GTW/GH/N,R,T</h4>
                   <p>For Simple and High-performance industrial automation applications</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/HMI/STU.png" alt="Product-Item 2">
+                  <img src="Images/web/product-section/product-item/hmi/stu.webp" alt="" width="534" height="300" loading="lazy" decoding="async">
                   <h4>Magelis SCU STO & STU</h4>
                   <p>Small Panels, flexible, communicative, and easy to mount, offering a cost-effective solution for machine builders.</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/HMI/GXU.png" alt="Product-Item 2">
+                  <img src="Images/web/product-section/product-item/hmi/gxu.webp" alt="" width="534" height="300" loading="lazy" decoding="async">
                   <h4>Magelis Easy GXU</h4>
                   <p>The cost-effective and easy HMI solution for your small automation systems</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/HMI/Industrial PC.png" alt="Product-Item 3">
+                  <img src="Images/web/product-section/product-item/hmi/industrial-pc.webp" alt="" width="534" height="300" loading="lazy" decoding="async">
                   <h4>Magelis Industrial PC</h4>
                   <p>Improve productivity and enhance user experience</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/HMI/Citec Scada.png" alt="Product-Item 4">
+                  <img src="Images/web/product-section/product-item/hmi/citec-scada.webp" alt="" width="534" height="300" loading="lazy" decoding="async">
                   <h4>Plant SCADA (Citect)</h4>
                   <p>Streamlines control and consolidates data from various sources, offering a comprehensive view for informed decision-making and faster plant operations</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
-                <div class="Product-Item-Card" href="#contact">
-                  <img src="Images/Product Section/Product Item/HMI/Geo Scada.png" alt="Product-Item 5">
-                  <h4>EcoStruxure GeoSCADA  Expert (Clear SCADA)</h4>
+                <div class="Product-Item-Card">
+                  <img src="Images/web/product-section/product-item/hmi/geo-scada.webp" alt="" width="534" height="300" loading="lazy" decoding="async">
+                  <h4>EcoStruxure GeoSCADA Expert (Clear SCADA)</h4>
                   <p>A comprehensive and scalable telemetry and remote applications solution</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
               </div>
             </div>
             </div>
           <div class="card">
             <div class="Non-Expanded">
-              <img src="Images\Product Section\EnergyandPowerManagementSolution.png" alt="Product 3">
-              <h3>Energy and Power Management Systems</h3>
+              <img src="Images/web/product-section/energyandpowermanagementsolution.webp" alt="" width="400" height="294" loading="lazy" decoding="async">
+              <h3><button type="button" class="card-open" aria-haspopup="dialog">Energy and Power Management Systems</button></h3>
               <p>Stay ahead of the competition with digital transformation by retrofitting your building with smart devices and EPMS software, ensuring compliance with energy laws, reducing costs, and optimizing energy consumption decisions</p>
             </div>
             <div class="Expanded">
-              <img src="Images/SEDE.png" alt="Logo" class="Expanded-Logo">
+              <img src="Images/web/sede.webp" alt="Schneider Electric Digital Energy" class="Expanded-Logo" width="400" height="154" loading="lazy" decoding="async">
               <div class="Expanded-Header">
                 <h3 class="Expanded-Title">Energy and Power Management Systems</h3>
               </div>
-              <img src="Images/Product Section/BackBtn.png" alt="back" class="ExBackLogo">
+              <button type="button" class="ExBackLogo" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
               <h4 class="Expanded-Category">Hardware</h4>
               <div class="Expanded-Content">
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/Meters/PM8000.png" alt="Product-Item 1">
+                  <img src="Images/web/product-section/product-item/meters/pm8000.webp" alt="" width="475" height="267" loading="lazy" decoding="async">
                   <h4>Power Quality Meters ION7400 ION9000 PM8000</h4>
                   <p>High performance meters for utility networks, mains, or critical loads. A highly accurate and reliable power and energy meter offers flexibility and usability, making it simple to improve power quality and maximize versatility</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/Meters/Power Logic.png" alt="Product-Item 2">
+                  <img src="Images/web/product-section/product-item/meters/power-logic.webp" alt="" width="450" height="253" loading="lazy" decoding="async">
                   <h4>Power & Energy Meters PM2000, PM3000, PM5000, iEM3000</h4>
                   <p>Compact, versatile meters for energy cost and basic network management applications. High-end cost management capabilities in an affordable meter</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/Meters/Wireless.png" alt="Product-Item 3">
+                  <img src="Images/web/product-section/product-item/meters/wireless.webp" alt="" width="410" height="230" loading="lazy" decoding="async">
                   <h4>Wireless Energy Sensor Power Tag 63A, Power Tag NSX, Power Tag Rope & F160</h4>
                   <p>A compact and easy-to-install Class 1 wireless energy sensor designed for real-time monitoring and measurement of energy and power in residential, small business, and building installations, catering to both new and existing setups</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/Meters/Current Transformers.png" alt="Product-Item 4">
+                  <img src="Images/web/product-section/product-item/meters/current-transformers.webp" alt="" width="491" height="276" loading="lazy" decoding="async">
                   <h4>Current Transformer Solid & Split Core Type</h4>
-                  <p>The CTs from Schneider Electic are suitable for use in the entire low voltage field, 40 to 6000A</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <p>The CTs from Schneider Electric are suitable for use in the entire low voltage field, 40 to 6000A</p>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/Meters/PAS.JPG" alt="Product-Item 7">
+                  <img src="Images/web/product-section/product-item/meters/pas.webp" alt="" width="300" height="300" loading="lazy" decoding="async">
                   <h4>EcoStruxure Panel Server PAS400, PAS600, & PAS800</h4>
                   <p>Next-generation IoT gateway for an intelligent power network.
                     High performance, modular gateway with enhanced cybersecurity that provides easy and fast connections to multiple concurrent edge control or cloud applications</p>
-                    <a class="ProdInqBtn">Inquire</a>
-                    <div class="ProdCardOpacityGray"></div>
+                    <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
               </div>
               <h4 class="Expanded-Category">Software</h4>
               <div class="Expanded-Content">
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/Meters/PME.png" alt="Product-Item 5">
+                  <img src="Images/web/product-section/product-item/meters/pme.webp" alt="" width="247" height="208" loading="lazy" decoding="async">
                   <h4>EcoStruxure Power Monitoring Expert Software</h4>
                   <p>Energy supply management software for large sites
                     Designed to help power-critical and energy-intensive facilities maximize uptime and operational efficiency</p>
-                    <a class="ProdInqBtn">Inquire</a>
-                    <div class="ProdCardOpacityGray"></div>
+                    <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/Meters/POS.JPG" alt="Product-Item 6">
+                  <img src="Images/web/product-section/product-item/meters/pos.webp" alt="" width="300" height="300" loading="lazy" decoding="async">
                   <h4>EcoStruxure PowerSCADA Operation</h4>
                   <p>Power management and control software
                     EcoStruxure Power Operation is an advanced, cybersecure power management software platform engineered for electro-intensive and mission-critical facilities that require secure, dedicated, power automation, power monitoring, and power events analysis</p>
-                    <a class="ProdInqBtn">Inquire</a>
-                    <div class="ProdCardOpacityGray"></div>
+                    <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/Meters/Energy Hub.png" alt="Product-Item 5">
+                  <img src="Images/web/product-section/product-item/meters/energy-hub.webp" alt="" width="534" height="300" loading="lazy" decoding="async">
                   <h4>EcoStruxure Energy Hub</h4>
                   <p>Cloud-based building energy management software
                     Achieve your business and sustainability goals with energy management software uniquely designed for buildings. Simply connect your energy systems and gain insights to conserve energy, reduce costs, and increase resilience</p>
-                    <a class="ProdInqBtn">Inquire</a>
-                    <div class="ProdCardOpacityGray"></div>
+                    <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
               </div>
             </div>
             </div>
           <div class="card">
             <div class="Non-Expanded">
-              <img src="Images\Product Section\MotorVariableFrequencyDrivesandSoftStarter.png" alt="Product 4">
-              <h3>Motor Variable Frequency Drives and Soft Starters</h3>
+              <img src="Images/web/product-section/motorvariablefrequencydrivesandsoftstarter.webp" alt="" width="272" height="263" loading="lazy" decoding="async">
+              <h3><button type="button" class="card-open" aria-haspopup="dialog">Motor Variable Frequency Drives and Soft Starters</button></h3>
               <p>Boost energy efficiency and sustainability with Altivar's motor control solutions. From compact products to connected devices, we enhance operational efficiency and safety in various applications</p>
             </div>
             <div class="Expanded">
-              <img src="Images/SEIA.png" alt="Logo" class="Expanded-Logo">
+              <img src="Images/web/seia.webp" alt="Schneider Electric Industrial Automation" class="Expanded-Logo" width="400" height="154" loading="lazy" decoding="async">
               <div class="Expanded-Header">
                 <h3 class="Expanded-Title">Motor Variable Frequency Drives and Soft Starters</h3>
               </div>
-              <img src="Images/Product Section/BackBtn.png" alt="back" class="ExBackLogo">
+              <button type="button" class="ExBackLogo" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
               <div class="Expanded-Content">
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/VFD/ATV900.png" alt="Product-Item 1">
+                  <img src="Images/web/product-section/product-item/vfd/atv900.webp" alt="" width="240" height="242" loading="lazy" decoding="async">
                   <h4>Altivar Process (ATV600 and ATV900)</h4>
                   <p>Smart, connected drives (0.75 kW to 20 MW) optimize processes, improve energy management, and enhance asset management in industry and utilities</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/VFD/ATV300.png" alt="Product-Item 2">
+                  <img src="Images/web/product-section/product-item/vfd/atv300.webp" alt="" width="379" height="300" loading="lazy" decoding="async">
                   <h4>Altivar Machine (ATV320 and ATV340)</h4>
                   <p>Advanced drives ensure efficiency, safety, and reliability for OEMs. They optimize design, reduce engineering costs, and cover 3 Phase motors from 0.18 to 75 kW (0.25 to 100 Hp)</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/VFD/ATV212.PNG" alt="Product-Item 3">
+                  <img src="Images/web/product-section/product-item/vfd/atv212.webp" alt="" width="534" height="300" loading="lazy" decoding="async">
                   <h4>Altivar Building (ATV212)</h4>
                   <p>Efficient connected drives for HVAC and pumping (0.75 to 75 kW motors). Compact and seamlessly integrates with your building management system (BMS)</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/VFD/Easy.png" alt="Product-Item 4">
+                  <img src="Images/web/product-section/product-item/vfd/easy.webp" alt="" width="491" height="276" loading="lazy" decoding="async">
                   <h4>Easy Altivar (ATV310)</h4>
                   <p>Tailored for industrial machines (0.37 to 30 kW), the Easy Altivar 310 drive suits three-phase 380-460 V asynchronous motors, from 0.37 kW/0.5 HP to 30 kW/40 HP, ideal for your machine needs</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/VFD/ATS48.png" alt="Product-Item 4">
+                  <img src="Images/web/product-section/product-item/vfd/ats48.webp" alt="" width="508" height="285" loading="lazy" decoding="async">
                   <h4>Altivar Soft Starters (ATS01, ATS22, ATS48)</h4>
                   <p>Reliable, compact, and robust soft starters (0.37 to 900 kW). Altivar Soft Starters are open, easy to integrate, and extend the lifespan of your machines</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
               </div>
             </div>
             </div>
           <div class="card">
             <div class="Non-Expanded">
-              <img src="Images\Product Section\PowerQualityImprovement.png" alt="Product 5">
-              <h3>Power Quality Improvements</h3>
+              <img src="Images/web/product-section/powerqualityimprovement.webp" alt="" width="305" height="253" loading="lazy" decoding="async">
+              <h3><button type="button" class="card-open" aria-haspopup="dialog">Power Quality Improvements</button></h3>
               <p>Improve energy efficiency while extending the life of your facilities and equipment, and reducing maintenance and operations costs</p>
             </div>
             <div class="Expanded">
-              <img src="Images/SEDE.png" alt="Logo" class="Expanded-Logo">
+              <img src="Images/web/sede.webp" alt="Schneider Electric Digital Energy" class="Expanded-Logo" width="400" height="154" loading="lazy" decoding="async">
               <div class="Expanded-Header">
                 <h3 class="Expanded-Title">Power Quality Improvements</h3>
               </div>
-              <img src="Images/Product Section/BackBtn.png" alt="back" class="ExBackLogo">
+              <button type="button" class="ExBackLogo" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
               <div class="Expanded-Content">
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/PowerQuality/PFC.PNG" alt="Product-Item 1">
-                  <h4>Power Factor Correction - PowerLogic Varset</h4>
+                  <img src="Images/web/product-section/product-item/powerquality/pfc.webp" alt="" width="534" height="300" loading="lazy" decoding="async">
+                  <h4>Power Factor Correction - PowerLogic VarSet</h4>
                   <p>Improve power efficiency with VarSet capacitor banks (7.5 kVAR to 1200 kVAR). Easily compensate for reactive power and harmonic distortion for optimal facility efficiency and cost savings</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/PowerQuality/Harmonic.png" alt="Product-Item 2">
+                  <img src="Images/web/product-section/product-item/powerquality/harmonic.webp" alt="" width="356" height="200" loading="lazy" decoding="async">
                   <h4>Harmonic Mitigation - Active Harmonic Filter</h4>
                   <p>Flexible and cost-effective solution for network stability. Provides harmonic mitigation, power factor correction, and load balancing for commercial, industrial, and critical applications</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/PowerQuality/DVR.png" alt="Product-Item 3">
+                  <img src="Images/web/product-section/product-item/powerquality/dvr.webp" alt="" width="150" height="269" loading="lazy" decoding="async">
                   <h4>Dynamic Voltage Restorers</h4>
                   <p>Reduces voltage sags or dips on power lines for sensitive commercial and industrial equipment, with models available for -40%, -50%, and -60% sag reduction. Response time &lt;3ms and bypass time &lt;500u/sec.</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
               </div>
             </div>
             </div>
           <div class="card">
             <div class="Non-Expanded">
-              <img src="Images\Product Section\MicrogridHybridElectrification.png" alt="Product 6">
-              <h3>Power Conversion Unit for Hybrid Electrification Solution</h3>
+              <img src="Images/web/product-section/microgridhybridelectrification.webp" alt="" width="292" height="300" loading="lazy" decoding="async">
+              <h3><button type="button" class="card-open" aria-haspopup="dialog">Power Conversion Unit for Hybrid Electrification Solution</button></h3>
               <p>Enhancing energy system efficiency, reliability, and affordability through certified Intelligent Power Conversion for Smart Grid by Danfoss, integrating renewables, cutting costs, and bolstering resilience</p> 
             </div>
             <div class="Expanded">
               <div class="Expanded-Header">
-                <h3>Power Conversion Unit for Hybrid Electrification Solution</h3>
+                <h3 class="Expanded-Title">Power Conversion Unit for Hybrid Electrification Solution</h3>
               </div>
-              <img src="Images/Product Section/BackBtn.png" alt="back" class="ExBackLogo">
+              <button type="button" class="ExBackLogo" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
               <div class="Expanded-Content">
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/Hybrid/PCU.png" alt="Product-Item 1">
+                  <img src="Images/web/product-section/product-item/hybrid/pcu.webp" alt="" width="410" height="230" loading="lazy" decoding="async">
                   <h4>Danfoss-Vacon PCU NX Drives</h4>
                   <p>The intelligent choice for energy-efficient power conversion, delivering precision and reliability for your industrial needs</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
                 <div class="Product-Item-Card">
-                  <img src="Images/Product Section/Product Item/Hybrid/Narada NESP.PNG" alt="Product-Item 4">
+                  <img src="Images/web/product-section/product-item/hybrid/narada-nesp.webp" alt="" width="410" height="230" loading="lazy" decoding="async">
                   <h4>(BESS) Narada Lithium Ion NESP Series</h4>
                   <p>Empowering your energy storage with cutting-edge technology, delivering efficiency and reliability for all your power requirements</p>
-                  <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                  <a class="ProdInqBtn" href="#contact">Inquire</a>
                 </div>
               </div>
             </div>
             </div>
             <div class="card">
               <div class="Non-Expanded">
-                <img src="Images/Product Section/SwitchingControlandSignalingComponents.png" alt="Product 6">
-                <h3>Switching, Control, and Signaling Components</h3>
+                <img src="Images/web/product-section/switchingcontrolandsignalingcomponents.webp" alt="" width="395" height="300" loading="lazy" decoding="async">
+                <h3><button type="button" class="card-open" aria-haspopup="dialog">Switching, Control, and Signaling Components</button></h3>
                 <p>We provide quality products from trusted manufacturers to meet your control and signaling needs.</p>
               </div>
               <div class="Expanded">
                 <div class="Expanded-Header">
                   <h3 class="Expanded-Title">Switching, Control, and Signaling Components</h3>
                 </div>
-                <img src="Images/Product Section/BackBtn.png" alt="back" class="ExBackLogo">
+                <button type="button" class="ExBackLogo" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
                 <div class="Expanded-Content">
                   <div class="Product-Item-Card">
-                    <img src="Images/Product Section/Product Item/Control Accessories/24VDC PSU.png" alt="Product-Item 1">
+                    <img src="Images/web/product-section/product-item/control-accessories/24vdc-psu.webp" alt="" width="267" height="300" loading="lazy" decoding="async">
                     <h4>24VDC Power Supply Unit</h4>
-                    <a class="ProdInqBtn">Inquire</a>
-                    <div class="ProdCardOpacityGray"></div>
+                    <a class="ProdInqBtn" href="#contact">Inquire</a>
                   </div>
                   <div class="Product-Item-Card">
-                    <img src="Images/Product Section/Product Item/Control Accessories/control relays.png" alt="Product-Item 2">
+                    <img src="Images/web/product-section/product-item/control-accessories/control-relays.webp" alt="" width="490" height="233" loading="lazy" decoding="async">
                     <h4>Control Relays</h4>
-                    <a class="ProdInqBtn">Inquire</a>
-                    <div class="ProdCardOpacityGray"></div>
+                    <a class="ProdInqBtn" href="#contact">Inquire</a>
                   </div>
                   <div class="Product-Item-Card">
-                    <img src="Images/Product Section/Product Item/Control Accessories/Pushbuttons_Switches_Pilot Lights.png" alt="Product-Item 3">
+                    <img src="Images/web/product-section/product-item/control-accessories/pushbuttons-switches-pilot-lights.webp" alt="" width="210" height="282" loading="lazy" decoding="async">
                     <h4>Push Button, Switches, Pilot Lights</h4>
-                    <a class="ProdInqBtn">Inquire</a>
-                  <div class="ProdCardOpacityGray"></div>
+                    <a class="ProdInqBtn" href="#contact">Inquire</a>
                   </div>
                 </div>
               </div>
               </div> 
-          <!-- Add more cards here -->
         </div>
       </div>
-      <img src="Images/Product Section/Button Right.png" alt="Arrow Right" class="Right_Product_Button">
+      <button type="button" class="slider-btn slider-next" aria-label="Next products" aria-controls="product-slider">
+        <img src="Images/web/icons/arrow-right.webp" alt="" width="96" height="96">
+      </button>
     </div>
   </section>
   <script src="Products.Js"></script>
 
   <section id="services" class="section">
     <div class="section-heading">
-      <img src="Images/Services.png" alt="ServiceLogo" class="Service">
-      <h2 class="section-heading">Our Services</h2>
+      <img src="Images/web/icons/services.webp" alt="" class="section-icon" width="96" height="96">
+      <h2>Our Services</h2>
     </div>
     <div class="container">
       <div class="service-grid">
         <div class="service-card">
-          <img src="Images/Services Section/Water Automation and Telemetry Solution.png" alt="Service 1">
+          <img src="Images/web/services-section/water-automation-and-telemetry-solution.webp" alt="" width="325" height="255" loading="lazy" decoding="async">
           <h3>Water Automation and Telemetry Solutions</h3>
           <p>Robust and Reliable means of Remote Monitoring and Control System.</p>
-          <a class="InqBtn" id="Service">Inquire</a>
-          <div class="CardOpacityGray"></div>
+          <a class="InqBtn" href="#contact">Inquire</a>
         </div>
         <div class="service-card">
-          <img src="Images/Services Section/Power Automation and PLC Modernization.png" alt="Service 2">
+          <img src="Images/web/services-section/power-automation-and-plc-modernization.webp" alt="" width="338" height="287" loading="lazy" decoding="async">
           <h3>Power Automation and PLC Modernization</h3>
           <p>Control and monitoring for Electro-intensive facilities. PLC upgrade and migration to protect investments.</p>
-          <a class="InqBtn" id="Service">Inquire</a>
-          <div class="CardOpacityGray"></div>
+          <a class="InqBtn" href="#contact">Inquire</a>
         </div>
         <div class="service-card">
-          <img src="Images/Services Section/Process Automation and Various Systems Integration.png" alt="Service 3">
+          <img src="Images/web/services-section/process-automation-and-various-systems-integration.webp" alt="" width="410" height="277" loading="lazy" decoding="async">
           <h3>Process Automation and Various System Integrations</h3>
           <p>Cost-effective system integration for automation, including VFDs, PLCs, SCADA, motor controls, and field instruments.</p>
-          <a class="InqBtn" id="Service">Inquire</a>
-          <div class="CardOpacityGray"></div>
+          <a class="InqBtn" href="#contact">Inquire</a>
         </div>
         <div class="service-card">
-          <img src="Images/Services Section/Energy and Power management Solution.png" alt="Service 4">
+          <img src="Images/web/services-section/energy-and-power-management-solution.webp" alt="" width="389" height="300" loading="lazy" decoding="async">
           <h3>Energy and Power Management Solution</h3>
           <p>Energy cost reduction, optimization of network reliability and equipment utilization.</p>
-          <a class="InqBtn" id="Service">Inquire</a>
-          <div class="CardOpacityGray"></div>
+          <a class="InqBtn" href="#contact">Inquire</a>
         </div>
         <div class="service-card">
-          <img src="Images/Services Section/Drive Systems Installation and Preventive Maintenance Services.png" alt="Service 5">
+          <img src="Images/web/services-section/drive-systems-installation-and-preventive-maintenance-services.webp" alt="" width="341" height="290" loading="lazy" decoding="async">
           <h3>Drive Systems Installations and Preventive Maintenance Services</h3>
           <p>VFD installation, commissioning, preventive maintenance, and after-sales support for Danfoss-Vacon, Control Techniques-Nidec, Schneider Electric, and other brands.</p>
-          <a class="InqBtn" id="Service">Inquire</a>
-          <div class="CardOpacityGray"></div>
+          <a class="InqBtn" href="#contact">Inquire</a>
         </div>
         <div class="service-card">
-          <img src="Images/Services Section/Power Quality and Load Analysis Services.png" alt="Service 6">
+          <img src="Images/web/services-section/power-quality-and-load-analysis-services.webp" alt="" width="312" height="300" loading="lazy" decoding="async">
           <h3>Electrical Energy Audit</h3>
           <p>Power Quality Analysis & Load Profiling Services for compliance to RA11285 - Energy Efficiency and Conservation Act.</p>
-          <a class="InqBtn" id="Service">Inquire</a>
-          <div class="CardOpacityGray"></div>
+          <a class="InqBtn" href="#contact">Inquire</a>
         </div>
         <div class="service-card">
-          <img src="Images/Services Section/Hybrid Electrification Solution.png" alt="Service 7">
+          <img src="Images/web/services-section/hybrid-electrification-solution.webp" alt="" width="363" height="300" loading="lazy" decoding="async">
           <h3>Hybrid Electrification Solution</h3>
           <p>Smart grid solution designed for energy storage and power management.</p>
-          <a class="InqBtn" id="Service">Inquire</a>
-          <div class="CardOpacityGray"></div>
+          <a class="InqBtn" href="#contact">Inquire</a>
         </div>
       </div>
       
     </div>
   </section>
-  <script src="Services.Js"></script>
-  
+
   <section id="about" class="section">
     <div class="section-heading">
-      <img src="Images/AboutUs.png" alt="AboutLogo" class="About">
-      <h2 class="section-heading">About Us</h2>
+      <img src="Images/web/icons/about.webp" alt="" class="section-icon" width="98" height="96">
+      <h2>About Us</h2>
     </div>
-    <div class="about-container">
-      
-      <div class="about-content">
-        <div class="about_text">
-          <p>
-            <strong>iControlTech Inc.</strong> is an experienced system integrator and offers various services from the design, supply, installation, testing, commissioning, and preventive maintenance services for Automation and Power/Energy Management systems.
-            <br>
-            <br>
-            We pride ourselves on delivering high-quality products and services to our clients. With our strong track record, we have earned the trust and loyalty of a diverse range of clients from industries such as critical infrastructure in the airports, power and water sector, manufacturing, and commercial sector. 
-            <br>
-            <br>
-            The company was started in January 2013 under sole proprietorship with IControlTech Electrical and Industrial Services as its registered name and was formally incorporated as IControlTech Inc. in May. Since then, the company has established partnerships and achieved certifications and accreditations with the following leaders in Drives, Automation, and Digital Energy.
-            <br>
-            <br>
-            ★ Certified Alliance System Integrator Partner of Schneider Electric for Automation, SCADA System & Power Management System.
-            <br>
-            <br>
-            ★ Authorized System Integrator & Service Partner of Danfoss-Vacon Power Conversion units for Hybrid Electrification solution.
-            <br>
-            <br>
-            ★ Authorized Service Partner of Control Techniques (NIDEC) Drives.
-            <br>
-            <br>
-            ★ Authorized partner of NARADA for Battery Energy Storage System.
-            <br>
-            <br>
-            The company employs experienced and certified System Engineers, who provide 24/7 technical support. It is also a licensed contractor under the Philippine Contractors Accreditation Board (PCAB) and holds a Platinum Membership under Philippine Government Electronic Procurement System (PhilGEPS).
-            
-          </p>
-        </div>
-        <img src="Images/About/collage4.png" alt="About Us">
+    <div class="container about-content">
+      <div class="about_text">
+        <p><strong>iControlTech Inc.</strong> is an experienced system integrator and offers various services from the design, supply, installation, testing, commissioning, and preventive maintenance services for Automation and Power/Energy Management systems.</p>
+        <p>We pride ourselves on delivering high-quality products and services to our clients. With our strong track record, we have earned the trust and loyalty of a diverse range of clients from industries such as critical infrastructure in the airports, power and water sector, manufacturing, and commercial sector.</p>
+        <p>The company was started in January 2013 under sole proprietorship with IControlTech Electrical and Industrial Services as its registered name and was formally incorporated as IControlTech Inc. in May. Since then, the company has established partnerships and achieved certifications and accreditations with the following leaders in Drives, Automation, and Digital Energy.</p>
+        <ul class="about-partners">
+          <li>Certified Alliance System Integrator Partner of Schneider Electric for Automation, SCADA System &amp; Power Management System.</li>
+          <li>Authorized System Integrator &amp; Service Partner of Danfoss-Vacon Power Conversion units for Hybrid Electrification solution.</li>
+          <li>Authorized Service Partner of Control Techniques (NIDEC) Drives.</li>
+          <li>Authorized partner of NARADA for Battery Energy Storage System.</li>
+        </ul>
+        <p>The company employs experienced and certified System Engineers, who provide 24/7 technical support. It is also a licensed contractor under the Philippine Contractors Accreditation Board (PCAB) and holds a Platinum Membership under Philippine Government Electronic Procurement System (PhilGEPS).</p>
       </div>
+      <img src="Images/web/about/collage4.webp" alt="" class="about-collage" loading="lazy" decoding="async" width="307" height="507">
     </div>
   </section>
 
   <section id="partners" class="section">
     <div class="section-heading">
-      <img src="Images/Partners.png" alt="PartnerLogo" class="Partner">
-      <h2 class="section-heading">Our Partners</h2>
+      <img src="Images/web/icons/partners.webp" alt="" class="section-icon section-icon--wide" width="151" height="96">
+      <h2>Our Partners</h2>
     </div>
-    <div class="container">
-      <div class="partners-grid">
-        <!-- Larger rectangle at the top -->
-        <div class="partners-card large-card">
-          <img src="Images/Partners Section/Schneider 1.png" alt="Partners 1">
-          <p>Certified Partner - Industrial Automation & Digital Energy</p>
-        </div>
-        <div class="partners-card">
-          <img src="Images/Partners Section/Schneider 2.png" alt="Partners 2" id="CriticalPower">
-        </div>
-        <div class="partners-card">
-          <img src="Images/Partners Section/Schneider 4.png" alt="Partners 4">
-        </div>
-
-        <div class="partners-card single-image-collage">
-          <img src="Images/Partners Section/Schneider 3.png" alt="Partners 3">
-        </div>
-        
-        <!-- Squares in a 2x3 grid -->        
-        <div class="partners-card">
-          <img src="Images/Partners Section/Nidec.png" alt="Partners 5">
-          <p>Authorized Drive Service Partner</p>
-        </div>
-        <div class="partners-card">
-          <img src="Images/Partners Section/Danfoss.png" alt="Partners 6">
-          <p>Authorized Partner for Intelligent Power Conversion System for Smart Grid</p>
-        </div>
-        <div class="partners-card">
-          <img src="Images/Partners Section/Narada.png" alt="Partners 7">
-          <p>Authorized Partner</p>
-        </div>
-        
-      </div>
-    </div>
+    <ul class="container partners-grid">
+      <li class="partners-card">
+        <img src="Images/web/partners-section/schneider-1.webp" alt="Schneider Electric" loading="lazy" decoding="async" width="350" height="105">
+        <p>Certified Partner - Industrial Automation &amp; Digital Energy</p>
+      </li>
+      <li class="partners-card">
+        <img src="Images/web/partners-section/schneider-2.webp" alt="EcoXpert Critical Power Certified by Schneider Electric" class="partners-badge" loading="lazy" decoding="async" width="216" height="216">
+      </li>
+      <li class="partners-card">
+        <img src="Images/web/partners-section/schneider-4.webp" alt="Certified Alliance System Integrator, Schneider Electric" loading="lazy" decoding="async" width="276" height="159">
+      </li>
+      <li class="partners-card partners-card--tall">
+        <img src="Images/web/partners-section/schneider-3.webp" alt="Schneider Electric EcoStruxure Plant certifications: Control System, SCADA and Telemetry, PLC Modernization" loading="lazy" decoding="async" width="137" height="216">
+      </li>
+      <li class="partners-card">
+        <img src="Images/web/partners-section/nidec.webp" alt="Nidec Control Techniques" loading="lazy" decoding="async" width="413" height="93">
+        <p>Authorized Drive Service Partner</p>
+      </li>
+      <li class="partners-card">
+        <img src="Images/web/partners-section/danfoss.webp" alt="Danfoss" loading="lazy" decoding="async" width="316" height="156">
+        <p>Authorized Partner for Intelligent Power Conversion System for Smart Grid</p>
+      </li>
+      <li class="partners-card">
+        <img src="Images/web/partners-section/narada.webp" alt="Narada Battery Energy Storage Systems" loading="lazy" decoding="async" width="359" height="85">
+        <p>Authorized Partner</p>
+      </li>
+    </ul>
   </section>
 
-  <section id="client_project" class="section">
+  <section id="clients" class="section">
     <div class="section-heading">
-      <img src="Images/Clients.png" alt="ClientLogo" class="Client">
-      <h2 class="section-heading">Our Clients/Projects</h2>
+      <img src="Images/web/icons/clients.webp" alt="" class="section-icon" width="96" height="96">
+      <h2>Our Clients/Projects</h2>
     </div>
-    <div class="clientLogos">
-      <div class="Client-Slide">
-        <img src="Images/Clients Logo/ACEnergy.png"></img>
-      <img src="Images/Clients Logo/ACRE.png"></img>
-      <img src="Images/Clients Logo/Amorita.png"></img>
-      <img src="Images/Clients Logo/BDO.png"></img>
-      <img src="Images/Clients Logo/Clark Water.png"></img>
-      <img src="Images/Clients Logo/CUSHMAN & WAKEFIELD.png"></img>
-      <img src="Images/Clients Logo/DENR.png"></img>
-      <img src="Images/Clients Logo/Dusit Thani.png"></img>
-      <img src="Images/Clients Logo/FSI.png"></img>
-      <img src="Images/Clients Logo/IONICS.png"></img>
-      <img src="Images/Clients Logo/MACTAN CEBU.png"></img>
-      <img src="Images/Clients Logo/Manila Water.png"></img>
-      <img src="Images/Clients Logo/Mariveles Water District.png"></img>
-      <img src="Images/Clients Logo/Maynilad.png"></img>
-      <img src="Images/Clients Logo/MCWD.png"></img>
-      <img src="Images/Clients Logo/Midori.png"></img>
-      <img src="Images/Clients Logo/MNL.png"></img>
-      <img src="Images/Clients Logo/One Subic.png"></img>
-      <img src="Images/Clients Logo/Pepsi.png"></img>
-      <img src="Images/Clients Logo/PMFTC.png"></img>
-      <img src="Images/Clients Logo/PrimeWater.png"></img>
-      <img src="Images/Clients Logo/SAGARA METRO PLASTICS.png"></img>
-      <img src="Images/Clients Logo/Shell.png"></img>
-      <img src="Images/Clients Logo/SOFITEL.png"></img>
-      <img src="Images/Clients Logo/Twin Aces Industries.png"></img>
-      <img src="Images/Clients Logo/UNIDO.png"></img>
+    <!-- The logos scroll past in a loop. The second list repeats the first so the loop
+         has no gap; it is hidden from screen readers. See IndexPage.Js for the pause. -->
+    <div class="client-marquee" id="client-marquee">
+      <div class="marquee-track">
+        <ul class="marquee-set">
+          <li><img src="Images/web/clients-logo/acenergy.webp" alt="ACEnergy" width="142" height="51" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/acre.webp" alt="ACRE" width="204" height="72" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/amorita.webp" alt="Amorita" width="144" height="100" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/bdo.webp" alt="BDO" width="135" height="71" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/clark-water.webp" alt="Clark Water" width="235" height="67" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/cushman-and-wakefield.webp" alt="Cushman &amp; Wakefield" width="236" height="57" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/denr.webp" alt="DENR" width="119" height="120" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/dusit-thani.webp" alt="Dusit Thani" width="228" height="73" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/fsi.webp" alt="FSI" width="92" height="120" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/ionics.webp" alt="IONICS" width="196" height="70" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/mactan-cebu.webp" alt="Mactan-Cebu" width="80" height="120" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/manila-water.webp" alt="Manila Water" width="231" height="67" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/mariveles-water-district.webp" alt="Mariveles Water District" width="105" height="98" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/maynilad.webp" alt="Maynilad" width="132" height="81" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/mcwd.webp" alt="MCWD" width="127" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/midori.webp" alt="Midori" width="150" height="120" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/mnl.webp" alt="MNL" width="201" height="51" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/one-subic.webp" alt="One Subic" width="144" height="120" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/pepsi.webp" alt="Pepsi" width="87" height="120" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/pmftc.webp" alt="PMFTC" width="297" height="74" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/primewater.webp" alt="PrimeWater" width="122" height="49" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/sagara-metro-plastics.webp" alt="Sagara Metro Plastics" width="285" height="57" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/shell.webp" alt="Shell" width="94" height="89" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/sofitel.webp" alt="Sofitel" width="277" height="93" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/twin-aces-industries.webp" alt="Twin Aces Industries" width="270" height="112" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/unido.webp" alt="UNIDO" width="134" height="118" loading="lazy" decoding="async"></li>
+        </ul>
+        <ul class="marquee-set" aria-hidden="true">
+          <li><img src="Images/web/clients-logo/acenergy.webp" alt="" width="142" height="51" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/acre.webp" alt="" width="204" height="72" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/amorita.webp" alt="" width="144" height="100" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/bdo.webp" alt="" width="135" height="71" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/clark-water.webp" alt="" width="235" height="67" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/cushman-and-wakefield.webp" alt="" width="236" height="57" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/denr.webp" alt="" width="119" height="120" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/dusit-thani.webp" alt="" width="228" height="73" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/fsi.webp" alt="" width="92" height="120" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/ionics.webp" alt="" width="196" height="70" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/mactan-cebu.webp" alt="" width="80" height="120" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/manila-water.webp" alt="" width="231" height="67" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/mariveles-water-district.webp" alt="" width="105" height="98" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/maynilad.webp" alt="" width="132" height="81" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/mcwd.webp" alt="" width="127" height="80" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/midori.webp" alt="" width="150" height="120" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/mnl.webp" alt="" width="201" height="51" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/one-subic.webp" alt="" width="144" height="120" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/pepsi.webp" alt="" width="87" height="120" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/pmftc.webp" alt="" width="297" height="74" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/primewater.webp" alt="" width="122" height="49" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/sagara-metro-plastics.webp" alt="" width="285" height="57" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/shell.webp" alt="" width="94" height="89" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/sofitel.webp" alt="" width="277" height="93" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/twin-aces-industries.webp" alt="" width="270" height="112" loading="lazy" decoding="async"></li>
+          <li><img src="Images/web/clients-logo/unido.webp" alt="" width="134" height="118" loading="lazy" decoding="async"></li>
+        </ul>
       </div>
-      <div class="Client-Slide">
-        <img src="Images/Clients Logo/ACEnergy.png"></img>
-      <img src="Images/Clients Logo/ACRE.png"></img>
-      <img src="Images/Clients Logo/Amorita.png"></img>
-      <img src="Images/Clients Logo/BDO.png"></img>
-      <img src="Images/Clients Logo/Clark Water.png"></img>
-      <img src="Images/Clients Logo/CUSHMAN & WAKEFIELD.png"></img>
-      <img src="Images/Clients Logo/DENR.png"></img>
-      <img src="Images/Clients Logo/Dusit Thani.png"></img>
-      <img src="Images/Clients Logo/FSI.png"></img>
-      <img src="Images/Clients Logo/IONICS.png"></img>
-      <img src="Images/Clients Logo/MACTAN CEBU.png"></img>
-      <img src="Images/Clients Logo/Manila Water.png"></img>
-      <img src="Images/Clients Logo/Mariveles Water District.png"></img>
-      <img src="Images/Clients Logo/Maynilad.png"></img>
-      <img src="Images/Clients Logo/MCWD.png"></img>
-      <img src="Images/Clients Logo/Midori.png"></img>
-      <img src="Images/Clients Logo/MNL.png"></img>
-      <img src="Images/Clients Logo/One Subic.png"></img>
-      <img src="Images/Clients Logo/Pepsi.png"></img>
-      <img src="Images/Clients Logo/PMFTC.png"></img>
-      <img src="Images/Clients Logo/PrimeWater.png"></img>
-      <img src="Images/Clients Logo/SAGARA METRO PLASTICS.png"></img>
-      <img src="Images/Clients Logo/Shell.png"></img>
-      <img src="Images/Clients Logo/SOFITEL.png"></img>
-      <img src="Images/Clients Logo/Twin Aces Industries.png"></img>
-      <img src="Images/Clients Logo/UNIDO.png"></img>
-      </div>
+    </div>
+    <div class="marquee-controls">
+      <button type="button" class="marquee-toggle" id="marquee-toggle" aria-controls="client-marquee" hidden>
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14"/></svg>
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg>
+        <span class="marquee-toggle-label">Pause logos</span>
+      </button>
     </div>
   </section>
-  
+
   <section id="contact" class="section">
     <div class="section-heading">
-      <img src="Images/ContactUs.png" alt="ContactLogo" class="Contact">
-      <h2 class="section-heading">Contact Us</h2>
+      <img src="Images/web/icons/contact.webp" alt="" class="section-icon section-icon--narrow" width="71" height="96">
+      <h2>Contact Us</h2>
     </div>
-    
-    <div class="contact-main">
 
-      <div class="contact-container">
-        <div class="contact-info">
-          <div class="Info">
-            <img src="Images/Contact Logo/Hours.png" alt="InfoLogo" class="Double_Icon">
-            <h4>Business Hours: 8:00 am - 5:00 pm / Monday - Friday</h4>
-            <h4>8:00 am - 2:00 pm / Saturday</h4>
-          </div>
-          <div class="Info">
-            <img src="Images/Contact Logo/Telephone.png" alt="InfoLogo" class="Info_Icon">
-            <h4>Telephone Number: (02) 8-277-4790</h4>
-          </div>
-          <div class="Info">
-            <img src="Images/Contact Logo/Mobile.png" alt="InfoLogo" class="Info_Icon">
-            <h4>Mobile Number: +(63) 917-7912660</h4>
-          </div>
-          <div class="Info">
-            <img src="Images/Contact Logo/Email.png" alt="InfoLogo" class="Info_Icon">
-            <h4>Email: support@icontroltech.com</h4>
-          </div>
-          <div class="Info">
-            <img src="Images/Contact Logo/Location.png" alt="InfoLogo" class="Double_Icon">
-            <h4>14 Chestnut St., Midtown 1 Subdivision, Brgy. San Roque, 1801 Marikina City, Metro Manila</h4>
-          </div>
-          <div id="map" class="map"></div>
+    <div class="contact-main">
+      <!-- data-form="off" shows the email routes in place of the form.
+           Set it to "on" once Email.php can send mail on the live server. -->
+      <div class="contact-area" data-form="off">
+        <p class="contact-lead">We'd love to hear from you. Reach out to us for any inquiries or project collaborations.</p>
+        <p class="inquiry-topic" id="inquiry-topic" hidden>
+          <span>Asking about <strong id="inquiry-topic-name"></strong></span>
+          <button type="button" class="topic-clear" aria-label="Clear the product you're asking about">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </p>
+        <p class="contact-offline">Email or call our engineers directly.</p>
+        <div class="contact-routes">
+          <a class="submitbtn route-project" href="mailto:support@icontroltech.com?subject=New%20project%20inquiry">Email about a new project</a>
+          <a class="route-support" href="mailto:support@icontroltech.com?subject=Support%20request">Email for support on an existing system</a>
         </div>
-      </div>
-      <div class="contact-area">
-        <h4>We'd love to hear from you. Reach out to us for any inquiries or project collaborations.</h4>
-      <form class="contact-form" id="contactForm" action="email.php" method="post">
-          <input type="text" name="name" placeholder="Your Name">
-          <input type="email" name="email" placeholder="Your Email">
-          <label for="type"><strong>Select Category:</strong></label>
-          <select id="type" name="type">
+        <form class="contact-form" id="contactForm" action="Email.php" method="post">
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" type="text" name="name" autocomplete="name" maxlength="100" required aria-describedby="cf-name-error">
+            <p class="field-error" id="cf-name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" type="email" name="email" autocomplete="email" maxlength="254" required aria-describedby="cf-email-error">
+            <p class="field-error" id="cf-email-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="cf-type">Category</label>
+            <select id="cf-type" name="type">
               <option value="Inquiry">Inquiry</option>
               <option value="Support">Support</option>
-          </select>
-          <textarea name="message" class="messagetextarea" placeholder="Your Message"></textarea>
-      
-          <div class="contact-buttons">
-              <button type="submit" class="submitbtn" id="sendMessageButton">Sorry, This Feature is Under Construction</button>
-              <script>
-                // Temporary Disable until finished
-                document.getElementById('sendMessageButton').disabled = true;
-              </script>
-              <div class="socials_tab">
-                  <p>Or visit us on:</p>
-                  <div class="socials_icon">
-                      <a href="#" onclick="window.open('https://www.facebook.com/icontroltech.admin', '_blank'); return false;">
-                          <img src="Images/Contact Logo/Facebook.png" alt="Facebook" class="Socials">
-                      </a> 
-                      <a href="#" onclick="window.open('https://www.linkedin.com/company/icontroltechinc/', '_blank'); return false;">
-                          <img src="Images/Contact Logo/Linkedin.png" alt="LinkedIn" class="Socials">
-                      </a>    
-                  </div>
-              </div>
+            </select>
           </div>
-      </form>
-      
-      </div> 
-      
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" class="messagetextarea" minlength="10" maxlength="5000" required aria-describedby="cf-message-error"></textarea>
+            <p class="field-error" id="cf-message-error" hidden></p>
+          </div>
+          <!-- Spam trap: hidden from people, bots fill it in -->
+          <div class="hp" aria-hidden="true">
+            <label for="cf-website">Website</label>
+            <input id="cf-website" type="text" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <button type="submit" class="submitbtn contact-send">Send message</button>
+        </form>
+        <p class="contact-call">Or call <a href="tel:+637270019284">(63) 7-2700-19284</a> or <a href="tel:+639177912660">+(63) 917-7912660</a>.</p>
+        <div class="contact-include">
+          <h3>What to include</h3>
+          <ul>
+            <li>The site or facility, and where it is</li>
+            <li>The system or equipment involved, with model numbers if you have them</li>
+            <li>What you need: design, supply, installation, commissioning or maintenance</li>
+            <li>Your timeline</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="contact-info">
+        <address class="contact-details">
+          <div class="Info">
+            <img src="Images/web/contact-logo/hours.webp" alt="" class="Double_Icon" width="96" height="96" loading="lazy" decoding="async">
+            <p>Business Hours: 8:00 am - 5:00 pm / Monday - Friday</p>
+            <p>8:00 am - 2:00 pm / Saturday</p>
+          </div>
+          <div class="Info">
+            <img src="Images/web/contact-logo/telephone.webp" alt="" class="Info_Icon" width="96" height="90" loading="lazy" decoding="async">
+            <p>Telephone Number: <a href="tel:+637270019284">(63) 7-2700-19284</a></p>
+          </div>
+          <div class="Info">
+            <img src="Images/web/contact-logo/mobile.webp" alt="" class="Info_Icon" width="96" height="96" loading="lazy" decoding="async">
+            <p>Mobile Number: <a href="tel:+639177912660">+(63) 917-7912660</a></p>
+          </div>
+          <div class="Info">
+            <img src="Images/web/contact-logo/email.webp" alt="" class="Info_Icon" width="96" height="69" loading="lazy" decoding="async">
+            <p>Email: <a href="mailto:support@icontroltech.com">support@icontroltech.com</a></p>
+          </div>
+          <div class="Info">
+            <img src="Images/web/contact-logo/location.webp" alt="" class="Double_Icon" width="96" height="96" loading="lazy" decoding="async">
+            <p>228 Chestnut St., Brgy. San Roque, 1801 Marikina City, Metro Manila</p>
+          </div>
+        </address>
+        <!-- The link shows until Google Maps loads, and comes back if the map fails.
+             map.js loads the Maps API only when this box nears the screen. -->
+        <div id="map" class="map" data-maps-key="AIzaSyDolN8077c3pfGX8bFHuNACgUbpmsX3CnE">
+          <a class="map-fallback" href="https://www.google.com/maps/search/?api=1&amp;query=228%20Chestnut%20St.%2C%20San%20Roque%2C%20Marikina%20City" target="_blank" rel="noopener">Open our location in Google Maps</a>
+        </div>
+      </div>
     </div>
-
-      
-    
-
   </section>
+  </main>
+  <script src="ContactForm.Js"></script>
 
-  <!-- Include the Google Maps JavaScript API with your API key -->
-  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDolN8077c3pfGX8bFHuNACgUbpmsX3CnE&callback=initMap" async defer></script>
-
-
-  <!-- Include your separate JavaScript file -->
   <script src="map.js"></script>
 
   <footer class="footer">
-    <div class="container">
-      <p>&copy; 2023 IControlTech Inc. All rights reserved.</p>
-    </div>
+    <ul class="footer-links">
+      <li><a href="https://www.facebook.com/icontroltech.admin" target="_blank" rel="noopener">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      <li><a href="https://www.linkedin.com/company/icontroltechinc/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      <li><a href="https://webmail.icontroltech.com">Staff webmail</a></li>
+    </ul>
+    <p>&copy; <span id="year">2026</span> IControlTech Inc. All rights reserved.</p>
   </footer>
   
 <script src="IndexPage.Js"></script>

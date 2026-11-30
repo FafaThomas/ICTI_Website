@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T01:46:22.298Z",
+  "title": "Design System: iControlTech Inc. Website",
+  "extensions": {
+    "colorMeta": {
+      "icontrol-navy": {
+        "role": "primary",
+        "displayName": "iControl Navy",
+        "canonical": "#001E5E",
+        "tonalRamp": [
+          "#000728",
+          "#001E5E",
+          "#1B3E80",
+          "#395FA4",
+          "#5981CA",
+          "#7BA5F0",
+          "#ACCAFF",
+          "#E6EFFF"
+        ]
+      },
+      "icontrol-orange": {
+        "role": "secondary",
+        "displayName": "iControl Orange",
+        "canonical": "#FF6600",
+        "tonalRamp": [
+          "#1A0400",
+          "#421500",
+          "#6F2801",
+          "#A03E04",
+          "#D45509",
+          "#FC7A3D",
+          "#FDB699",
+          "#FFE9E1"
+        ]
+      },
+      "icontrol-orange-strong": {
+        "role": "secondary",
+        "displayName": "iControl Orange Strong",
+        "canonical": "#CC4A00",
+        "tonalRamp": [
+          "#1A0400",
+          "#431401",
+          "#702704",
+          "#A13C0B",
+          "#D55314",
+          "#FE7842",
+          "#FEB59A",
+          "#FEE9E2"
+        ]
+      },
+      "orange-light": {
+        "role": "secondary",
+        "displayName": "Orange Light",
+        "canonical": "#FFB27A",
+        "tonalRamp": [
+          "#160700",
+          "#3B1C01",
+          "#653304",
+          "#914D0B",
+          "#B66E36",
+          "#DC915A",
+          "#F7BA8F",
+          "#FEEADC"
+        ]
+      },
+      "hero-gray": {
+        "role": "neutral",
+        "displayName": "Hero Gray",
+        "canonical": "#333333",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Page",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "card-gray": {
+        "role": "neutral",
+        "displayName": "Card Gray",
+        "canonical": "#F9F9F9",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#222222",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#666666",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "canonical": "#CCCCCC",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "border-soft": {
+        "role": "neutral",
+        "displayName": "Border Soft",
+        "canonical": "#DDDDDD",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "field-border": {
+        "role": "neutral",
+        "displayName": "Field Border",
+        "canonical": "#8A9099",
+        "tonalRamp": [
+          "#080B10",
+          "#21252D",
+          "#3D424A",
+          "#5C626A",
+          "#7D838C",
+          "#9FA5AF",
+          "#C4C9D1",
+          "#EDEEF1"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Tint",
+        "canonical": "#F4F4F4",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "error-red": {
+        "role": "semantic",
+        "displayName": "Error Red",
+        "canonical": "#B3261E",
+        "tonalRamp": [
+          "#1E0000",
+          "#4D0101",
+          "#800304",
+          "#B0221B",
+          "#D84C3F",
+          "#FD7565",
+          "#FEB4A8",
+          "#FEE9E5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero tagline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Centred section headings with their icons (\"Our Products\")."
+      },
+      "title-large": {
+        "displayName": "Title Large",
+        "purpose": "Family name at the top of a product popup."
+      },
+      "title-service": {
+        "displayName": "Title Service",
+        "purpose": "Service card titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Product card titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The Contact opening line."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text: About copy, contact details."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Popup item descriptions, the footer."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "The hero button."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Desktop menu links; Inquire, route and Send buttons."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Product card descriptions, hero fact captions, the marquee toggle."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Hero fact captions on phones."
+      }
+    },
+    "shadows": [
+      {
+        "name": "product-card",
+        "value": "0 2px 5px rgba(0, 0, 0, 0.1)",
+        "purpose": "Product cards in the carousel."
+      },
+      {
+        "name": "product-card-hover",
+        "value": "0 8px 18px rgba(0, 0, 0, 0.14)",
+        "purpose": "A product card on hover (with scale 1.04) or keyboard focus."
+      },
+      {
+        "name": "card",
+        "value": "0 4px 8px rgba(0, 0, 0, 0.2)",
+        "purpose": "Service cards and popup item cards."
+      },
+      {
+        "name": "panel",
+        "value": "0 4px 12px rgba(0, 0, 0, 0.12)",
+        "purpose": "The Contact panel and the popup's close disc."
+      },
+      {
+        "name": "nav-bar",
+        "value": "0 2px 16px rgba(0, 0, 0, 0.25)",
+        "purpose": "The frosted gray bar once the page scrolls."
+      },
+      {
+        "name": "popup",
+        "value": "0 8px 30px rgba(0, 0, 0, 0.35)",
+        "purpose": "The product popup, over black at 70%."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Arrivals: popup, menu, hero, chip, card lift, Inquire reveal."
+      },
+      {
+        "name": "card-lift",
+        "value": "0.3s ease-out, scale 1.04 (pointer devices only)",
+        "purpose": "Product card hover."
+      },
+      {
+        "name": "inquire-reveal",
+        "value": "0.3s ease-out fade of a 20% black dim and the Inquire button",
+        "purpose": "Service and popup item cards on hover or focus."
+      },
+      {
+        "name": "carousel-step",
+        "value": "smooth scroll by one card (instant with reduced motion)",
+        "purpose": "Product arrows."
+      },
+      {
+        "name": "marquee",
+        "value": "linear 70s loop; paused on hover, off screen, or by the toggle",
+        "purpose": "Client logos; static rows with reduced motion."
+      },
+      {
+        "name": "popup",
+        "value": "in 0.3s ease-out (fade, 16px rise, scale 0.98); out 0.16s ease-in",
+        "purpose": "Product popup; closes after its own exit ends."
+      },
+      {
+        "name": "menu",
+        "value": "overlay 0.35s; items rise 16px over 0.4s, 0.04s stagger",
+        "purpose": "Full-screen menu below 1024px."
+      },
+      {
+        "name": "hero-rise",
+        "value": "0.9s ease-out, 0.12s stagger",
+        "purpose": "Hero content entrance on load."
+      },
+      {
+        "name": "banner-crossfade",
+        "value": "42s loop, 6s per photo, 1.5s fade; stops off screen",
+        "purpose": "Hero slideshow; photo 1 holds while stopped."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "four-cards",
+        "value": "1200px"
+      },
+      {
+        "name": "desktop-nav",
+        "value": "1024px"
+      },
+      {
+        "name": "stack-panels",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "768px"
+      },
+      {
+        "name": "compact",
+        "value": "600px"
+      },
+      {
+        "name": "ribbon-off",
+        "value": "max-aspect-ratio: 1/1"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The original navy \"Get in touch\" button; turns Orange Strong on hover.",
+      "html": "<div class=\"ds-gray-stage\"><a href=\"#\" class=\"ds-btn-primary\">Get in touch</a></div>",
+      "css": ".ds-gray-stage { padding: 24px; background-color: #333333; border-radius: 10px; } .ds-btn-primary { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 16px 36px; border-radius: 10px; background-color: var(--navy, #001E5E); color: #fff; font-size: 1.125rem; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.3s; } .ds-btn-primary:hover { background-color: var(--accent-strong, #CC4A00); } .ds-btn-primary:focus-visible { outline: 3px solid #FFB27A; outline-offset: 3px; }"
+    },
+    {
+      "name": "Service Card with Inquire",
+      "kind": "card",
+      "refersTo": "card-service",
+      "description": "White, centred service card. Pointing at it (or focusing its link) dims it and shows the navy Inquire in its centre, as on the original; touch screens show Inquire under the text.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-service\"><div class=\"ds-media\" aria-hidden=\"true\"><svg width=\"56\" height=\"56\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#9A9A9A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1.5\"/><rect x=\"7\" y=\"6\" width=\"10\" height=\"6\" rx=\"0.5\"/><path d=\"M8 16h2M14 16h2\"/></svg></div><h3>Electrical Energy Audit</h3><p>Power Quality Analysis &amp; Load Profiling Services for compliance to RA11285 - Energy Efficiency and Conservation Act.</p><a href=\"#\" class=\"ds-inq\">Inquire<span class=\"ds-vh\"> about Electrical Energy Audit</span></a></div></div>",
+      "css": ".ds-stage { padding: 24px; background-color: #FFFFFF; } .ds-service { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); position: relative; display: flex; flex-direction: column; align-items: center; width: 300px; padding: 20px; text-align: center; background-color: #fff; border: 1px solid #CCCCCC; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); } .ds-media { display: flex; align-items: center; justify-content: center; height: 150px; margin-bottom: 10px; } .ds-service h3 { margin: 8px 0 10px; font-size: 1.375rem; line-height: 1.35; color: #222222; } .ds-service p { margin: 0; color: #666666; line-height: 1.6; } .ds-service::after { content: \"\"; position: absolute; inset: 0; border-radius: inherit; background-color: rgba(0, 0, 0, 0.2); opacity: 0; pointer-events: none; transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-inq { position: absolute; top: 50%; left: 50%; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 24px; border-radius: 5px; background-color: #001E5E; color: #fff; font-weight: 500; text-decoration: none; opacity: 0; transform: translate(-50%, -50%); transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s; } .ds-service:hover::after, .ds-service:focus-within::after, .ds-service:hover .ds-inq, .ds-service:focus-within .ds-inq { opacity: 1; } .ds-inq:hover { background-color: #CC4A00; } .ds-inq:focus-visible { outline: 3px solid #001E5E; outline-offset: 2px; } .ds-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } @media (hover: none), (pointer: coarse) { .ds-service::after { display: none; } .ds-inq { position: static; margin-top: 16px; opacity: 1; transform: none; } }"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "card-product",
+      "description": "Light gray product family card from the carousel: photo shown whole, title (a button covering the card), summary. Lifts to 104% on hover with pointer devices.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-pcard\"><div class=\"ds-media\" aria-hidden=\"true\"><svg width=\"56\" height=\"56\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#9A9A9A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1.5\"/><rect x=\"7\" y=\"6\" width=\"10\" height=\"6\" rx=\"0.5\"/><path d=\"M8 16h2M14 16h2\"/></svg></div><h3><button type=\"button\" class=\"ds-open\">Motor Variable Frequency Drives and Soft Starters</button></h3><p>Boost energy efficiency and sustainability with Altivar's motor control solutions.</p></div></div>",
+      "css": ".ds-pcard { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); position: relative; display: flex; flex-direction: column; width: 290px; padding: 20px; text-align: center; background-color: #F9F9F9; border: 1px solid #CCCCCC; border-radius: 5px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); cursor: pointer; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s; } .ds-pcard h3 { margin: 0 0 10px; font-size: 1.125rem; line-height: 1.35; color: #222222; } .ds-pcard p { margin: 0; font-size: 0.875rem; line-height: 1.6; color: #666666; } .ds-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; } .ds-open::after { content: \"\"; position: absolute; inset: 0; border-radius: 5px; } .ds-open:focus-visible { outline: none; } .ds-open:focus-visible::after { outline: 3px solid #001E5E; } @media (hover: hover) and (pointer: fine) { .ds-pcard:hover { transform: scale(1.04); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14); } }"
+    },
+    {
+      "name": "Carousel Arrow",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The original black chevron in a 56px button; steps the product row one card. Dims to 25% at either end but stays focusable.",
+      "html": "<button type=\"button\" class=\"ds-arrow\" aria-label=\"Previous products\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"#000\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 5l-7 7 7 7\"/></svg></button> <button type=\"button\" class=\"ds-arrow\" aria-label=\"Previous products\" aria-disabled=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"#000\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 5l-7 7 7 7\"/></svg></button>",
+      "css": ".ds-arrow { display: inline-grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s; } .ds-arrow:hover { transform: scale(1.1); } .ds-arrow:active { transform: scale(0.9); } .ds-arrow[aria-disabled=\"true\"] { opacity: 0.25; cursor: default; transform: none; } .ds-arrow:focus-visible { outline: 3px solid #001E5E; outline-offset: 2px; }"
+    },
+    {
+      "name": "Marquee Toggle",
+      "kind": "button",
+      "refersTo": "marquee-toggle",
+      "description": "Pauses and resumes the client logo marquee; label switches between \"Pause logos\" and \"Play logos\". Hidden with reduced motion.",
+      "html": "<button type=\"button\" class=\"ds-toggle\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"><path d=\"M8 5v14M16 5v14\"/></svg><span>Pause logos</span></button>",
+      "css": ".ds-toggle { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border: 1px solid #CCCCCC; border-radius: 5px; background-color: #fff; color: #001E5E; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: border-color 0.2s; } .ds-toggle:hover { border-color: #001E5E; } .ds-toggle:focus-visible { outline: 3px solid #001E5E; outline-offset: 2px; }"
+    },
+    {
+      "name": "Send Button",
+      "kind": "button",
+      "refersTo": "button-submit",
+      "description": "Filled navy button for the contact routes and the form; Orange Strong on hover, navy at 70% while sending.",
+      "html": "<button type=\"button\" class=\"ds-btn-submit\">Email about a new project</button> <button type=\"button\" class=\"ds-btn-submit\" disabled>Sending…</button>",
+      "css": ".ds-btn-submit { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: inline-flex; align-items: center; justify-content: center; min-width: 220px; min-height: 48px; padding: 12px 22px; font-size: 1rem; font-weight: 500; color: #fff; background-color: var(--navy, #001E5E); border: none; border-radius: 5px; cursor: pointer; transition: background-color 0.2s; } .ds-btn-submit:hover { background-color: var(--accent-strong, #CC4A00); } .ds-btn-submit:focus-visible { outline: 3px solid var(--navy, #001E5E); outline-offset: 2px; } .ds-btn-submit:disabled { background-color: var(--navy, #001E5E); opacity: 0.7; cursor: progress; }"
+    },
+    {
+      "name": "Topic Chip",
+      "kind": "custom",
+      "refersTo": "topic-chip",
+      "description": "\"Asking about …\" in Contact, set by any Inquire; it also fills the email subject. The clear button resets it.",
+      "html": "<p class=\"ds-chip\"><span>Asking about <strong>Altivar Process (ATV600 and ATV900)</strong></span><button type=\"button\" class=\"ds-chip-clear\" aria-label=\"Clear the product you're asking about\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg></button></p>",
+      "css": ".ds-chip { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 520px; margin: 0; padding: 6px 6px 6px 14px; border: 1px solid #CCCCCC; border-radius: 5px; background-color: #F4F4F4; font-size: 0.9375rem; color: #222222; } .ds-chip strong { color: var(--navy, #001E5E); } .ds-chip-clear { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 5px; background: none; color: #666666; cursor: pointer; } .ds-chip-clear:hover { background-color: #DDDDDD; color: #222222; } .ds-chip-clear:focus-visible { outline: 3px solid var(--navy, #001E5E); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Contact form field: visible label, white fill, Field Border edge, navy focus outline, Error Red when invalid.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-name\">Name</label><input class=\"ds-input\" id=\"ds-name\" type=\"text\" autocomplete=\"name\"></div>",
+      "css": ".ds-field { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: flex; flex-direction: column; gap: 6px; max-width: 360px; } .ds-field label { font-size: 0.9375rem; font-weight: 500; color: #222222; } .ds-input { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); width: 100%; padding: 12px; font-size: 1rem; color: #222222; border: 1px solid #8A9099; border-radius: 5px; background-color: #fff; box-sizing: border-box; } .ds-input:focus { outline: 2px solid var(--navy, #001E5E); outline-offset: 1px; } .ds-input[aria-invalid=\"true\"] { border-color: #B3261E; box-shadow: inset 0 0 0 1px #B3261E; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Original, Made Sound",
+    "overview": "This is the company's own look, the one live at icontroltech.com (git commit `44bdaa1` matches the live stylesheet exactly), kept recognisable and rebuilt properly underneath. A gray-washed photo slideshow opens the page with the tagline and a navy \"Get in touch\" button. Below it the page is white, with the diagonal orange ribbon fixed behind everything as you scroll. Each section opens with a centred heading and its small black icon: Our Products, Our Services, About Us, Our Partners, Our Clients/Projects, Contact Us. Products are a carousel of light cards with big black arrows, services a grid of white cards, partners a grid of logos with captions, and clients a slow logo marquee.\n\nThe owner's direction (30 November 2026): \"I don't want to move away too much from the original design.\" So visible change stays small, and the work goes into what visitors don't see: accessibility, keyboard paths, contrast, speed, image weight, a secure form handler. A short \"Engineer's Catalogue\" redesign (navy bands, left-aligned headings with orange rules, a registry of credentials, a client grid) was retired for this reason. Three of its parts stay because the owner chose them: the desktop menu links, the hero facts row, and the Contact section.",
+    "keyCharacteristics": [
+      "A white page over the fixed orange ribbon on landscape screens; plain white on portrait screens, as the original showed on phones.",
+      "A gray (#333 at 80%) wash over the hero photos, the scrolled bar, the phone menu, and a plain gray footer bar.",
+      "Navy is the button and link color; orange is the ribbon and the hover color of buttons.",
+      "Centred section headings with the original black icons.",
+      "Light, quiet cards: #F9F9F9 product cards with a thin #CCC edge, white service cards with a soft shadow.",
+      "One family, Roboto, at 400, 500 and 700."
+    ],
+    "rules": [
+      {
+        "name": "The Navy Button Rule",
+        "body": "Buttons are navy and turn orange (Orange Strong) on hover, as on the original site. The only outlined buttons are the nav Contact link and the support route.",
+        "section": "colors"
+      },
+      {
+        "name": "The White-on-Orange Rule",
+        "body": "White text sits only on Orange Strong or darker, never on the ribbon orange.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gray Wash Rule",
+        "body": "A photo behind text always sits under the #333 wash at 80%, so white text reads on every slide.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Roboto is the only face. No second typeface, italics or gradient text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Readable Floor Rule",
+        "body": "No functional text below 11px and no body text below 12px, including captions on phones.",
+        "section": "typography"
+      },
+      {
+        "name": "The Neutral Shadow Rule",
+        "body": "Shadows are black at low opacity, always offset and blurred; never tinted, never a zero-offset halo.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the site recognisable as icontroltech.com: the ribbon, the gray hero, the navy button, the centred headings with their icons, the carousel, the marquee.",
+      "Do put improvements under the hood first (accessibility, speed, contrast) and propose visible departures before building them.",
+      "Do keep buttons navy with the Orange Strong hover, and white text only on navy or Orange Strong.",
+      "Do keep page text at Ink (#222222) wherever it can sit over the ribbon.",
+      "Do show Inquire on keyboard focus and on touch screens, not only on hover.",
+      "Do give every moving thing a way to stop: pause off screen, a pause control for anything that loops, and a reduced-motion version.",
+      "Do show equipment photos whole (`object-fit: contain`)."
+    ],
+    "donts": [
+      "Don't put white text on the ribbon orange (#FF6600); it measures 2.9:1.",
+      "Don't reintroduce the retired redesign's navy bands, left-aligned headings with orange rules, credential register or client grid without the owner asking.",
+      "Don't use background-attachment: fixed for the ribbon; it lives on a fixed layer behind the page.",
+      "Don't put muted gray text (#666) directly on the page where the ribbon can pass behind it; keep it inside cards.",
+      "Don't introduce a second typeface or gradient text.",
+      "Don't drop functional text below 11px, even on phones."
+    ]
+  }
+}

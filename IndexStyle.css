@@ -1,117 +1,390 @@
+/* ==========================================================================
+   iControlTech Inc. — the original icontroltech.com look
+   A white page over the diagonal orange ribbon, a gray photo hero with the navy
+   button, centred "Our …" headings with their icons, light cards. Roboto only.
+   See DESIGN.md.
+   ========================================================================== */
+
+/* Font: Roboto, self-hosted. It is a variable font, so one file per character set
+   serves every weight (400 / 500 / 700); the Latin file is preloaded in Index.html. */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/fonts/roboto-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("assets/fonts/roboto-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Tokens --------------------------------------------------------------- */
+
+:root {
+  /* Brand */
+  --navy: #001E5E;                     /* buttons and links */
+  --accent: #FF6600;                   /* the ribbon's orange; never behind white text */
+  --accent-strong: #CC4A00;            /* button hover: white text 4.6:1 */
+  --accent-light: #FFB27A;             /* focus ring on the gray hero and footer */
+  --gray: #333333;                     /* photo wash, scrolled bar, menu, footer */
+  --gray-rgb: 51 51 51;
+
+  /* Neutrals */
+  --page: #FFFFFF;
+  --surface: #FFFFFF;                  /* service cards, popups, the contact sheet */
+  --card: #F9F9F9;                     /* product cards */
+  --ink: #222222;                      /* text and headings: 15.9:1 on white, and 4.5:1 or
+                                          more over all but the ribbon's fold shadow */
+  --muted: #666666;                    /* card descriptions: 5.7:1 on white */
+  --border: #CCCCCC;
+  --border-soft: #DDDDDD;
+  --field-border: #8A9099;             /* form fields: 3.2:1 on white */
+  --tint: #F4F4F4;                     /* the "Asking about" chip */
+  --on-dark: #FFFFFF;
+  --on-dark-muted: rgb(255 255 255 / 0.8);
+
+  /* States */
+  --error: #B3261E;                    /* 6.6:1 on white */
+  --focus: var(--navy);
+  --focus-on-dark: var(--accent-light);
+
+  /* Shape and depth */
+  --radius-sm: 5px;
+  --radius: 10px;
+  --shadow-card: 0 2px 5px rgb(0 0 0 / 0.1);
+  --shadow-card-hover: 0 8px 18px rgb(0 0 0 / 0.14);
+  --shadow-sheet: 0 4px 8px rgb(0 0 0 / 0.2);
+  --shadow-panel: 0 4px 12px rgb(0 0 0 / 0.12);
+  --shadow-action: 0 6px 18px rgb(0 0 0 / 0.3);
+  --shadow-pop: 0 8px 30px rgb(0 0 0 / 0.35);
+  --shadow-bar: 0 2px 16px rgb(0 0 0 / 0.25);
+
+  /* Type (Roboto 400 / 500 / 700) */
+  --fs-display: clamp(1.9rem, 3.6vw, 3.125rem);
+  --fs-section: 1.875rem;
+  --fs-lead: 1.125rem;
+  --fs-body: 1rem;
+  --fs-small: 0.9375rem;
+  --fs-label: 0.875rem;
+  --fs-micro: 0.8125rem;
+
+  /* Layout */
+  --max-width: 1300px;
+  --wide-width: 1400px;
+  --gutter: 5%;
+  --section-space: clamp(56px, 7vw, 100px);
+  --logo-height: clamp(48px, 7vw, 104px);
+  --card-gap: 20px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base ----------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
-  /*font-family: Arial , sans-serif;*/
-  font-family: "Roboto", serif;
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: var(--fs-body);
   line-height: 1.6;
-  color: #333;
-  background-image: url('Images/TestBackground.jpg');
-            background-size: cover;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
+  color: var(--ink);
+  background-color: var(--page);
+  /* A long word breaks only when it can't fit (narrow columns at large text sizes) */
+  overflow-wrap: break-word;
 }
 
-/*Header Section --Start-- */
+/* The orange ribbon stays put behind the page while it scrolls. It lives on a fixed
+   layer rather than background-attachment: fixed, which phones ignore and which
+   repaints the whole page on every scroll. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("Images/web/background-ribbon.webp") center / cover no-repeat;
+  pointer-events: none;
+}
 
-/*Rolling Banner Image Section --Start-- */
+/* On portrait screens the ribbon would fill the width with orange behind long text;
+   the original site showed a white page there too */
+@media (max-aspect-ratio: 1/1) {
+  body::before {
+    display: none;
+  }
+}
 
-.header {
-  background-color: #333;
-  color: #fff;
-  position: absolute;
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+a,
+button,
+.card {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
   overflow: hidden;
-  top: 0%;
-  left: 0%;
-  right: 0%;
-  bottom: 20%;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-blend-mode:overlay;
-  background-color: 1 rgba(68, 68, 68, 1);
-
-  animation-name: BannerSlider;
-  animation-direction: alternate-reverse;
-  animation-play-state: running;
-  animation-timing-function: linear;
-  animation-duration: 120s;
-  animation-iteration-count: infinite;
-}
-@keyframes BannerSlider{
-  0%{
-    background-image: url('Images/Welcome Banner/BannerPhoto1.jpg');
-  }
-  16.7%{
-    background-image: url('Images/Welcome Banner/BannerPhoto2.jpg');
-  }
-  33.4%{
-    background-image: url('Images/Welcome Banner/BannerPhoto3.jpg');
-  }
-  50.1%{
-    background-image: url('Images/Welcome Banner/BannerPhoto4.jpg');
-  }
-  66.8%{
-    background-image: url('Images/Welcome Banner/BannerPhoto5.jpg');
-  }
-  83.5%{
-    background-image: url('Images/Welcome Banner/BannerPhoto6.jpg');
-  }
-  100%{
-    background-image: url('Images/Welcome Banner/BannerPhoto7.jpg');
-  }
-  
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
-/*Rolling Banner Image Section --End-- */
+/* Keyboard focus: navy on the white page, light orange on the gray hero and footer */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
 
-/*Navigation Bar Section --Start-- */
+.header :focus-visible,
+.footer :focus-visible {
+  outline-color: var(--focus-on-dark);
+}
 
-.navbar {
+/* Headings that only receive focus from script (after "Inquire") don't need a ring */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+::selection {
+  background-color: var(--navy);
+  color: var(--on-dark);
+}
+
+/* Hidden until a keyboard user tabs to it */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 3000;
+  max-width: calc(100vw - 24px);
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-action);
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+  outline-color: var(--focus-on-dark);
+}
+
+/* Header: photo slideshow, navbar, hero ------------------------------------ */
+
+/* The header is its own stacking layer (so the banner's z-index: -1 stays inside it).
+   That layer must sit above the page content, otherwise the fixed navbar and the
+   menu inside it slide under cards and panels on scroll. */
+.header {
+  position: relative;
+  z-index: 10;
+  isolation: isolate;
+  min-height: 88vh;
+  min-height: 88svh;
   display: flex;
-  justify-content:space-between;
-  align-items: center;
-  height: 50px;
-  padding-top: 5%;
-  padding-bottom: 5%;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--on-dark);
+  background-color: var(--gray);
 }
 
-/*Company Logo Section --Start-- */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 7 photos x 6s = 42s loop. Each photo fades in over 1.5s on top of the previous
+   one. If you add or remove photos, update the 42s duration, the --i list below
+   and the keyframe percentages. */
+.banner {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--focus, 50%) 50%;
+  opacity: 0;
+  animation: BannerFade 42s ease-in-out infinite both;
+  animation-delay: calc(var(--i) * 6s - 1.5s);
+}
+
+.banner-img:nth-child(1) { --i: 0; }
+.banner-img:nth-child(2) { --i: 1; }
+.banner-img:nth-child(3) { --i: 2; }
+.banner-img:nth-child(4) { --i: 3; }
+.banner-img:nth-child(5) { --i: 4; }
+.banner-img:nth-child(6) { --i: 5; }
+.banner-img:nth-child(7) { --i: 6; }
+
+@keyframes BannerFade {
+  0% {
+    opacity: 0;
+  }
+  3.57% {
+    opacity: 1;
+  }
+  17.86% {
+    opacity: 1;
+  }
+  21.43%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The original gray wash: 80% #333 over every photo, so white text reads on all of them */
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgb(var(--gray-rgb) / 0.8);
+}
+
+/* The slideshow stops while the header is off screen (Header.Js) and restarts on
+   photo 1 when it returns; photo 1 stays up meanwhile so the header is never blank */
+.header.is-offscreen .banner-img {
+  animation: none;
+}
+
+.header.is-offscreen .banner-img:first-child {
+  opacity: 1;
+}
+
+/* Navbar: fixed; gets a frosted gray background once the page scrolls (Header.Js) */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 20px var(--gutter);
+  transition: padding 0.3s var(--ease-out);
+}
+
+/* The background lives on a pseudo-element: a backdrop-filter on .navbar itself
+   would trap the fixed phone menu inside the bar */
+.navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: rgb(var(--gray-rgb) / 0.9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-bar);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.navbar.scrolled {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.navbar.scrolled::before {
+  opacity: 1;
+}
+
+.logo-link {
+  display: block;
+  flex: none;
+  border-radius: var(--radius-sm);
+}
 
 .CompanyLogo {
-  height: auto; /* Maintain aspect ratio */
-  width: 100%; /* Adjust the width as needed */
-  padding-left: 35px;
-  transition: transform .3s ease-in-out;
+  height: var(--logo-height);
+  width: auto;
+  max-width: none;
+  transition: height 0.3s var(--ease-out);
 }
 
-.CompanyLogo:hover {
-  transform: scale(1.1); /* Increase the size on hover */
-  cursor: pointer; /* Change cursor to a pointer on hover */
+.navbar.scrolled .CompanyLogo {
+  height: 48px;
 }
 
-/*Company Logo Section --End-- */
-
-/*Navigation Menu Section --Start-- */
-
-/*Hamburger Button Section --Start-- */
+/* The three bars are drawn at 30x25; the button around them is a 44px target */
+.hamburger-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  flex: none;
+  width: 44px;
+  height: 45px;
+  margin: -10px -7px;
+  padding: 10px 7px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
 
 .bar {
   width: 100%;
   height: 4px;
-  background-color: #fff;
-  transition: transform 0.3s;
+  background-color: var(--on-dark);
+  transition: transform 0.3s var(--ease-out), opacity 0.2s;
 }
 
-.hamburger-btn {
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  width: 30px;
-  height: 25px;
-  transition-duration: .5s;
-  z-index: 2;
-}
-
-/* Hamburger button animation - Rotating bars */
 .hamburger-btn.active .bar:nth-child(1) {
   transform: translateY(9px) rotate(-45deg);
 }
@@ -124,87 +397,1536 @@ body {
   transform: translateY(-9px) rotate(45deg);
 }
 
-/*Hamburger Button Section --End-- */
-
-.nav-container{
-  display: inline-flex;
-  justify-content:space-between;
+.nav-container {
+  display: flex;
   align-items: center;
-  position: absolute;
-  right: 0%;
-  padding-right: 20px;
-  top: 3%;
-  transform: translateX(80%);
-  transition-duration: .5s;
-}
-
-.menu-container {
-  display: inline-flex;
-  transition-duration: .5s;
-  opacity: 0;
 }
 
 .nav-links {
-  padding-left: 5px;
-}
-
-.nav-links li {
-  display: inline-flex;
-  margin-top: 10px;
-  margin-left: 20px;
+  list-style: none;
+  display: flex;
   user-select: none;
-  -webkit-user-select: none; /* For Safari and older versions of Chrome */
-  -moz-user-select: none; /* For Firefox */
-  -ms-user-select: none; /* For Internet Explorer/Edge */
-  transition: transform 0.3s; /* Add a transition for the transform property */
+  -webkit-user-select: none;
 }
 
 .nav-links a {
-  color: #fff;
+  display: inline-block;
+  color: var(--on-dark);
+  font-weight: 500;
   text-decoration: none;
-  cursor: pointer;
-  transition: color 0.3s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
 }
 
 .nav-links a:hover {
-  color: #ccc;
-  transform: scale(1.1); /* Enlarge the link on hover */
+  color: #CCCCCC;
 }
 
-/*Navigation Menu Section --End-- */
+/* Desktop: links always visible; Contact is outlined in white */
+@media (min-width: 1024px) {
+  .hamburger-btn,
+  .nav-call {
+    display: none;
+  }
 
-/*Navigation Bar Section --End-- */
+  .nav-links {
+    align-items: center;
+    gap: 28px;
+    white-space: nowrap;
+  }
 
-/*Hero Section --Start-- */
+  .nav-contact a {
+    padding: 8px 18px;
+    border: 2px solid rgb(255 255 255 / 0.7);
+    border-radius: var(--radius-sm);
+  }
+
+  .nav-contact a:hover {
+    color: var(--gray);
+    background-color: var(--on-dark);
+    border-color: var(--on-dark);
+  }
+}
+
+/* Below 1024px: the hamburger opens a full-screen menu */
+@media (max-width: 1023px) {
+  .menu-container {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: flex;
+    align-items: center;
+    background-color: rgb(var(--gray-rgb) / 0.96);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s var(--ease-out), visibility 0s linear 0.35s;
+  }
+
+  .nav-container.open .menu-container {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.35s var(--ease-out), visibility 0s;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    padding: 0 10%;
+  }
+
+  .nav-links li {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+  }
+
+  .nav-container.open .nav-links li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav-container.open .nav-links li:nth-child(2) { transition-delay: 0.04s; }
+  .nav-container.open .nav-links li:nth-child(3) { transition-delay: 0.08s; }
+  .nav-container.open .nav-links li:nth-child(4) { transition-delay: 0.12s; }
+  .nav-container.open .nav-links li:nth-child(5) { transition-delay: 0.16s; }
+  .nav-container.open .nav-links li:nth-child(6) { transition-delay: 0.2s; }
+  .nav-container.open .nav-links li:nth-child(7) { transition-delay: 0.24s; }
+
+  .nav-links a {
+    display: block;
+    padding: 9px 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  .nav-call {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid rgb(255 255 255 / 0.18);
+  }
+
+  .nav-call a {
+    font-size: var(--fs-lead);
+    font-weight: 500;
+    color: var(--accent-light);
+  }
+
+  /* Keep the page from scrolling behind the open menu */
+  html.menu-open {
+    overflow: hidden;
+  }
+}
+
+/* Hero */
 .dhero {
-  padding-left: 5%;
-  padding-right: 10%;
+  margin: auto 0;
+  padding: calc(var(--logo-height) + 64px) var(--gutter) 72px;
 }
 
-.dhero h2{
-  font-size: 40px;
+/* Hero content rises into place one line after another */
+.dhero > * {
+  max-width: 720px;
+  animation: HeroRise 0.9s var(--ease-out) both;
 }
 
-.dhero p{
-  font-size: 25px;
+.dhero > :nth-child(2) { animation-delay: 0.12s; }
+.dhero > :nth-child(3) { animation-delay: 0.24s; }
+.dhero > :nth-child(4) { animation-delay: 0.36s; }
+
+@keyframes HeroRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
+.dhero h1 {
+  margin: 0 0 20px;
+  font-size: var(--fs-display);
+  line-height: 1.2;
+}
 
+.hero-text {
+  margin-bottom: 30px;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+}
+
+/* The original navy button; hover turns it orange */
 .dbtn {
-  display: inline-block;
-  padding: 15px 25px;
-  border-radius: 5px;
-  background-color: #1900f7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 16px 36px;
+  border-radius: var(--radius);
+  background-color: var(--navy);
+  color: var(--on-dark);
+  font-size: var(--fs-lead);
+  font-weight: 500;
   text-decoration: none;
-  font-size: 18px; /* Adjust the font size as needed */
-  font-weight: bold;
-  color: rgb(190, 190, 190);
+  white-space: nowrap;
   cursor: pointer;
-  transition-duration: .5s;
+  transition: background-color 0.3s;
 }
 
 .dbtn:hover {
-  background-color: #fc8f00;
+  background-color: var(--accent-strong);
 }
-/*Hero Section --End-- */
-/*Header Section --End-- */
+
+.dbtn:focus-visible {
+  outline-offset: 3px;
+}
+
+.dhero > .hero-highlights {
+  max-width: 880px;
+}
+
+.hero-highlights {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 36px;
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.hero-highlights li {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.hero-highlights strong {
+  font-size: 1.375rem;
+}
+
+.hero-highlights span {
+  font-size: var(--fs-label);
+  color: var(--on-dark-muted);
+}
+
+/* Scroll-down chevron, on the page just under the hero */
+.DownLink {
+  display: block;
+  width: fit-content;
+  margin: 24px auto 0;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+}
+
+.DownLogo {
+  width: 72px;
+  transition: transform 0.3s var(--ease-out);
+}
+
+/* Sections --------------------------------------------------------------- */
+
+.section {
+  padding: var(--section-space) var(--gutter);
+  scroll-margin-top: 56px;
+}
+
+/* Centred heading with its icon, as on the original site */
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.section-icon {
+  flex: none;
+  width: 40px;
+  margin-bottom: 20px;
+}
+
+.section-icon--narrow {
+  width: 30px;
+  margin-bottom: 10px;
+}
+
+.section-heading h2 {
+  min-width: 0;
+  font-size: var(--fs-section);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+/* Products: a carousel of light cards --------------------------------------- */
+
+.product-carousel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: var(--wide-width);
+  margin: 0 auto;
+}
+
+.slider-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out), opacity 0.2s;
+}
+
+.slider-btn img {
+  width: 44px;
+  height: 44px;
+}
+
+.slider-btn:active {
+  transform: scale(0.9);
+}
+
+.slider-btn[aria-disabled="true"] {
+  opacity: 0.25;
+  cursor: default;
+  transform: none;
+}
+
+/* The row scrolls sideways; the padding leaves room for a hovered card's lift and shadow */
+.slider-container {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 10px;
+  scrollbar-width: none;
+  padding: 16px 10px 22px;
+}
+
+.slider-container::-webkit-scrollbar {
+  display: none;
+}
+
+.card-slider {
+  display: flex;
+  gap: var(--card-gap);
+}
+
+.card {
+  --per-view: 4;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--card-gap)) / var(--per-view));
+  padding: 20px;
+  text-align: center;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  scroll-snap-align: start;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s;
+}
+
+.card:has(.card-open:focus-visible) {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.Non-Expanded {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  font-size: var(--fs-lead);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.card p {
+  font-size: var(--fs-label);
+  color: var(--muted);
+}
+
+/* The card title is the button that opens the product popup. Its ::after
+   stretches over the whole card, so the card is one large target and the
+   focus ring traces the card's edge. */
+.card-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.card-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-sm);
+}
+
+.card-open:focus-visible {
+  outline: none;
+}
+
+.card-open:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: 0;
+}
+
+/* The detailed list stays hidden on the card; Products.Js shows it in a popup */
+.Expanded {
+  display: none;
+}
+
+/* Product popup: a native modal <dialog> */
+.expanded-card {
+  width: min(1200px, calc(100% - 40px));
+  max-width: none;
+  max-height: 90vh;
+  max-height: 90svh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background-color: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-pop);
+}
+
+.expanded-card[open] {
+  display: flex;
+  animation: PopupIn 0.3s var(--ease-out) both;
+}
+
+.expanded-card::backdrop {
+  background-color: rgb(0 0 0 / 0.7);
+  animation: OverlayIn 0.25s ease both;
+}
+
+/* Exit is quicker than entrance */
+.expanded-card[open].is-closing {
+  animation: PopupOut 0.16s ease-in both;
+}
+
+.expanded-card.is-closing::backdrop {
+  animation: OverlayOut 0.16s ease-in both;
+}
+
+@keyframes OverlayIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes OverlayOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes PopupIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+@keyframes PopupOut {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+/* The page behind the popup does not scroll */
+html.dialog-open {
+  overflow: hidden;
+}
+
+.expanded-card-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 32px;
+}
+
+.expanded-card .Expanded {
+  display: block;
+}
+
+.Expanded-Logo {
+  width: 220px;
+  margin: 0 auto 10px;
+}
+
+.Expanded-Header h3 {
+  margin: 0 48px 24px;
+  font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+  line-height: 1.3;
+  text-align: center;
+  color: var(--ink);
+}
+
+/* Close: a drawn X in a white disc, so it stays legible over scrolled content */
+.ExBackLogo {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border-soft);
+  border-radius: 50%;
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-panel);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.ExBackLogo:hover {
+  background-color: var(--gray);
+  color: var(--on-dark);
+}
+
+.ExBackLogo svg,
+.topic-clear svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.Expanded-Category {
+  margin: 28px 0 14px;
+  font-size: var(--fs-lead);
+  color: var(--ink);
+}
+
+.Expanded-Content {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+/* Service cards and the product cards inside a popup ------------------------ */
+
+.service-card,
+.Product-Item-Card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sheet);
+}
+
+.service-card img,
+.Product-Item-Card img {
+  width: min(100%, 200px);
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.service-card h3 {
+  margin: 8px 0 10px;
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.Product-Item-Card h4 {
+  margin: 4px 0 8px;
+  font-size: var(--fs-body);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.service-card p {
+  color: var(--muted);
+}
+
+.Product-Item-Card p {
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+/* Inquire: as on the original site, pointing at a card dims it and shows the
+   button in its centre. Keyboard focus shows it the same way, and touch screens,
+   which cannot point, show it under the text instead (see Responsive). */
+.service-card::after,
+.Product-Item-Card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: rgb(0 0 0 / 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.InqBtn,
+.ProdInqBtn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 24px;
+  border-radius: var(--radius-sm);
+  background-color: var(--navy);
+  color: var(--on-dark);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s var(--ease-out), background-color 0.2s;
+}
+
+.service-card:hover::after,
+.service-card:focus-within::after,
+.Product-Item-Card:hover::after,
+.Product-Item-Card:focus-within::after,
+.service-card:hover .InqBtn,
+.service-card:focus-within .InqBtn,
+.Product-Item-Card:hover .ProdInqBtn,
+.Product-Item-Card:focus-within .ProdInqBtn {
+  opacity: 1;
+}
+
+.InqBtn:hover,
+.ProdInqBtn:hover {
+  background-color: var(--accent-strong);
+}
+
+.InqBtn:active,
+.ProdInqBtn:active {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+/* Services ------------------------------------------------------------- */
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: var(--wide-width);
+  margin: 0 auto;
+}
+
+/* About ------------------------------------------------------------------ */
+
+.about-content {
+  display: grid;
+  grid-template-columns: minmax(0, 75ch) auto;
+  justify-content: space-between;
+  align-items: start;
+  gap: 56px;
+}
+
+.about_text {
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.about_text p + p,
+.about_text p + ul,
+.about_text ul + p {
+  margin-top: 1em;
+}
+
+.about-partners {
+  list-style: none;
+  display: grid;
+  gap: 1em;
+}
+
+.about-partners li {
+  position: relative;
+  padding-left: 1.4em;
+}
+
+/* The original site's star markers */
+.about-partners li::before {
+  content: "\2605";
+  position: absolute;
+  left: 0;
+}
+
+.about-collage {
+  width: clamp(200px, 22vw, 307px);
+}
+
+/* Partners: logos with their partnership under them ------------------------- */
+
+.partners-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 48px 24px;
+}
+
+.partners-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.partners-card img {
+  width: auto;
+  max-width: 80%;
+  max-height: 110px;
+  object-fit: contain;
+}
+
+.partners-card .partners-badge {
+  max-height: 170px;
+}
+
+.partners-card--tall {
+  grid-row: span 2;
+}
+
+.partners-card--tall img {
+  max-height: 300px;
+}
+
+.partners-card p {
+  max-width: 32ch;
+  font-weight: 700;
+}
+
+/* Clients: the logo marquee ------------------------------------------------- */
+
+#clients {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.client-marquee {
+  overflow: hidden;
+  padding: 8px 0;
+}
+
+/* Two identical lists side by side; moving the pair left by half its width brings
+   the second list exactly where the first began, so the loop has no seam */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: Marquee 70s linear infinite;
+}
+
+.client-marquee.is-paused .marquee-track,
+.client-marquee.is-offscreen .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes Marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-set {
+  list-style: none;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 48px;
+  padding-right: 48px;
+}
+
+.marquee-set img {
+  width: auto;
+  height: clamp(56px, 6vw, 88px);
+  max-width: 220px;
+  object-fit: contain;
+}
+
+.marquee-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+  padding: 0 var(--gutter);
+}
+
+.marquee-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--navy);
+  font: inherit;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.marquee-toggle[hidden] {
+  display: none;
+}
+
+.marquee-toggle:hover {
+  border-color: var(--navy);
+}
+
+.marquee-toggle svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.marquee-toggle .icon-play {
+  display: none;
+  fill: currentColor;
+}
+
+.client-marquee.is-paused + .marquee-controls .icon-play {
+  display: block;
+}
+
+.client-marquee.is-paused + .marquee-controls .icon-pause {
+  display: none;
+}
+
+/* Contact ---------------------------------------------------------------- */
+
+.contact-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-panel);
+}
+
+.contact-lead {
+  margin-bottom: 18px;
+  font-size: var(--fs-lead);
+  font-weight: 500;
+}
+
+/* "Asking about …", set by any Inquire on the page */
+.inquiry-topic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 6px 6px 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--tint);
+  font-size: var(--fs-small);
+  animation: TopicIn 0.3s var(--ease-out) both;
+}
+
+.inquiry-topic[hidden] {
+  display: none;
+}
+
+.inquiry-topic strong {
+  color: var(--navy);
+}
+
+@keyframes TopicIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.topic-clear {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.topic-clear:hover {
+  background-color: var(--border-soft);
+  color: var(--ink);
+}
+
+.topic-clear svg {
+  width: 16px;
+  height: 16px;
+}
+
+.contact-offline {
+  margin-bottom: 16px;
+}
+
+.contact-routes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.contact-call {
+  margin-bottom: 28px;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+.contact-call a,
+.Info a {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Phone numbers stay on one line where there is room; the email address may wrap */
+@media (min-width: 360px) {
+  .contact-call a[href^="tel:"],
+  .Info a[href^="tel:"] {
+    white-space: nowrap;
+  }
+}
+
+.contact-call a:hover,
+.Info a:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-include {
+  padding-top: 20px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.contact-include h3 {
+  margin-bottom: 10px;
+  font-size: var(--fs-body);
+}
+
+.contact-include ul {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: var(--fs-small);
+}
+
+.contact-include li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.contact-include li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background-color: var(--navy);
+}
+
+/* The form switch: data-form="off" swaps the form for the email routes */
+.contact-area[data-form="off"] .contact-form,
+.contact-area:not([data-form="off"]) .contact-offline,
+.contact-area:not([data-form="off"]) .contact-routes {
+  display: none;
+}
+
+.submitbtn,
+.route-support {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.submitbtn {
+  min-width: 220px;
+  border: none;
+  background-color: var(--navy);
+  color: var(--on-dark);
+}
+
+.submitbtn:hover {
+  background-color: var(--accent-strong);
+}
+
+/* While sending: still navy, so it reads as busy rather than unavailable */
+.submitbtn:disabled {
+  background-color: var(--navy);
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.route-support {
+  border: 1.5px solid var(--navy);
+  background-color: transparent;
+  color: var(--navy);
+}
+
+.route-support:hover {
+  background-color: var(--navy);
+  color: var(--on-dark);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.contact-send {
+  align-self: flex-start;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form select:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.contact-form [aria-invalid="true"] {
+  border-color: var(--error);
+  box-shadow: inset 0 0 0 1px var(--error);
+}
+
+.field-error {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--error);
+}
+
+.form-status {
+  font-weight: 500;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status.is-error {
+  color: var(--error);
+}
+
+.form-status.is-success {
+  color: var(--navy);
+}
+
+.form-status a {
+  color: inherit;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Spam trap field, kept off-screen */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.messagetextarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.contact-info,
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-details {
+  font-style: normal;
+}
+
+.Info {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+}
+
+.Info_Icon,
+.Double_Icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.Double_Icon {
+  grid-row: span 2;
+}
+
+/* Long addresses and email addresses wrap instead of pushing the page sideways */
+.Info p {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+#map {
+  width: 100%;
+  height: 260px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background-color: var(--tint);
+  border: 1px solid var(--border-soft);
+}
+
+/* Shown until the live map loads, or if it can't */
+.map-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+  border-radius: var(--radius);
+  color: var(--navy);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.map-fallback:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Footer: the original gray bar ---------------------------------------------- */
+
+.footer {
+  padding: 20px var(--gutter);
+  color: var(--on-dark-muted);
+  background-color: var(--gray);
+  font-size: var(--fs-small);
+  text-align: center;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 28px;
+  margin-bottom: 4px;
+}
+
+.footer a {
+  display: inline-block;
+  padding: 10px 2px;
+  color: var(--on-dark);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Responsive --------------------------------------------------------------- */
+
+/* Pointer devices: the small lifts that answer the cursor */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: scale(1.04);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .slider-btn:not([aria-disabled="true"]):hover,
+  .DownLink:hover .DownLogo {
+    transform: scale(1.1);
+  }
+
+  .client-marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Touch screens cannot point at a card, so Inquire sits under the text, always shown */
+@media (hover: none), (pointer: coarse) {
+  .service-card::after,
+  .Product-Item-Card::after {
+    display: none;
+  }
+
+  .InqBtn,
+  .ProdInqBtn {
+    position: static;
+    margin-top: auto;
+    opacity: 1;
+    transform: none;
+  }
+
+  .InqBtn:active,
+  .ProdInqBtn:active {
+    transform: scale(0.95);
+  }
+
+  .service-card p,
+  .Product-Item-Card p {
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .card {
+    --per-view: 3;
+  }
+}
+
+@media (max-width: 900px) {
+  .card {
+    --per-view: 2;
+  }
+
+  .about-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .about-collage {
+    width: min(260px, 70%);
+    margin: 0 auto;
+  }
+
+  .partners-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding: 28px;
+  }
+}
+
+/* Phones and small tablets */
+@media (max-width: 768px) {
+  :root {
+    --gutter: 16px;
+    --fs-section: 1.75rem;
+  }
+
+  .navbar {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .navbar.scrolled .CompanyLogo {
+    height: 40px;
+  }
+
+  .dhero {
+    margin: auto 0 0;
+    padding: calc(var(--logo-height) + 56px) var(--gutter) 48px;
+  }
+
+  .dhero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(1.6rem, 7vw, 2.1rem);
+  }
+
+  .hero-text {
+    margin-bottom: 24px;
+    font-size: 0.97rem;
+    line-height: 1.55;
+  }
+
+  .dbtn {
+    padding: 13px 28px;
+    font-size: var(--fs-body);
+  }
+
+  .hero-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+    margin-top: 28px;
+    padding-top: 16px;
+  }
+
+  .hero-highlights strong {
+    font-size: 1.05rem;
+  }
+
+  .hero-highlights span {
+    font-size: var(--fs-micro);
+  }
+
+  .DownLogo {
+    width: 52px;
+  }
+
+  .section-heading {
+    margin-bottom: 24px;
+  }
+
+  .section-icon {
+    width: 34px;
+    margin-bottom: 16px;
+  }
+
+  .section-icon--narrow {
+    width: 26px;
+    margin-bottom: 8px;
+  }
+
+  .expanded-card-scroll {
+    padding: 24px 16px;
+  }
+
+  .Expanded-Logo {
+    width: 160px;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  /* One card in view with the arrows either side of it, as on the original */
+  .card {
+    --per-view: 1;
+  }
+
+  .product-carousel {
+    gap: 0;
+    margin: 0 calc(-1 * var(--gutter) + 4px);
+  }
+
+  .slider-btn {
+    width: 36px;
+    height: 48px;
+  }
+
+  .slider-btn img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .slider-container {
+    padding: 12px 6px 18px;
+    scroll-padding-inline: 6px;
+  }
+
+  .card img {
+    height: 130px;
+  }
+
+  .service-grid {
+    gap: 16px;
+  }
+
+  .service-card img {
+    height: 130px;
+  }
+
+  .expanded-card {
+    width: calc(100% - 24px);
+  }
+
+  .Expanded-Header h3 {
+    margin: 0 44px 18px;
+  }
+
+  .Expanded-Content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .partners-grid {
+    gap: 36px 16px;
+  }
+
+  .partners-card img {
+    max-height: 80px;
+  }
+
+  .partners-card .partners-badge {
+    max-height: 130px;
+  }
+
+  .partners-card--tall img {
+    max-height: 220px;
+  }
+
+  .partners-card p {
+    font-size: var(--fs-small);
+  }
+
+  .marquee-set {
+    gap: 32px;
+    padding-right: 32px;
+  }
+
+  .about_text {
+    font-size: var(--fs-body);
+  }
+
+  .contact-main {
+    padding: 20px;
+  }
+
+  .contact-routes > * {
+    flex: 1 1 100%;
+  }
+
+  .submitbtn {
+    min-width: 0;
+  }
+
+  #map {
+    height: 220px;
+  }
+}
+
+/* Reduced motion: no slides, lifts or loops. State changes stay, as plain fades
+   or instant swaps. The client logos stop and sit in centred rows. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .banner-img,
+  .dhero > *,
+  .expanded-card[open],
+  .expanded-card[open].is-closing,
+  .expanded-card::backdrop,
+  .inquiry-topic,
+  .marquee-track {
+    animation: none;
+  }
+
+  .banner-img:first-child {
+    opacity: 1;
+  }
+
+  .skip-link,
+  .nav-links li,
+  .card,
+  .slider-btn,
+  .DownLogo {
+    transition: none;
+  }
+
+  .nav-links li,
+  .card:hover,
+  .slider-btn:hover,
+  .DownLink:hover .DownLogo {
+    transform: none;
+  }
+
+  .marquee-track {
+    width: auto;
+    justify-content: center;
+  }
+
+  .marquee-set {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px 40px;
+    padding: 0 var(--gutter);
+  }
+
+  .marquee-set[aria-hidden="true"] {
+    display: none;
+  }
+}

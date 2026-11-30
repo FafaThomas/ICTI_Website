@@ -1,0 +1,91 @@
+# Files the website never needs at run time: generated reports, captures, caches,
+# per-machine settings and secrets. The site itself (Index.html, CSS, JS, Email.php,
+# Images/, Images/web/, assets/fonts/) and the design docs stay in git.
+
+# --- Impeccable (design tooling) ---------------------------------------------
+# Kept in git: .impeccable/config.json (shared detector settings),
+# .impeccable/design.json (design system sidecar for DESIGN.md) and
+# .impeccable/live/config.json. Audit and critique reports ignore themselves
+# through their own .gitignore files.
+.impeccable/review/
+.impeccable/live/annotations/
+.impeccable/live/sessions/
+.impeccable/hook.cache.json
+.impeccable/config.local.json
+
+# --- Claude Code --------------------------------------------------------------
+# Local tooling (the Impeccable skill, agents and personal settings); not part of the site.
+.claude/
+# AI for UI skills installed by the Skills CLI (`npx skills add emilkowalski/skills`).
+# skills-lock.json stays in git so every machine installs the same pinned version.
+.agents/
+
+# --- Skills CLI links for other AI tools ---------------------------------------
+# The install also linked the skills into a folder for every agent it knows about.
+# They hold only links back to .agents/skills/, nothing of the site's.
+/skills/
+/data/skills/
+/.adal/
+/.aider-desk/
+/.augment/
+/.autohand/
+/.bob/
+/.codeartsdoer/
+/.codebuddy/
+/.codemaker/
+/.codestudio/
+/.commandcode/
+/.continue/
+/.cortex/
+/.crush/
+/.devin/
+/.forge/
+/.goose/
+/.grok/
+/.hermes/
+/.iflow/
+/.inferencesh/
+/.jazz/
+/.junie/
+/.kimchi/
+/.kiro/
+/.kode/
+/.lingma/
+/.mcpjam/
+/.minimax/
+/.moxby/
+/.mux/
+/.neovate/
+/.ona/
+/.openhands/
+/.pochi/
+/.posit/
+/.qoder/
+/.qwen/
+/.reasonix/
+/.roo/
+/.rovodev/
+/.tabnine/
+/.terramind/
+/.tinycloud/
+/.trae/
+/.vibe/
+/.windsurf/
+/.zcode/
+/.zencoder/
+
+# --- Secrets -------------------------------------------------------------------
+# Real mail settings belong one folder above the web root (see
+# mail-config.example.php). Never commit them if one lands here by mistake.
+icti-mail-config.php
+.env
+.env.*
+
+# --- OS and editor files ----------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
