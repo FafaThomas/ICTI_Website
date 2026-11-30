@@ -219,6 +219,10 @@ button,
   outline-color: var(--focus-on-dark);
 }
 
+/*Header Section --Start-- */
+
+/*Rolling Banner Image Section --Start-- */
+
 /* Header: photo slideshow, navbar, hero ------------------------------------ */
 
 /* The header is its own stacking layer (so the banner's z-index: -1 stays inside it).
@@ -308,6 +312,10 @@ button,
 }
 
 /* Navbar: fixed; gets a frosted gray background once the page scrolls (Header.Js) */
+/*Rolling Banner Image Section --End-- */
+
+/*Navigation Bar Section --Start-- */
+
 .navbar {
   position: fixed;
   top: 0;
@@ -321,6 +329,8 @@ button,
   padding: 20px var(--gutter);
   transition: padding 0.3s var(--ease-out);
 }
+
+/*Company Logo Section --Start-- */
 
 /* The background lives on a pseudo-element: a backdrop-filter on .navbar itself
    would trap the fixed phone menu inside the bar */
@@ -396,6 +406,8 @@ button,
 .hamburger-btn.active .bar:nth-child(3) {
   transform: translateY(-9px) rotate(45deg);
 }
+
+/*Hamburger Button Section --End-- */
 
 .nav-container {
   display: flex;
@@ -1930,3 +1942,42 @@ html.dialog-open {
     display: none;
   }
 }
+
+
+/*Navigation Menu Section --End-- */
+
+/*Navigation Bar Section --End-- */
+
+/*Hero Section --Start-- */
+.dhero {
+  padding-left: 5%;
+  padding-right: 10%;
+}
+
+.dhero h2{
+  font-size: 40px;
+}
+
+.dhero p{
+  font-size: 25px;
+}
+
+
+.dbtn {
+  display: inline-block;
+  padding: 15px 25px;
+  border-radius: 5px;
+  background-color: #1900f7;
+  text-decoration: none;
+  font-size: 18px; /* Adjust the font size as needed */
+  font-weight: bold;
+  color: rgb(190, 190, 190);
+  cursor: pointer;
+  transition-duration: .5s;
+}
+
+.dbtn:hover {
+  background-color: #fc8f00;
+}
+/*Hero Section --End-- */
+/*Header Section --End-- */
