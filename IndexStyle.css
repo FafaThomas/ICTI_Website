@@ -1,8 +1,9 @@
 /* ==========================================================================
-   iControlTech Inc. — the original icontroltech.com look
-   A white page over the diagonal orange ribbon, a gray photo hero with the navy
-   button, centred "Our …" headings with their icons, light cards. Roboto only.
-   See DESIGN.md.
+   iControlTech Inc. — Concept B, "Circuit"
+   A light interface coloured from the company's own logo: circuit blue (the
+   "Tech" traces) for actions, amber (the "Control" ring) as the signal colour,
+   graphite (the "Inc." metal) for the cover and footer. One fine circuit-trace
+   line under section headings is the only decoration. See DESIGN.md.
    ========================================================================== */
 
 /* Font: Roboto, self-hosted. It is a variable font, so one file per character set
@@ -28,39 +29,40 @@
 /* Tokens --------------------------------------------------------------- */
 
 :root {
-  /* Brand */
-  --navy: #001E5E;                     /* buttons and links */
-  --accent: #FF6600;                   /* the ribbon's orange; never behind white text */
-  --accent-strong: #CC4A00;            /* button hover: white text 4.6:1 */
-  --accent-light: #FFB27A;             /* focus ring on the gray hero and footer */
-  --gray: #333333;                     /* photo wash, scrolled bar, menu, footer */
-  --gray-rgb: 51 51 51;
+  /* Brand: semantic roles */
+  --navy: #00699A;                     /* ACTION, circuit blue: buttons, links, focus on light. White on it 6.0:1 */
+  --action-deep: #00577F;              /* pressed / hover text links */
+  --accent: #E8A33D;                   /* SIGNAL, amber: highlights and the trace node; on graphite 7.5:1, never text on white */
+  --accent-strong: #A6511A;            /* HOVER for filled buttons: white on it 5.5:1 */
+  --accent-light: #E8A33D;             /* focus ring and highlights on graphite */
+  --gray: #1C2126;                     /* GRAPHITE: hero wash, scrolled bar, menu, footer. White on it 16.2:1 */
+  --gray-rgb: 28 33 38;
 
-  /* Neutrals */
-  --page: #FFFFFF;
-  --surface: #FFFFFF;                  /* service cards, popups, the contact sheet */
-  --card: #F9F9F9;                     /* product cards */
-  --ink: #222222;                      /* text and headings: 15.9:1 on white, and 4.5:1 or
-                                          more over all but the ribbon's fold shadow */
-  --muted: #666666;                    /* card descriptions: 5.7:1 on white */
-  --border: #CCCCCC;
-  --border-soft: #DDDDDD;
-  --field-border: #8A9099;             /* form fields: 3.2:1 on white */
-  --tint: #F4F4F4;                     /* the "Asking about" chip */
+  /* Neutrals: a cool, light interface */
+  --page: #F4F6F8;                     /* the page */
+  --surface: #FFFFFF;                  /* cards, popups, panels, bands */
+  --card: #FFFFFF;
+  --ink: #1C2126;                      /* text: 16.2:1 on white, 15.0:1 on the page */
+  --muted: #5A6470;                    /* STEEL, secondary text: 6.0:1 on white, 5.6:1 on the page */
+  --steel-light: #B8C4CE;              /* secondary text on graphite: 9.1:1 */
+  --border: #D3DAE1;
+  --border-soft: #E3E8ED;
+  --field-border: #7C8794;             /* form fields: 3.65:1 on white */
+  --tint: #EAF2F7;                     /* the "Asking about" chip: a whisper of circuit blue */
   --on-dark: #FFFFFF;
-  --on-dark-muted: rgb(255 255 255 / 0.8);
+  --on-dark-muted: #B8C4CE;
 
   /* States */
-  --error: #B3261E;                    /* 6.6:1 on white */
+  --error: #C8102E;                    /* the logo's red "i": 5.9:1 on white */
   --focus: var(--navy);
   --focus-on-dark: var(--accent-light);
 
   /* Shape and depth */
-  --radius-sm: 5px;
-  --radius: 10px;
-  --shadow-card: 0 2px 5px rgb(0 0 0 / 0.1);
-  --shadow-card-hover: 0 8px 18px rgb(0 0 0 / 0.14);
-  --shadow-sheet: 0 4px 8px rgb(0 0 0 / 0.2);
+  --radius-sm: 4px;                    /* controls */
+  --radius: 8px;                       /* containers */
+  --shadow-card: 0 1px 2px rgb(28 33 38 / 0.06), 0 2px 8px rgb(28 33 38 / 0.06);
+  --shadow-card-hover: 0 10px 24px rgb(28 33 38 / 0.14);
+  --shadow-sheet: 0 1px 2px rgb(28 33 38 / 0.06), 0 2px 8px rgb(28 33 38 / 0.06);
   --shadow-panel: 0 4px 12px rgb(0 0 0 / 0.12);
   --shadow-action: 0 6px 18px rgb(0 0 0 / 0.3);
   --shadow-pop: 0 8px 30px rgb(0 0 0 / 0.35);
@@ -68,7 +70,7 @@
 
   /* Type (Roboto 400 / 500 / 700) */
   --fs-display: clamp(1.9rem, 3.6vw, 3.125rem);
-  --fs-section: 1.875rem;
+  --fs-section: 2.125rem;
   --fs-lead: 1.125rem;
   --fs-body: 1rem;
   --fs-small: 0.9375rem;
@@ -113,25 +115,7 @@ body {
   overflow-wrap: break-word;
 }
 
-/* The orange ribbon stays put behind the page while it scrolls. It lives on a fixed
-   layer rather than background-attachment: fixed, which phones ignore and which
-   repaints the whole page on every scroll. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: url("Images/web/background-ribbon.webp") center / cover no-repeat;
-  pointer-events: none;
-}
-
-/* On portrait screens the ribbon would fill the width with orange behind long text;
-   the original site showed a white page there too */
-@media (max-aspect-ratio: 1/1) {
-  body::before {
-    display: none;
-  }
-}
+/* No background graphic: the page is a plain, light surface */
 
 img {
   display: block;
@@ -293,12 +277,25 @@ button,
   }
 }
 
-/* The original gray wash: 80% #333 over every photo, so white text reads on all of them */
+/* Graphite wash, darkest behind the text */
 .banner::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-color: rgb(var(--gray-rgb) / 0.8);
+  background: linear-gradient(100deg,
+    rgb(var(--gray-rgb) / 0.92) 0%,
+    rgb(var(--gray-rgb) / 0.86) 45%,
+    rgb(var(--gray-rgb) / 0.62) 75%,
+    rgb(var(--gray-rgb) / 0.5) 100%);
+}
+
+@media (max-width: 768px) {
+  .banner::after {
+    background: linear-gradient(180deg,
+      rgb(var(--gray-rgb) / 0.72) 0%,
+      rgb(var(--gray-rgb) / 0.88) 30%,
+      rgb(var(--gray-rgb) / 0.92) 100%);
+  }
 }
 
 /* The slideshow stops while the header is off screen (Header.Js) and restarts on
@@ -430,7 +427,7 @@ button,
 }
 
 .nav-links a:hover {
-  color: #CCCCCC;
+  color: var(--accent);
 }
 
 /* Desktop: links always visible; Contact is outlined in white */
@@ -693,6 +690,7 @@ button,
 
 .hero-highlights strong {
   font-size: 1.375rem;
+  color: var(--accent);
 }
 
 .hero-highlights span {
@@ -728,6 +726,7 @@ button,
 
 /* Centred heading with its icon, as on the original site */
 .section-heading {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2144,4 +2143,57 @@ html.dialog-open {
 
 .copy-status:empty {
   display: none;
+}
+
+/* Concept B: section headings carry the logo's circuit line, once, beneath the title.
+   It is the only decoration on the page. */
+.section-icon {
+  color: var(--navy);
+}
+
+.section-heading h2 {
+  letter-spacing: -0.01em;
+}
+
+.section-heading::after {
+  content: "";
+  flex-basis: 100%;
+  height: 12px;
+  margin-top: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='12' viewBox='0 0 132 12'%3E%3Cpath d='M0 9h52l6-6h18l6 6h42' fill='none' stroke='%2300699A' stroke-width='2'/%3E%3Ccircle cx='127' cy='9' r='3' fill='%23E8A33D'/%3E%3C/svg%3E") center / 132px 12px no-repeat;
+}
+
+/* Product and service cards: white panels on the light page, a hairline edge */
+.card {
+  border-color: var(--border);
+}
+
+.card .card-cue {
+  color: var(--navy);
+}
+
+/* The client marquee runs on a white band, so logos with white boxes sit cleanly */
+#clients {
+  background-color: var(--surface);
+  border-block: 1px solid var(--border);
+}
+
+/* About collage: neutral graphite, no tint */
+.about-collage {
+  filter: grayscale(1) contrast(1.05);
+}
+
+/* Footer links in steel on graphite */
+.footer {
+  color: var(--steel-light);
+}
+
+.DownLink {
+  color: var(--navy);
+}
+
+/* Text links hover darker blue rather than orange */
+.contact-call a:hover,
+.Info a:hover {
+  color: var(--action-deep);
 }

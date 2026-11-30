@@ -1,97 +1,97 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T07:47:12.095Z",
+  "generatedAt": "2026-11-30T08:07:35.696Z",
   "title": "Design System: iControlTech Inc. Website",
   "extensions": {
     "colorMeta": {
       "icontrol-navy": {
         "role": "primary",
-        "displayName": "iControl Navy",
-        "canonical": "#001E5E",
+        "displayName": "Circuit Blue",
+        "canonical": "#00699A",
         "tonalRamp": [
-          "#000728",
-          "#001E5E",
-          "#1B3E80",
-          "#395FA4",
-          "#5981CA",
-          "#7BA5F0",
-          "#ACCAFF",
-          "#E6EFFF"
+          "#000D18",
+          "#02283E",
+          "#064769",
+          "#0F6896",
+          "#368BBE",
+          "#5CAEE3",
+          "#93D2FD",
+          "#DFF2FF"
         ]
       },
       "icontrol-orange": {
         "role": "secondary",
-        "displayName": "iControl Orange",
-        "canonical": "#FF6600",
+        "displayName": "Amber",
+        "canonical": "#E8A33D",
         "tonalRamp": [
-          "#1A0400",
-          "#421500",
-          "#6F2801",
-          "#A03E04",
-          "#D45509",
-          "#FC7A3D",
-          "#FDB699",
-          "#FFE9E1"
+          "#130900",
+          "#352001",
+          "#5B3A02",
+          "#845606",
+          "#AF740C",
+          "#D9952B",
+          "#F5BE75",
+          "#FDEBD5"
         ]
       },
       "icontrol-orange-strong": {
         "role": "secondary",
-        "displayName": "iControl Orange Strong",
-        "canonical": "#CC4A00",
+        "displayName": "Amber Deep",
+        "canonical": "#A6511A",
         "tonalRamp": [
-          "#1A0400",
-          "#431401",
-          "#702704",
-          "#A13C0B",
-          "#D55314",
-          "#FE7842",
-          "#FEB59A",
-          "#FEE9E2"
+          "#180500",
+          "#3F1801",
+          "#6B2E02",
+          "#994507",
+          "#BF6834",
+          "#E68B58",
+          "#FEB791",
+          "#FEEADF"
         ]
       },
       "orange-light": {
         "role": "secondary",
-        "displayName": "Orange Light",
-        "canonical": "#FFB27A",
+        "displayName": "Amber (on dark)",
+        "canonical": "#E8A33D",
         "tonalRamp": [
-          "#160700",
-          "#3B1C01",
-          "#653304",
-          "#914D0B",
-          "#B66E36",
-          "#DC915A",
-          "#F7BA8F",
-          "#FEEADC"
+          "#130900",
+          "#352001",
+          "#5B3A02",
+          "#845606",
+          "#AF740C",
+          "#D9952B",
+          "#F5BE75",
+          "#FDEBD5"
         ]
       },
       "hero-gray": {
         "role": "neutral",
-        "displayName": "Hero Gray",
-        "canonical": "#333333",
+        "displayName": "Graphite",
+        "canonical": "#1C2126",
         "tonalRamp": [
-          "#0B0B0B",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#A5A5A5",
-          "#C9C9C9",
-          "#EEEEEE"
+          "#080C0F",
+          "#21262B",
+          "#3D4348",
+          "#5C6268",
+          "#7D8389",
+          "#9FA6AC",
+          "#C4CACF",
+          "#EDEFF0"
         ]
       },
       "page": {
         "role": "neutral",
         "displayName": "Page",
-        "canonical": "#FFFFFF",
+        "canonical": "#F4F6F8",
         "tonalRamp": [
-          "#0B0B0B",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#A5A5A5",
-          "#C9C9C9",
-          "#EEEEEE"
+          "#0A0B0C",
+          "#242527",
+          "#414244",
+          "#606163",
+          "#818284",
+          "#A3A5A7",
+          "#C8C9CB",
+          "#EEEEEF"
         ]
       },
       "surface": {
@@ -111,8 +111,8 @@
       },
       "card-gray": {
         "role": "neutral",
-        "displayName": "Card Gray",
-        "canonical": "#F9F9F9",
+        "displayName": "Card",
+        "canonical": "#FFFFFF",
         "tonalRamp": [
           "#0B0B0B",
           "#252525",
@@ -127,106 +127,106 @@
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#222222",
+        "canonical": "#1C2126",
         "tonalRamp": [
-          "#0B0B0B",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#A5A5A5",
-          "#C9C9C9",
-          "#EEEEEE"
+          "#080C0F",
+          "#21262B",
+          "#3D4348",
+          "#5C6268",
+          "#7D8389",
+          "#9FA6AC",
+          "#C4CACF",
+          "#EDEFF0"
         ]
       },
       "muted": {
         "role": "neutral",
-        "displayName": "Muted",
-        "canonical": "#666666",
+        "displayName": "Steel",
+        "canonical": "#5A6470",
         "tonalRamp": [
-          "#0B0B0B",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#A5A5A5",
-          "#C9C9C9",
-          "#EEEEEE"
+          "#070C12",
+          "#1D2630",
+          "#3A434E",
+          "#58626E",
+          "#798390",
+          "#9BA6B3",
+          "#C1CAD5",
+          "#ECEFF2"
         ]
       },
       "border": {
         "role": "neutral",
-        "displayName": "Border",
-        "canonical": "#CCCCCC",
+        "displayName": "Line",
+        "canonical": "#D3DAE1",
         "tonalRamp": [
-          "#0B0B0B",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#A5A5A5",
-          "#C9C9C9",
-          "#EEEEEE"
+          "#080C0F",
+          "#20262B",
+          "#3D4348",
+          "#5C6268",
+          "#7D8389",
+          "#9FA6AD",
+          "#C4CACF",
+          "#EDEFF0"
         ]
       },
       "border-soft": {
         "role": "neutral",
-        "displayName": "Border Soft",
-        "canonical": "#DDDDDD",
+        "displayName": "Line Soft",
+        "canonical": "#E3E8ED",
         "tonalRamp": [
-          "#0B0B0B",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#A5A5A5",
-          "#C9C9C9",
-          "#EEEEEE"
+          "#090B0E",
+          "#222529",
+          "#3E4246",
+          "#5D6266",
+          "#7E8387",
+          "#A1A6AA",
+          "#C6CACD",
+          "#EDEEF0"
         ]
       },
       "field-border": {
         "role": "neutral",
         "displayName": "Field Border",
-        "canonical": "#8A9099",
+        "canonical": "#7C8794",
         "tonalRamp": [
-          "#080B10",
-          "#21252D",
-          "#3D424A",
-          "#5C626A",
-          "#7D838C",
-          "#9FA5AF",
-          "#C4C9D1",
-          "#EDEEF1"
+          "#060C12",
+          "#1D2630",
+          "#39434E",
+          "#58626F",
+          "#798490",
+          "#9BA6B4",
+          "#C1CAD5",
+          "#ECEFF2"
         ]
       },
       "tint": {
         "role": "neutral",
         "displayName": "Tint",
-        "canonical": "#F4F4F4",
+        "canonical": "#EAF2F7",
         "tonalRamp": [
-          "#0B0B0B",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#A5A5A5",
-          "#C9C9C9",
-          "#EEEEEE"
+          "#080C0E",
+          "#20262A",
+          "#3D4347",
+          "#5C6267",
+          "#7C8488",
+          "#9FA6AB",
+          "#C4CACE",
+          "#EDEFF0"
         ]
       },
       "error-red": {
         "role": "semantic",
-        "displayName": "Error Red",
-        "canonical": "#B3261E",
+        "displayName": "Error (logo red)",
+        "canonical": "#C8102E",
         "tonalRamp": [
-          "#1E0000",
-          "#4D0101",
-          "#800304",
-          "#B0221B",
-          "#D84C3F",
-          "#FD7565",
-          "#FEB4A8",
-          "#FEE9E5"
+          "#1E0002",
+          "#4D000A",
+          "#800018",
+          "#B70427",
+          "#E43845",
+          "#FD7373",
+          "#FEB3AF",
+          "#FEE9E7"
         ]
       }
     },
@@ -391,9 +391,9 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The original navy \"Get in touch\" button; turns Orange Strong on hover.",
+      "description": "The circuit blue \"Get in touch\" button; turns Amber Deep on hover.",
       "html": "<div class=\"ds-gray-stage\"><a href=\"#\" class=\"ds-btn-primary\">Get in touch</a></div>",
-      "css": ".ds-gray-stage { padding: 24px; background-color: #333333; border-radius: 10px; } .ds-btn-primary { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 16px 36px; border-radius: 10px; background-color: var(--navy, #001E5E); color: #fff; font-size: 1.125rem; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.3s; } .ds-btn-primary:hover { background-color: var(--accent-strong, #CC4A00); } .ds-btn-primary:focus-visible { outline: 3px solid #FFB27A; outline-offset: 3px; }"
+      "css": ".ds-gray-stage { padding: 24px; background-color: #1C2126; border-radius: 8px; } .ds-btn-primary { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 16px 36px; border-radius: 8px; background-color: var(--navy, #00699A); color: #fff; font-size: 1.125rem; font-weight: 500; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.3s; } .ds-btn-primary:hover { background-color: var(--accent-strong, #A6511A); } .ds-btn-primary:focus-visible { outline: 3px solid #E8A33D; outline-offset: 3px; }"
     },
     {
       "name": "Service Card with Inquire",
@@ -401,7 +401,7 @@
       "refersTo": "card-service",
       "description": "White, centred service card. Pointing at it (or focusing its link) dims the photo only and shows the navy Inquire over the photo, so the title and text stay readable; touch screens and phones show Inquire under the text.",
       "html": "<div class=\"ds-stage\"><div class=\"ds-service\"><div class=\"ds-media\" aria-hidden=\"true\"><svg width=\"56\" height=\"56\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#9A9A9A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1.5\"/><rect x=\"7\" y=\"6\" width=\"10\" height=\"6\" rx=\"0.5\"/><path d=\"M8 16h2M14 16h2\"/></svg></div><h3>Electrical Energy Audit</h3><p>Power Quality Analysis &amp; Load Profiling Services for compliance to RA11285 - Energy Efficiency and Conservation Act.</p><a href=\"#\" class=\"ds-inq\">Inquire<span class=\"ds-vh\"> about Electrical Energy Audit</span></a></div></div>",
-      "css": ".ds-stage { padding: 24px; background-color: #FFFFFF; } .ds-service { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); position: relative; display: flex; flex-direction: column; align-items: center; width: 300px; padding: 20px; text-align: center; background-color: #fff; border: 1px solid #CCCCCC; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); } .ds-media { display: flex; align-items: center; justify-content: center; height: 150px; margin-bottom: 10px; } .ds-service h3 { margin: 8px 0 10px; font-size: 1.375rem; line-height: 1.35; color: #222222; } .ds-service p { margin: 0; color: #666666; line-height: 1.6; } .ds-service::after { content: \"\"; position: absolute; inset: 0 0 auto; height: 180px; border-radius: 10px 10px 0 0; background-color: rgba(0, 0, 0, 0.2); opacity: 0; pointer-events: none; transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-inq { position: absolute; top: 95px; left: 50%; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 24px; border-radius: 5px; background-color: #001E5E; color: #fff; font-weight: 500; text-decoration: none; opacity: 0; transform: translate(-50%, -50%); transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s; } .ds-service:hover::after, .ds-service:focus-within::after, .ds-service:hover .ds-inq, .ds-service:focus-within .ds-inq { opacity: 1; } .ds-inq:hover { background-color: #CC4A00; } .ds-inq:focus-visible { outline: 3px solid #001E5E; outline-offset: 2px; } .ds-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } @media (hover: none), (pointer: coarse) { .ds-service::after { display: none; } .ds-inq { position: static; margin-top: 16px; opacity: 1; transform: none; } }"
+      "css": ".ds-stage { padding: 24px; background-color: #FFFFFF; } .ds-service { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); position: relative; display: flex; flex-direction: column; align-items: center; width: 300px; padding: 20px; text-align: center; background-color: #fff; border: 1px solid #D3DAE1; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); } .ds-media { display: flex; align-items: center; justify-content: center; height: 150px; margin-bottom: 10px; } .ds-service h3 { margin: 8px 0 10px; font-size: 1.375rem; line-height: 1.35; color: #1C2126; } .ds-service p { margin: 0; color: #5A6470; line-height: 1.6; } .ds-service::after { content: \"\"; position: absolute; inset: 0 0 auto; height: 180px; border-radius: 8px 10px 0 0; background-color: rgba(0, 0, 0, 0.2); opacity: 0; pointer-events: none; transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-inq { position: absolute; top: 95px; left: 50%; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 24px; border-radius: 4px; background-color: #00699A; color: #fff; font-weight: 500; text-decoration: none; opacity: 0; transform: translate(-50%, -50%); transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s; } .ds-service:hover::after, .ds-service:focus-within::after, .ds-service:hover .ds-inq, .ds-service:focus-within .ds-inq { opacity: 1; } .ds-inq:hover { background-color: #A6511A; } .ds-inq:focus-visible { outline: 3px solid #00699A; outline-offset: 2px; } .ds-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } @media (hover: none), (pointer: coarse) { .ds-service::after { display: none; } .ds-inq { position: static; margin-top: 16px; opacity: 1; transform: none; } }"
     },
     {
       "name": "Product Card",
@@ -409,7 +409,7 @@
       "refersTo": "card-product",
       "description": "Light gray product family card from the carousel: photo shown whole, title (a button covering the card), summary, and a navy \"View N products\" line counted from the popup. Lifts to 104% on hover with pointer devices.",
       "html": "<div class=\"ds-stage\"><div class=\"ds-pcard\"><div class=\"ds-media\" aria-hidden=\"true\"><svg width=\"56\" height=\"56\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#9A9A9A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1.5\"/><rect x=\"7\" y=\"6\" width=\"10\" height=\"6\" rx=\"0.5\"/><path d=\"M8 16h2M14 16h2\"/></svg></div><h3><button type=\"button\" class=\"ds-open\">Motor Variable Frequency Drives and Soft Starters</button></h3><p>Boost energy efficiency and sustainability with Altivar's motor control solutions.</p><p class=\"ds-cue\">View 5 products ›</p></div></div>",
-      "css": ".ds-pcard { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); position: relative; display: flex; flex-direction: column; width: 290px; padding: 20px; text-align: center; background-color: #F9F9F9; border: 1px solid #CCCCCC; border-radius: 5px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); cursor: pointer; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s; } .ds-pcard h3 { margin: 0 0 10px; font-size: 1.125rem; line-height: 1.35; color: #222222; } .ds-pcard p { margin: 0; font-size: 0.875rem; line-height: 1.6; color: #666666; } .ds-pcard .ds-cue { margin-top: 14px; font-weight: 500; color: #001E5E; } .ds-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; } .ds-open::after { content: \"\"; position: absolute; inset: 0; border-radius: 5px; } .ds-open:focus-visible { outline: none; } .ds-open:focus-visible::after { outline: 3px solid #001E5E; } @media (hover: hover) and (pointer: fine) { .ds-pcard:hover { transform: scale(1.04); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14); } }"
+      "css": ".ds-pcard { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); position: relative; display: flex; flex-direction: column; width: 290px; padding: 20px; text-align: center; background-color: #FFFFFF; border: 1px solid #D3DAE1; border-radius: 4px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); cursor: pointer; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s; } .ds-pcard h3 { margin: 0 0 10px; font-size: 1.125rem; line-height: 1.35; color: #1C2126; } .ds-pcard p { margin: 0; font-size: 0.875rem; line-height: 1.6; color: #5A6470; } .ds-pcard .ds-cue { margin-top: 14px; font-weight: 500; color: #00699A; } .ds-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; } .ds-open::after { content: \"\"; position: absolute; inset: 0; border-radius: 4px; } .ds-open:focus-visible { outline: none; } .ds-open:focus-visible::after { outline: 3px solid #00699A; } @media (hover: hover) and (pointer: fine) { .ds-pcard:hover { transform: scale(1.04); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14); } }"
     },
     {
       "name": "Carousel Arrow",
@@ -417,7 +417,7 @@
       "refersTo": "button-primary",
       "description": "The original black chevron in a 56px button; steps the product row one card. Dims to 25% at either end but stays focusable.",
       "html": "<button type=\"button\" class=\"ds-arrow\" aria-label=\"Previous products\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"#000\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 5l-7 7 7 7\"/></svg></button> <button type=\"button\" class=\"ds-arrow\" aria-label=\"Previous products\" aria-disabled=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"#000\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 5l-7 7 7 7\"/></svg></button>",
-      "css": ".ds-arrow { display: inline-grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s; } .ds-arrow:hover { transform: scale(1.1); } .ds-arrow:active { transform: scale(0.9); } .ds-arrow[aria-disabled=\"true\"] { opacity: 0.25; cursor: default; transform: none; } .ds-arrow:focus-visible { outline: 3px solid #001E5E; outline-offset: 2px; }"
+      "css": ".ds-arrow { display: inline-grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s; } .ds-arrow:hover { transform: scale(1.1); } .ds-arrow:active { transform: scale(0.9); } .ds-arrow[aria-disabled=\"true\"] { opacity: 0.25; cursor: default; transform: none; } .ds-arrow:focus-visible { outline: 3px solid #00699A; outline-offset: 2px; }"
     },
     {
       "name": "Marquee Toggle",
@@ -425,7 +425,7 @@
       "refersTo": "marquee-toggle",
       "description": "Pauses and resumes the client logo marquee; label switches between \"Pause logos\" and \"Play logos\". Hidden with reduced motion.",
       "html": "<button type=\"button\" class=\"ds-toggle\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"><path d=\"M8 5v14M16 5v14\"/></svg><span>Pause logos</span></button>",
-      "css": ".ds-toggle { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border: 1px solid #CCCCCC; border-radius: 5px; background-color: #fff; color: #001E5E; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: border-color 0.2s; } .ds-toggle:hover { border-color: #001E5E; } .ds-toggle:focus-visible { outline: 3px solid #001E5E; outline-offset: 2px; }"
+      "css": ".ds-toggle { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border: 1px solid #D3DAE1; border-radius: 4px; background-color: #fff; color: #00699A; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: border-color 0.2s; } .ds-toggle:hover { border-color: #00699A; } .ds-toggle:focus-visible { outline: 3px solid #00699A; outline-offset: 2px; }"
     },
     {
       "name": "Send Button",
@@ -433,7 +433,7 @@
       "refersTo": "button-submit",
       "description": "Filled navy button for the contact routes and the form; Orange Strong on hover, navy at 70% while sending.",
       "html": "<button type=\"button\" class=\"ds-btn-submit\">Email about a new project</button> <button type=\"button\" class=\"ds-btn-submit\" disabled>Sending…</button>",
-      "css": ".ds-btn-submit { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: inline-flex; align-items: center; justify-content: center; min-width: 220px; min-height: 48px; padding: 12px 22px; font-size: 1rem; font-weight: 500; color: #fff; background-color: var(--navy, #001E5E); border: none; border-radius: 5px; cursor: pointer; transition: background-color 0.2s; } .ds-btn-submit:hover { background-color: var(--accent-strong, #CC4A00); } .ds-btn-submit:focus-visible { outline: 3px solid var(--navy, #001E5E); outline-offset: 2px; } .ds-btn-submit:disabled { background-color: var(--navy, #001E5E); opacity: 0.7; cursor: progress; }"
+      "css": ".ds-btn-submit { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: inline-flex; align-items: center; justify-content: center; min-width: 220px; min-height: 48px; padding: 12px 22px; font-size: 1rem; font-weight: 500; color: #fff; background-color: var(--navy, #00699A); border: none; border-radius: 4px; cursor: pointer; transition: background-color 0.2s; } .ds-btn-submit:hover { background-color: var(--accent-strong, #A6511A); } .ds-btn-submit:focus-visible { outline: 3px solid var(--navy, #00699A); outline-offset: 2px; } .ds-btn-submit:disabled { background-color: var(--navy, #00699A); opacity: 0.7; cursor: progress; }"
     },
     {
       "name": "Topic Chip",
@@ -441,7 +441,7 @@
       "refersTo": "topic-chip",
       "description": "\"Asking about …\" in Contact, set by any Inquire; it also fills the email subject. The clear button resets it.",
       "html": "<p class=\"ds-chip\"><span>Asking about <strong>Altivar Process (ATV600 and ATV900)</strong></span><button type=\"button\" class=\"ds-chip-clear\" aria-label=\"Clear the product you're asking about\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg></button></p>",
-      "css": ".ds-chip { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 520px; margin: 0; padding: 6px 6px 6px 14px; border: 1px solid #CCCCCC; border-radius: 5px; background-color: #F4F4F4; font-size: 0.9375rem; color: #222222; } .ds-chip strong { color: var(--navy, #001E5E); } .ds-chip-clear { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 5px; background: none; color: #666666; cursor: pointer; } .ds-chip-clear:hover { background-color: #DDDDDD; color: #222222; } .ds-chip-clear:focus-visible { outline: 3px solid var(--navy, #001E5E); outline-offset: 2px; }"
+      "css": ".ds-chip { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 520px; margin: 0; padding: 6px 6px 6px 14px; border: 1px solid #D3DAE1; border-radius: 4px; background-color: #EAF2F7; font-size: 0.9375rem; color: #1C2126; } .ds-chip strong { color: var(--navy, #00699A); } .ds-chip-clear { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 4px; background: none; color: #5A6470; cursor: pointer; } .ds-chip-clear:hover { background-color: #DDDDDD; color: #1C2126; } .ds-chip-clear:focus-visible { outline: 3px solid var(--navy, #00699A); outline-offset: 2px; }"
     },
     {
       "name": "Text Field",
@@ -449,34 +449,39 @@
       "refersTo": "input-field",
       "description": "Contact form field: visible label, white fill, Field Border edge, navy focus outline, Error Red when invalid.",
       "html": "<div class=\"ds-field\"><label for=\"ds-name\">Name</label><input class=\"ds-input\" id=\"ds-name\" type=\"text\" autocomplete=\"name\"></div>",
-      "css": ".ds-field { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: flex; flex-direction: column; gap: 6px; max-width: 360px; } .ds-field label { font-size: 0.9375rem; font-weight: 500; color: #222222; } .ds-input { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); width: 100%; padding: 12px; font-size: 1rem; color: #222222; border: 1px solid #8A9099; border-radius: 5px; background-color: #fff; box-sizing: border-box; } .ds-input:focus { outline: 2px solid var(--navy, #001E5E); outline-offset: 1px; } .ds-input[aria-invalid=\"true\"] { border-color: #B3261E; box-shadow: inset 0 0 0 1px #B3261E; }"
+      "css": ".ds-field { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); display: flex; flex-direction: column; gap: 6px; max-width: 360px; } .ds-field label { font-size: 0.9375rem; font-weight: 500; color: #1C2126; } .ds-input { font-family: var(--ds-font, 'Roboto', Arial, sans-serif); width: 100%; padding: 12px; font-size: 1rem; color: #1C2126; border: 1px solid #8A9099; border-radius: 4px; background-color: #fff; box-sizing: border-box; } .ds-input:focus { outline: 2px solid var(--navy, #00699A); outline-offset: 1px; } .ds-input[aria-invalid=\"true\"] { border-color: #B3261E; box-shadow: inset 0 0 0 1px #B3261E; }"
     }
   ],
   "narrative": {
-    "northStar": "The Original, Made Sound",
-    "overview": "This is the company's own look, the one live at icontroltech.com (git commit `44bdaa1` matches the live stylesheet exactly), kept recognisable and rebuilt properly underneath. A gray-washed photo slideshow opens the page with the tagline and a navy \"Get in touch\" button. Below it the page is white, with the diagonal orange ribbon fixed behind everything as you scroll. Each section opens with a centred heading and its small black icon: Our Products, Our Services, About Us, Our Partners, Our Clients/Projects, Contact Us. Products are a carousel of light cards with big black arrows, services a grid of white cards, partners a grid of logos with captions, and clients a slow logo marquee.\n\nThe owner's direction (30 November 2026): \"I don't want to move away too much from the original design.\" So visible change stays small, and the work goes into what visitors don't see: accessibility, keyboard paths, contrast, speed, image weight, a secure form handler. A short \"Engineer's Catalogue\" redesign (navy bands, left-aligned headings with orange rules, a registry of credentials, a client grid) was retired for this reason. Three of its parts stay because the owner chose them: the desktop menu links, the hero facts row, and the Contact section.",
+    "northStar": "Circuit",
+    "overview": "The site takes its colours from the company's own logo instead of from the 2023 website. The circuit traces in \"Tech\" give the action colour (circuit blue, darkened to `#00699A` so white text measures 6.0:1), the gold \"Control\" ring gives the signal colour (amber `#E8A33D`, used on graphite and as one small node), and the metal \", Inc.\" gives the graphite of the cover and footer. The result says \"automation and electronics\" through colour alone, and the logo finally belongs to the page around it.\n\nThe interface is light and corporate: a cool off-white page, white cards with hairline edges and soft shadows, graphite only for the photo hero, the scrolled bar, the phone menu and the footer. The one decorative element is a fine circuit-trace line, with an amber node, beneath each section heading; nothing else is decorated. The orange ribbon is retired. Structure, content, photos and every interaction are the same as the original site's (the owner's brief for the comparison).",
     "keyCharacteristics": [
-      "A white page over the fixed orange ribbon on landscape screens; plain white on portrait screens, as the original showed on phones.",
-      "A gray (#333 at 80%) wash over the hero photos, the scrolled bar, the phone menu, and a plain gray footer bar.",
-      "Navy is the button and link color; orange is the ribbon and the hover color of buttons.",
-      "Centred section headings with the original black icons.",
-      "Light, quiet cards: #F9F9F9 product cards with a thin #CCC edge, white service cards with a soft shadow.",
+      "Colours measured from the logo file: circuit blue (actions), amber (signal), graphite (cover), with the logo's red only for errors.",
+      "A light page (`#F4F6F8`) with white cards; graphite is the cover colour, not the page colour.",
+      "One circuit-trace line per section heading; no other decoration, no tech patterns.",
+      "The original structure: photo hero, centred headings with drawn icons, product carousel, services grid, About, Partners, client marquee, Contact.",
+      "Buttons fill circuit blue and hover to amber-deep; every action is visible at rest.",
       "One family, Roboto, at 400, 500 and 700."
     ],
     "rules": [
       {
-        "name": "The Navy Button Rule",
-        "body": "Buttons are navy and turn orange (Orange Strong) on hover, as on the original site. The only outlined buttons are the nav Contact link and the support route.",
+        "name": "The Logo Palette Rule",
+        "body": "Interface colours come from the logo: blue acts, amber signals, graphite covers. No navy, no ribbon orange.",
         "section": "colors"
       },
       {
-        "name": "The White-on-Orange Rule",
-        "body": "White text sits only on Orange Strong or darker, never on the ribbon orange.",
+        "name": "The Amber-on-Dark Rule",
+        "body": "Amber is a signal on graphite. On light surfaces it appears only as the trace node, never as text.",
         "section": "colors"
       },
       {
-        "name": "The Gray Wash Rule",
-        "body": "A photo behind text always sits under the #333 wash at 80%, so white text reads on every slide.",
+        "name": "The White-on-Colour Rule",
+        "body": "White text only on Circuit Blue, Amber Deep or Graphite.",
+        "section": "colors"
+      },
+      {
+        "name": "The Graphite Wash Rule",
+        "body": "A photo behind text sits under graphite, darkest behind the text. White text measured 10.6:1 or better on every slide at 1440×900 and 390×844.",
         "section": "colors"
       },
       {
@@ -496,19 +501,18 @@
       }
     ],
     "dos": [
-      "Do keep the site recognisable as icontroltech.com: the ribbon, the gray hero, the navy button, the centred headings with their icons, the carousel, the marquee.",
-      "Do put improvements under the hood first (accessibility, speed, contrast) and propose visible departures before building them.",
-      "Do keep buttons navy with the Orange Strong hover, and white text only on navy or Orange Strong.",
-      "Do keep page text at Ink (#222222) wherever it can sit over the ribbon.",
-      "Do show Inquire on keyboard focus and on touch screens, not only on hover.",
-      "Do give every moving thing a way to stop: pause off screen, a pause control for anything that loops, and a reduced-motion version.",
+      "Do take every interface colour from the logo: Circuit Blue to act, Amber to signal on graphite, Graphite for the cover.",
+      "Do keep the page light: graphite is for the hero, bar, menu and footer only.",
+      "Do use the circuit-trace line only under section headings.",
+      "Do put white text only on Circuit Blue, Amber Deep or Graphite.",
+      "Do keep every action visible at rest, and give everything that moves a way to stop and a reduced-motion version.",
       "Do show equipment photos whole (`object-fit: contain`)."
     ],
     "donts": [
-      "Don't put white text on the ribbon orange (#FF6600); it measures 2.9:1.",
-      "Don't reintroduce the retired redesign's navy bands, left-aligned headings with orange rules, credential register or client grid without the owner asking.",
-      "Don't use background-attachment: fixed for the ribbon; it lives on a fixed layer behind the page.",
-      "Don't put muted gray text (#666) directly on the page where the ribbon can pass behind it; keep it inside cards.",
+      "Don't set amber text on white or on the light page.",
+      "Don't add circuit-board patterns, glowing lines, grids, gradients or other \"tech\" decoration.",
+      "Don't recreate, recolour or redraw the logo without the company's source files.",
+      "Don't bring back the orange ribbon or the navy of the 2023 site on this branch.",
       "Don't introduce a second typeface or gradient text.",
       "Don't drop functional text below 11px, even on phones."
     ]
