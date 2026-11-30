@@ -3203,19 +3203,13 @@ html.dialog-open {
 .about-panel .record--strip {
   margin: 28px 0 0;
   border: 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--canvas);
   box-shadow: none;
-  background: transparent;
 }
 
 .about-panel .record--strip > div {
-  padding-inline: 0 18px;
-}
-
-.about-panel .record--strip > div:not(:nth-child(4n + 1)) {
-  padding-left: 18px;
+  padding: 12px 14px;
 }
 
 .about-panel .field-photos {
@@ -3231,11 +3225,6 @@ html.dialog-open {
 @media (max-width: 900px) {
   .about-panel {
     padding: 24px;
-  }
-
-  .about-panel .record--strip > div,
-  .about-panel .record--strip > div:not(:nth-child(4n + 1)) {
-    padding: 10px 0;
   }
 
   .about-panel .field-photos img {
