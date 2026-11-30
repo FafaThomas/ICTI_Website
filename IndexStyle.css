@@ -710,7 +710,12 @@ button,
 }
 
 .DownLogo {
-  width: 72px;
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   transition: transform 0.3s var(--ease-out);
 }
 
@@ -733,13 +738,13 @@ button,
 
 .section-icon {
   flex: none;
-  width: 40px;
-  margin-bottom: 20px;
-}
-
-.section-icon--narrow {
-  width: 30px;
-  margin-bottom: 10px;
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .section-heading h2 {
@@ -773,9 +778,13 @@ button,
   transition: transform 0.2s var(--ease-out), opacity 0.2s;
 }
 
-.slider-btn img {
-  width: 44px;
-  height: 44px;
+.slider-icon {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .slider-btn:active {
@@ -942,11 +951,11 @@ button,
 
 /* Exit is quicker than entrance */
 .expanded-card[open].is-closing {
-  animation: PopupOut 0.16s ease-in both;
+  animation: PopupOut 0.2s var(--ease-out) both;
 }
 
 .expanded-card.is-closing::backdrop {
-  animation: OverlayOut 0.16s ease-in both;
+  animation: OverlayOut 0.2s var(--ease-out) both;
 }
 
 @keyframes OverlayIn {
@@ -1136,23 +1145,21 @@ html.dialog-open {
 }
 
 .InqBtn {
-  position: absolute;
-  top: 95px;                           /* the centre of the photo */
-  left: 50%;
-  z-index: 1;
-  opacity: 0;
-  transform: translate(-50%, -50%);
+  margin-top: auto;
 }
 
-.service-card:hover::after,
-.service-card:focus-within::after,
-.service-card:hover .InqBtn,
-.service-card:focus-within .InqBtn {
-  opacity: 1;
+.service-card p {
+  margin-bottom: 16px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover::after {
+    opacity: 1;
+  }
 }
 
 .InqBtn:active {
-  transform: translate(-50%, -50%) scale(0.97);
+  transform: scale(0.97);
 }
 
 /* Inside a popup, every product shows its Inquire under the text, without hover */
@@ -1393,7 +1400,7 @@ html.dialog-open {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 18px;
-  padding: 6px 6px 6px 14px;
+  padding: 2px 2px 2px 14px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background-color: var(--tint);
@@ -1420,8 +1427,8 @@ html.dialog-open {
   display: grid;
   place-items: center;
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: var(--radius-sm);
   background: none;
@@ -1479,6 +1486,7 @@ html.dialog-open {
 }
 
 .contact-include {
+  margin-bottom: 24px;
   padding-top: 20px;
   border-top: 1px solid var(--border-soft);
 }
@@ -1514,6 +1522,7 @@ html.dialog-open {
 /* The form switch: data-form="off" swaps the form for the email routes */
 .contact-area[data-form="off"] .contact-form,
 .contact-area:not([data-form="off"]) .contact-offline,
+.contact-area:not([data-form="off"]) .contact-copy,
 .contact-area:not([data-form="off"]) .contact-routes {
   display: none;
 }
@@ -1559,7 +1568,8 @@ html.dialog-open {
 }
 
 .route-support:hover {
-  background-color: var(--navy);
+  border-color: var(--accent-strong);
+  background-color: var(--accent-strong);
   color: var(--on-dark);
 }
 
@@ -1671,6 +1681,11 @@ html.dialog-open {
 
 .Info_Icon,
 .Double_Icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   width: 32px;
   height: 32px;
   object-fit: contain;
@@ -1774,21 +1789,6 @@ html.dialog-open {
   .service-card::after {
     display: none;
   }
-
-  .InqBtn {
-    position: static;
-    margin-top: auto;
-    opacity: 1;
-    transform: none;
-  }
-
-  .InqBtn:active {
-    transform: scale(0.97);
-  }
-
-  .service-card p {
-    margin-bottom: 16px;
-  }
 }
 
 @media (max-width: 1199px) {
@@ -1877,7 +1877,8 @@ html.dialog-open {
   }
 
   .DownLogo {
-    width: 52px;
+    width: 44px;
+    height: 44px;
   }
 
   .section-heading {
@@ -1885,13 +1886,8 @@ html.dialog-open {
   }
 
   .section-icon {
-    width: 34px;
-    margin-bottom: 16px;
-  }
-
-  .section-icon--narrow {
-    width: 26px;
-    margin-bottom: 8px;
+    width: 30px;
+    height: 30px;
   }
 
   .expanded-card-scroll {
@@ -1920,9 +1916,9 @@ html.dialog-open {
     height: 48px;
   }
 
-  .slider-btn img {
-    width: 26px;
-    height: 26px;
+  .slider-icon {
+    width: 24px;
+    height: 24px;
   }
 
   .slider-container {
@@ -1975,15 +1971,8 @@ html.dialog-open {
   }
 
   .InqBtn {
-    position: static;
     justify-self: start;
     padding: 8px 18px;
-    opacity: 1;
-    transform: none;
-  }
-
-  .InqBtn:active {
-    transform: scale(0.97);
   }
 
   .expanded-card {
@@ -2099,4 +2088,60 @@ html.dialog-open {
   .marquee-set[aria-hidden="true"] {
     display: none;
   }
+}
+
+/* Contact fallback for visitors without a mail app: the address as selectable text,
+   a Copy button, and a spoken confirmation */
+.contact-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 20px;
+  font-size: var(--fs-small);
+}
+
+.contact-copy p:first-child {
+  flex: 1 1 260px;
+}
+
+.contact-address {
+  font-weight: 700;
+  color: var(--navy);
+  user-select: all;
+  -webkit-user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.copy-address {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s var(--ease-out);
+}
+
+.copy-address:hover {
+  border-color: var(--accent-strong);
+  background-color: var(--accent-strong);
+  color: var(--on-dark);
+}
+
+.copy-address:active {
+  transform: scale(0.97);
+}
+
+.copy-status {
+  flex-basis: 100%;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.copy-status:empty {
+  display: none;
 }
