@@ -3091,3 +3091,81 @@ html.dialog-open {
     transform: none;
   }
 }
+
+/* ==========================================================================
+   About: the honeycomb, emphasised (build/spec-sheet)
+   ========================================================================== */
+
+/* The team's honeycomb sits beside the story, at its natural size, in a warm
+   tone drawn from the brand orange; the shadow follows the hexagons */
+.about-honeycomb {
+  width: 100%;
+  margin: 0;
+  align-self: center;
+}
+
+.about-honeycomb img {
+  margin-inline: auto;
+}
+
+.about-honeycomb img {
+  width: min(440px, 100%);
+  filter: url("#warm-duotone") drop-shadow(0 14px 28px rgb(4 16 44 / 0.22));
+}
+
+.duotone-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+@media (min-width: 901px) {
+  .about-content {
+    grid-template-columns: minmax(0, 64ch) minmax(280px, 460px);
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .about-honeycomb img {
+    width: min(240px, 70vw);
+  }
+}
+
+/* Company record: a full-width strip under the story */
+.record--strip {
+  max-width: var(--wide-width);
+  margin: 40px auto 0;
+}
+
+@media (min-width: 901px) {
+  .record--strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .record--strip > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 14px 18px;
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .record--strip > div:nth-child(-n + 4) {
+    border-top: 0;
+  }
+
+  .record--strip > div:not(:nth-child(4n + 1)) {
+    border-left: 1px solid var(--border-soft);
+  }
+}
+
+.about-honeycomb figcaption {
+  margin-top: 14px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--muted);
+  text-align: center;
+}
