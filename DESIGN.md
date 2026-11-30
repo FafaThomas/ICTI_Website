@@ -25,7 +25,7 @@ typography:
     lineHeight: 1.2
   headline:
     fontFamily: "Roboto, Arial, sans-serif"
-    fontSize: "2rem"
+    fontSize: "2.5rem"
     fontWeight: 700
     lineHeight: 1.2
   title-large:
@@ -230,7 +230,8 @@ The frontmatter keeps the original token keys so the tooling reads them: `icontr
 
 ### Hierarchy
 - **Display** (700, clamp(1.9rem, 3.6vw, 3.125rem), 1.2): the hero tagline. On phones clamp(1.6rem, 7vw, 2.1rem).
-- **Headline** (700, 2rem / 32px, 1.2, -0.01em; 1.75rem on phones): left-aligned section titles in the header row, with Steel metadata (label size, 500) on the right.
+- **Headline** (700, 2.5rem / 40px, 1.2, -0.01em; 1.875rem / 30px on phones): left-aligned section titles in the header row, after the icon tile, with Steel metadata (label size, 500) on the right.
+- **Display** (hero): clamp(2.1rem, 4.4vw, 3.5rem), 56px at 1440, line-height 1.08, -0.015em.
 - **Title Large** (700, clamp(1.25rem, 2.5vw, 1.625rem), 1.3): the family name at the top of a product popup.
 - **Title Service** (700, clamp(1.25rem, 1.7vw, 1.5rem), 1.35): service card titles.
 - **Title** (700, 1.125rem, 1.35): product card titles. Product names inside a popup use 1rem.
@@ -367,6 +368,13 @@ Icons: one drawn style, inline SVG on a 24px grid with round caps and `currentCo
 - **Services, desktop:** an odd last service row is centred at the width of one column instead of leaving a hole.
 - **Scrolled bar:** its background fades in (0.3s, opacity only); the padding and logo size change instantly, so no layout property animates on scroll.
 - **Call routes (phones):** below 600px, under the two email routes, two outlined 48px buttons with a handset icon: "Call (63) 7-2700-19284" and "Call mobile +(63) 917-7912660" (the numbers as listed in the details; the landline's digits are still to be confirmed by the company). Wider screens show the numbers in the details column beside the routes. The telephone, mobile and email links in the details have a 44px tap area without changing the line spacing.
+### Richer pass (finish, same structure)
+- **Section icon tile:** the drawn icon (24px, white, 1.6 stroke) in a 42px navy tile with 10px corners (38px on phones), before each section title.
+- **Hero actions:** Get in touch (the one orange button) and a quiet "Explore products" outline beside it (1.5px white inset ring; fills white on pointer hover). On phones both share the row and may wrap.
+- **Depth:** product cards, service rows, the record, the register and the Contact panel carry a soft two-layer navy-tinted shadow (0 1px 2px / 0 6px 18px at 6%); service rows lift 2px on pointer hover (none under reduced motion).
+- **About:** the story (max 64ch, about 75 characters a line) beside the company record on wide screens; beneath both, a band of three colour field photos from the hero set (control room, panel work, cabinet wiring), 260px tall with 10px corners (150px on phones). The hexagon collage is no longer shown; its file stays in `Images/About/`.
+- **Register:** partner logos sit on Canvas tiles; Schneider Electric's badges sit under its name, and its five certifications run in one column in the statement.
+- **Phones:** service rows use a 72px photo so titles get the width; the carousel position line reads "1 of 7 product families" (the card's own title is right above it).
 ## Do's and Don'ts
 
 ### Do:

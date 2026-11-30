@@ -102,8 +102,8 @@ document.addEventListener("DOMContentLoaded", function () {
       const perView = Math.max(1, Math.floor((slider.clientWidth + 20) / stepSize));
       const last = Math.min(cards.length, first + perView - 1);
       if (first === last) {
-        const name = cards[first - 1].querySelector(".card-open");
-        position.textContent = first + " of " + cards.length + (name ? " \u00b7 " + clean(name.textContent) : "");
+        // One card in view: its own title sits right above, so just the count
+        position.textContent = first + " of " + cards.length + " product families";
       } else {
         position.textContent = first + "\u2013" + last + " of " + cards.length + " product families";
       }
