@@ -22,11 +22,14 @@
       (body ? "&body=" + encodeURIComponent(body) : "");
   }
 
+  // The same prompts as "What to include", so the email arrives with what an engineer needs
+  const prompts = "\n\nSite or facility:\nSystem and model numbers:\nWork needed:\nTimeline:\n";
+
   function setTopic(topic) {
     if (topic) {
       topicName.textContent = topic;
       topicBox.hidden = false;
-      projectRoute.href = mailto("Inquiry: " + topic, "I'd like to ask about " + topic + ".\n\n");
+      projectRoute.href = mailto("Inquiry: " + topic, "I'd like to ask about " + topic + "." + prompts);
       if (formOn && form && !form.elements.message.value.trim()) {
         form.elements.type.value = "Inquiry";
         form.elements.message.value = "I'd like to ask about " + topic + ".\n\n";
@@ -34,8 +37,41 @@
     } else {
       topicBox.hidden = true;
       topicName.textContent = "";
-      projectRoute.href = mailto("New project inquiry");
+      projectRoute.href = mailto("New project inquiry", prompts);
     }
+  }
+
+  // Fallback for visitors without a mail app: copy the address. If the clipboard is
+  // unavailable (older browsers, insecure pages), the address is selected instead.
+  const copyButton = area.querySelector(".copy-address");
+  const copyStatus = area.querySelector(".copy-status");
+  const addressText = area.querySelector(".contact-address");
+  if (copyButton && copyStatus && addressText) {
+    let resetTimer;
+    const say = (text) => {
+      copyStatus.textContent = text;
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => { copyStatus.textContent = ""; }, 6000);
+    };
+    const selectAddress = () => {
+      const range = document.createRange();
+      range.selectNodeContents(addressText);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    };
+    copyButton.addEventListener("click", () => {
+      const value = copyButton.dataset.copy;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(value).then(
+          () => say("Copied " + value + ". Paste it into your email."),
+          () => { selectAddress(); say("The address is selected. Copy it with your keyboard or the menu."); }
+        );
+      } else {
+        selectAddress();
+        say("The address is selected. Copy it with your keyboard or the menu.");
+      }
+    });
   }
 
   // Service cards: each Inquire names its service (for screen readers and for the email)
