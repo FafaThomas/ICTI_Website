@@ -42,6 +42,46 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
+  // Spec-sheet card faces: each card names its brand line (from the popup's partner logo)
+  // and lists its product lines (from the popup's item names), up to four, then "+N more".
+  // The family summary moves to the top of the popup. Nothing here is new content: it is
+  // read from the popup each card already holds.
+  const linesShown = window.matchMedia("(max-width: 600px)").matches ? 3 : 4;
+  cards.forEach((card) => {
+    const face = card.querySelector(".Non-Expanded");
+    const title = face && face.querySelector("h3");
+    const summary = face && face.querySelector(":scope > p:not(.card-cue)");
+    const names = [...card.querySelectorAll(".Expanded .Product-Item-Card h4")].map((h) => clean(h.textContent));
+    if (!face || !title || !names.length) {
+      return;
+    }
+    if (summary) {
+      summary.classList.add("card-summary");
+    }
+    const logo = card.querySelector(".Expanded .Expanded-Logo");
+    if (logo && logo.alt) {
+      const brand = document.createElement("p");
+      brand.className = "card-brand";
+      brand.textContent = logo.alt;
+      title.after(brand);
+    }
+    const list = document.createElement("ul");
+    list.className = "card-lines";
+    const cap = names.length > linesShown + 1 ? linesShown : names.length;
+    names.slice(0, cap).forEach((name) => {
+      const li = document.createElement("li");
+      li.textContent = name;
+      list.append(li);
+    });
+    if (names.length > cap) {
+      const more = document.createElement("li");
+      more.className = "card-lines-more";
+      more.textContent = "+" + (names.length - cap) + " more";
+      list.append(more);
+    }
+    (summary || title).after(list);
+  });
+
   // Carousel: the row scrolls natively (swipe, trackpad, Tab), and the arrows step it
   // one card at a time. An arrow at the end of the row dims but keeps focus, so a
   // keyboard user pressing it is not dropped back to the top of the page.
@@ -85,6 +125,15 @@ document.addEventListener("DOMContentLoaded", function () {
     if (title) {
       title.id = "product-dialog-title";
       dialog.setAttribute("aria-labelledby", title.id);
+    }
+
+    // The family summary, hidden on the spec-sheet card face, opens the popup
+    const summaryText = card.querySelector(".card-summary");
+    if (summaryText && title) {
+      const intro = document.createElement("p");
+      intro.className = "Expanded-Intro";
+      intro.textContent = clean(summaryText.textContent);
+      title.closest(".Expanded-Header").after(intro);
     }
 
     // The close button sits outside the scrolling area so it is always visible

@@ -1,21 +1,21 @@
 ---
 name: iControlTech Inc. Website
-description: The original icontroltech.com look, kept and made sound. A white page over a diagonal orange ribbon, a gray photo hero with the navy button, centred section headings with their icons, and light product and service cards.
+description: Concept C, "Spec Sheet". Technical information set like a well-made catalogue (section headers with plain metadata, product cards that list their lines, a register of partners and accreditations, a company record) inside a photographic, human page.
 colors:
   icontrol-navy: "#001E5E"
-  icontrol-orange: "#FF6600"
-  icontrol-orange-strong: "#CC4A00"
+  icontrol-orange: "#CC4A00"
+  icontrol-orange-strong: "#A83C00"
   orange-light: "#FFB27A"
-  hero-gray: "#333333"
+  hero-gray: "#04102C"
   page: "#FFFFFF"
   surface: "#FFFFFF"
-  card-gray: "#F9F9F9"
+  card-gray: "#EEF1F6"
   ink: "#222222"
-  muted: "#666666"
-  border: "#CCCCCC"
-  border-soft: "#DDDDDD"
+  muted: "#5C6370"
+  border: "#D3D9E2"
+  border-soft: "#E2E7EE"
   field-border: "#8A9099"
-  tint: "#F4F4F4"
+  tint: "#EEF1F6"
   error-red: "#B3261E"
 typography:
   display:
@@ -25,7 +25,7 @@ typography:
     lineHeight: 1.2
   headline:
     fontFamily: "Roboto, Arial, sans-serif"
-    fontSize: "1.875rem"
+    fontSize: "2rem"
     fontWeight: 700
     lineHeight: 1.2
   title-large:
@@ -77,8 +77,8 @@ typography:
     fontWeight: 400
     lineHeight: 1.4
 rounded:
-  sm: "5px"
-  lg: "10px"
+  sm: "4px"
+  lg: "6px"
 spacing:
   gutter: "5%"
   gutter-phone: "16px"
@@ -175,49 +175,49 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Original, Made Sound"**
+**Creative North Star: "Spec Sheet"** (Phase 3, Concept C, branch `design/concept-c-spec-sheet`)
 
-This is the company's own look, the one live at icontroltech.com (git commit `44bdaa1` matches the live stylesheet exactly), kept recognisable and rebuilt properly underneath. A gray-washed photo slideshow opens the page with the tagline and a navy "Get in touch" button. Below it the page is white, with the diagonal orange ribbon fixed behind everything as you scroll. Each section opens with a centred heading and its small black icon: Our Products, Our Services, About Us, Our Partners, Our Clients/Projects, Contact Us. Products are a carousel of light cards with big black arrows, services a grid of white cards, partners a grid of logos with captions, and clients a slow logo marquee.
+Engineers buy by product line and model number, and procurement buyers check credentials. Concept C sets that information the way a good technical catalogue does: each section opens with a header row (icon, title, and plain metadata such as "7 product families · 30 product lines" on the right, over a hairline); product cards are spec sheets that name their brand line and list their product lines; services are scannable rows; partners and accreditations form one register; About pairs the company's story with a short company record; clients keep their marquee and gain an A–Z index.
 
-The owner's direction (30 November 2026): "I don't want to move away too much from the original design." So visible change stays small, and the work goes into what visitors don't see: accessibility, keyboard paths, contrast, speed, image weight, a secure form handler. A short "Engineer's Catalogue" redesign (navy bands, left-aligned headings with orange rules, a registry of credentials, a client grid) was retired for this reason. Three of its parts stay because the owner chose them: the desktop menu links, the hero facts row, and the Contact section.
+It deliberately does not make the whole site a datasheet. The photographic hero, the About story, and Contact stay human, and there are no mid-page navy bands. An earlier catalogue build (29–30 November, never committed) was rolled back because it felt bland, then too heavy, and lost the original's identity. This version keeps what worked there (model lines on cards, the register) and drops what didn't (big count figures, navy bands, a static client grid, a stock orange rule under every heading).
 
 **Key Characteristics:**
-- A white page over the fixed orange ribbon on landscape screens; plain white on portrait screens, as the original showed on phones.
-- A gray (#333 at 80%) wash over the hero photos, the scrolled bar, the phone menu, and a plain gray footer bar.
-- Navy is the button and link color; orange is the ribbon and the hover color of buttons.
-- Centred section headings with the original black icons.
-- Light, quiet cards: #F9F9F9 product cards with a thin #CCC edge, white service cards with a soft shadow.
-- One family, Roboto, at 400, 500 and 700.
+- Section header rows: drawn icon, left-aligned title, plain metadata at right, hairline beneath.
+- Product cards as spec sheets: image well, family name, brand line, up to four product lines, "View N products".
+- A register for four partners and two accreditations; a company record beside the About story.
+- White and cool-grey bands for structure; night navy only for the hero, bar, menu and footer.
+- One orange action: Get in touch. Every other button is navy.
+- The client marquee stays, with an A–Z index beneath for checking a reference.
 
 ## Colors
 
-The original palette: navy and orange on white, with a charcoal gray for the photo wash and the footer.
+The frontmatter keeps the original token keys so the tooling reads them: `icontrol-navy` holds Navy, `icontrol-orange` Orange Action, `icontrol-orange-strong` Orange Deep, `hero-gray` Night Navy, `card-gray` Canvas.
 
 ### Primary
-- **iControl Navy** (#001E5E): every button fill (Get in touch, Inquire, the project route, Send), links in Contact, focus outlines on white.
+- **Navy** (#001E5E): structure and actions. Buttons, links, card titles, product-line markers, section icons, focus on light. White on it 15.6:1; on Canvas 13.8:1.
+- **Night Navy** (#04102C): the hero wash (92% behind the text easing to 48%), the scrolled bar, the phone menu, the footer, the `theme-color`.
 
 ### Secondary
-- **iControl Orange** (#FF6600): the ribbon. Never behind white text (2.9:1).
-- **iControl Orange Strong** (#CC4A00): the hover fill of every navy button, the original orange hover darkened so white text still measures 4.6:1. Also the hover color of contact links.
-- **Orange Light** (#FFB27A): the focus ring on gray surfaces (hero, menu, footer) and the phone menu's call link.
+- **Orange Action** (#CC4A00): the one orange button, Get in touch. White on it 4.6:1.
+- **Orange Deep** (#A83C00): the hover of every filled button. White on it 6.3:1.
+- **Orange Light** (#FFB27A): focus and highlights on Night Navy (10.7:1).
 
 ### Neutral
-- **Hero Gray** (#333333): the photo wash at 80%, the scrolled nav bar at 90% with a blur, the phone menu at 96%, the footer at 100%, and the browser `theme-color`.
-- **Page / Surface** (#FFFFFF): the page, service cards, popups, the Contact panel, form fields.
-- **Card Gray** (#F9F9F9): product cards.
-- **Ink** (#222222): text and headings. 15.9:1 on white, and at least 4.5:1 over the ribbon except its narrow fold shadow. (The original #333 dipped to about 4.3:1 on the ribbon's darker top.)
-- **Muted** (#666666): card descriptions and the contact call line; only on white or card gray (5.7:1).
-- **Border** (#CCCCCC): card edges and the marquee toggle. **Border Soft** (#DDDDDD): the Contact panel, popup close disc and map.
-- **Field Border** (#8A9099): form field edges (3.2:1).
-- **Tint** (#F4F4F4): the "Asking about" chip and the map placeholder.
-- **Error Red** (#B3261E): field errors and failed-send messages (6.6:1 on white).
+- **White** (#FFFFFF): the page and every card, register and record.
+- **Canvas** (#EEF1F6): the About and Clients bands, and the image wells in cards.
+- **Ink** (#222222): text; 15.9:1 on white, 14.0:1 on Canvas.
+- **Steel** (#5C6370): metadata, scopes, brand lines; 6.0:1 on white, 5.3:1 on Canvas.
+- **Hairline** (#D3D9E2) and **Hairline Soft** (#E2E7EE): edges and dividers.
+- **Error** (#B3261E): 6.6:1 on white.
 
 ### Named Rules
-**The Navy Button Rule.** Buttons are navy and turn orange (Orange Strong) on hover, as on the original site. The only outlined buttons are the nav Contact link and the support route.
+**The Metadata Rule.** Counts and labels are plain Steel text in a header row or a record, never giant figures.
 
-**The White-on-Orange Rule.** White text sits only on Orange Strong or darker, never on the ribbon orange.
+**The One Orange Rule.** Only Get in touch is orange; every other button is navy and hovers to Orange Deep.
 
-**The Gray Wash Rule.** A photo behind text always sits under the #333 wash at 80%, so white text reads on every slide.
+**The Human Edges Rule.** The hero, the About story and Contact stay photographic or prose; the spec-sheet treatment is for products, services, credentials and the client index only.
+
+**The Night Navy Wash Rule.** Photos behind text sit under Night Navy, darkest behind the text. White text measured 12.4:1 or better on every slide at 1440×900 and 390×844.
 
 ## Typography
 
@@ -230,7 +230,7 @@ The original palette: navy and orange on white, with a charcoal gray for the pho
 
 ### Hierarchy
 - **Display** (700, clamp(1.9rem, 3.6vw, 3.125rem), 1.2): the hero tagline. On phones clamp(1.6rem, 7vw, 2.1rem).
-- **Headline** (700, 1.875rem, 1.2; 1.75rem on phones): the centred section headings ("Our Products").
+- **Headline** (700, 2rem / 32px, 1.2, -0.01em; 1.75rem on phones): left-aligned section titles in the header row, with Steel metadata (label size, 500) on the right.
 - **Title Large** (700, clamp(1.25rem, 2.5vw, 1.625rem), 1.3): the family name at the top of a product popup.
 - **Title Service** (700, clamp(1.25rem, 1.7vw, 1.5rem), 1.35): service card titles.
 - **Title** (700, 1.125rem, 1.35): product card titles. Product names inside a popup use 1rem.
@@ -258,7 +258,7 @@ The original palette: navy and orange on white, with a charcoal gray for the pho
 - **Partners:** four columns. Schneider Electric's logo, EcoXpert and Certified Alliance in row one, Nidec, Danfoss and Narada in row two, and the certification badges spanning both rows on the right. Two columns below 900px.
 - **Clients:** the marquee, with the pause button centred under it.
 - **Contact:** the white panel, routes and guidance left, details and map right; one column below 900px.
-- **Breakpoints:** 1200px, 1024px (desktop links above, hamburger below), 900px, 768px, 600px, portrait aspect (ribbon off), plus `hover`/`pointer` for touch.
+- **Breakpoints:** 1200px, 1024px (desktop links above, hamburger below), 900px, 768px, 600px, plus `hover`/`pointer` for touch.
 
 ## Elevation & Depth
 
@@ -277,29 +277,28 @@ Light, low shadows, as on the original. Product cards barely lift off the page; 
 ## Shapes
 
 Gently rounded, as on the original.
-- **5px:** product cards, Inquire, routes, Send, form fields, the topic chip, the nav Contact outline, the marquee toggle.
-- **10px:** service cards, popup item cards, the popup, the Contact panel, the map, the hero button.
+- **4px (controls):** every button, form fields, chips, the client-index toggle, the call shortcut.
+- **6px (containers):** product and service cards, the register, the company record, popups, the Contact panel, the map.
 - **Round:** the popup's close button (a 44px white disc).
 
 Product photos sit uncropped (`object-fit: contain`) at 150px tall (130px on phones), because equipment must be shown whole.
 
-Icons: the original black raster icons for section headings, carousel arrows and the scroll chevron (WebP copies in `Images/web/icons/`); the original contact icons; drawn inline SVG (2.2 stroke, round caps, currentColor) for interface controls added later (close, clear topic, pause and play).
+Icons: one drawn style, inline SVG on a 24px grid with round caps and `currentColor`: the six section icons (gear, hard hat, building, handshake, briefcase, handset) at 1.75 stroke, 36px (30px on phones); the carousel and scroll chevrons at 2.4–2.6 stroke; the contact icons (clock, telephone, mobile, envelope, pin) at 1.6 stroke, 32px; and the interface icons (close, clear, call, pause, play). The raster icons in `Images/web/icons/` are no longer used.
 
 ## Components
 
 ### Buttons
-- **Get in touch:** navy fill, white 1.125rem medium, 16px × 36px, 10px radius, at least 48px tall; Orange Strong on hover. The hero's only button.
+- **Get in touch:** Orange Action fill (the one orange button), white 1.125rem medium, 16px × 36px, 4px radius, at least 48px tall; Orange Deep on hover. The hero's only button.
 - **Nav Contact (desktop):** a 2px white outline at 70%, 5px radius; hover fills white with gray text.
-- **Inquire:** navy fill, 10px × 24px, 5px radius, at least 44px tall, Orange Strong on hover, presses to 97%. Its accessible name includes the item ("Inquire about Modicon PAC"), and it sets the Contact topic.
-  - **Service cards, pointer devices above 600px:** the original reveal, moved off the text. Pointing at the card, or focusing its Inquire, dims the photo area only (a 20% black layer over the top 180px) and fades Inquire in at the centre of the photo (95px from the card's top). The title and description are never covered.
-  - **Service cards on touch screens and at 600px and below:** Inquire sits under the text, always visible.
+- **Inquire:** navy fill, 10px × 24px, 4px radius, at least 44px tall, Orange Deep on hover, presses to 97%. Its accessible name includes the item ("Inquire about Modicon PAC"), and it sets the Contact topic.
+  - **Service cards:** Inquire sits under the text at rest, on every device (every action is visible without hover). On pointer devices, pointing at the card still dims its photo (a 20% black layer over the top 180px).
   - **Inside a product popup:** every item shows Inquire under its text at rest, on every device.
 - **Route buttons (Contact, form off):** "Email about a new project" filled navy; "Email for support on an existing system" outlined navy. Both 48px tall.
 - **Send (form on):** filled navy, min 220px, 48px; while sending, navy at 70% with a progress cursor.
 
 ### Cards / Containers
-- **Product card:** card gray, 1px #CCC edge, 5px radius, centred: photo, title (a real button whose hit area covers the card), the family summary in Muted label size, then a navy "View N products ›" line (label size, 500) at the foot. N is counted by Products.Js from the card's own popup (3, 6, 8, 5, 3, 2, 3), and the title button is described by that line for screen readers. Hover lifts the card to 104% with a deeper shadow and nudges the chevron 3px right (pointer devices only).
-- **Service card:** white, 1px #CCC edge, 10px radius, centred: photo, title, description, Inquire. Compact and left-aligned at 600px and below (see Layout).
+- **Product card (spec sheet):** white, 1px Hairline edge, 6px radius, left-aligned: photo in a Canvas image well, the family name in navy (a real button whose hit area covers the card), the brand line in Steel (read from the popup's partner logo, e.g. "Schneider Electric Industrial Automation"), up to four product lines with small navy square markers (three on phones; "+N more" beyond), then a navy "View N products ›" line (label size, 500) at the foot. N is counted by Products.Js from the card's own popup (3, 6, 8, 5, 3, 2, 3), and the title button is described by that line for screen readers. Hover lifts the card to 104% with a deeper shadow and nudges the chevron 3px right (pointer devices only).
+- **Service card (row):** white, 1px Hairline edge, 6px radius: a 150×120 photo in a Canvas well on the left, then the navy title, description and Inquire; two columns of rows from 901px, one below. Compact and left-aligned at 600px and below (see Layout).
 - **Partner card:** no container: the logo, then its caption in Ink bold beneath (Schneider Electric, Nidec, Danfoss, Narada).
 
 ### Product Carousel (signature)
@@ -317,18 +316,20 @@ Icons: the original black raster icons for section headings, carousel arrows and
 - With reduced motion it stops and shows the logos once, in centred rows.
 
 ### Contact
-- **Topic chip:** "Asking about Altivar Process (ATV600 and ATV900)" on Tint with a clear button; it also fills the email subject and body.
-- **Routes:** "Email or call our engineers directly", the two route buttons, then a call line. "What to include" lists site, system and model numbers, the work needed, and timeline.
+- **Topic chip:** "Asking about Altivar Process (ATV600 and ATV900)" on Tint with a 44px clear button; it also fills the email subject and body.
+- **Order:** the lead, the chip, "What to include" (site, system and model numbers, work needed, timeline), then "Email or call our engineers directly" and the two route buttons. Both routes, and any topic email, open with the four "What to include" prompts in the body.
+- **Copy fallback:** under the routes, "No mail app on this device? Write to support@icontroltech.com from any email account." with the address as selectable text and an outlined **Copy address** button (44px). It copies with the Clipboard API and announces "Copied …" in a polite live region; without clipboard access it selects the address and says so. The separate "Or call" line was removed; both numbers stay in the details column.
+- **Support route:** outlined, hovers to the filled hover colour like every other button.
 - **Form switch:** `data-form="off"` on `.contact-area` shows the routes; `"on"` shows the labelled form.
 - **Details:** hours, telephone (63) 7-2700-19284, mobile +(63) 917-7912660, support@icontroltech.com, 228 Chestnut St., Brgy. San Roque, 1801 Marikina City; the map loads only as it nears the screen.
 
 ### Inputs / Fields
-- White fill, 1px Field Border, 5px radius, 12px padding, a visible label above. Focus: 2px navy outline. Error: Error Red border and message.
+- White fill, 1px Field Border, 4px radius, 12px padding, a visible label above. Focus: 2px navy outline. Error: Error Red border and message.
 
 ### Navigation
 - **At rest:** transparent over the hero; the logo clamp(48px, 7vw, 104px) tall.
-- **Desktop (1024px and up):** links inline (Products, Services, About Us, Partners, Clients), then the outlined Contact. Links turn #CCC on hover, as on the original.
-- **Below 1024px:** the hamburger opens a full-screen gray layer: links at 1.75rem bold, then "Call (63) 7-2700-19284" in Orange Light. The page behind is inert and does not scroll.
+- **Desktop (1024px and up):** links inline (Products, Services, About Us, Partners, Clients), then the outlined Contact. Links turn Orange Light on hover.
+- **Below 1024px:** the hamburger opens a full-screen night-navy layer: links at 1.75rem bold, then "Call (63) 7-2700-19284" in Orange Light. The page behind is inert and does not scroll.
 - **Scrolled (past 40px):** the frosted gray bar fades in and the logo shrinks to 48px (40px on phones, 34px below 360px).
 - **Call shortcut (below 1024px, scrolled only):** a phone-handset link (`tel:`) appears between the logo and the hamburger, outlined in white like the desktop Contact, at least 44×44px. From 480px it reads "Call" beside the icon; below 480px it is the icon alone. Its spoken name is "Call (63) 7-2700-19284". It is absent at the top of the page (the hero has Get in touch) and while the menu is open (the menu has its own call link).
 - **Footer:** the original gray bar: Facebook, LinkedIn and Staff webmail links, then "© [year] IControlTech Inc. All rights reserved."
@@ -340,31 +341,36 @@ Icons: the original black raster icons for section headings, carousel arrows and
 
 ### Motion
 - **Ownership:** this section records the motion as built. Motion and interaction decisions follow the AI for UI skills, within the precedence rules and the motion identity (precise, damped, no bounce) in [docs/DESIGN-WORKFLOW.md](docs/DESIGN-WORKFLOW.md), where a motion design phase is proposed.
-- **Easing:** `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease-out`) for arrivals; ease-in for exits; exits faster than entrances.
+- **Easing:** `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease-out`) for arrivals; the same curve for exits, which are faster than entrances.
 - **Hero:** photos crossfade (no zoom); content rises once on load (0.9s, staggered 0.12s).
 - **Cards:** product cards lift to 104% over 0.3s on hover, and their "View N products" chevron moves 3px over 0.2s; the service photo dim and Inquire fade in over 0.25s; Inquire presses to 97% over 0.15s; arrows and the scroll chevron grow to 110% on hover and press to 90%.
 - **Call shortcut:** fades in over 0.2s (opacity only) when it appears; disappears at once.
 - **Carousel:** smooth scroll by one card per arrow press.
 - **Marquee:** a linear 70s loop, paused on hover, off screen, or by the button.
-- **Popup:** in 0.3s (fade, rise 16px, scale from 0.98), out 0.16s; it closes only after its own exit ends.
+- **Popup:** in 0.3s (fade, rise 16px, scale from 0.98), out 0.2s with the same ease-out curve (no ease-in); it closes only after its own exit ends.
 - **Menu:** overlay 0.35s; items rise 16px over 0.4s, staggered 0.04s.
 - **Reduced motion:** the slideshow holds photo 1, the marquee stops and wraps, the carousel jumps, the popup opens and closes at once, cards and arrows do not scale, the card chevron does not move, and menu items appear without moving. The call shortcut keeps its short fade; Inquire keeps its fade and its 97% press.
+
+### Spec-sheet components (Concept C)
+- **Section header row:** drawn icon (30px, navy), title, Steel metadata pushed right ("7 product families · 30 product lines", "7 services · design to maintenance", "4 technology partners · 2 accreditations", "26 organizations"), 1px Hairline beneath; the metadata wraps under the title on phones.
+- **Company record (About):** a bordered definition list beside the story: Started, Incorporated, Scope, Systems, Technical support, Contractor licence, Government procurement, every value from the About copy. The collage (neutral graphite) sits beneath it.
+- **Register (Partners):** one bordered list of six rows: logo or text mark (PCAB, PhilGEPS), name and scope, statement; Schneider Electric's row carries its three certification badges.
+- **Client index:** a "All 26 clients, A–Z" disclosure (`<details>`) under the marquee, listing the names in columns.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep the site recognisable as icontroltech.com: the ribbon, the gray hero, the navy button, the centred headings with their icons, the carousel, the marquee.
-- **Do** put improvements under the hood first (accessibility, speed, contrast) and propose visible departures before building them.
-- **Do** keep buttons navy with the Orange Strong hover, and white text only on navy or Orange Strong.
-- **Do** keep page text at Ink (#222222) wherever it can sit over the ribbon.
-- **Do** show Inquire on keyboard focus and on touch screens, not only on hover.
-- **Do** give every moving thing a way to stop: pause off screen, a pause control for anything that loops, and a reduced-motion version.
-- **Do** show equipment photos whole (`object-fit: contain`).
+- **Do** open every section with the header row: icon, title, plain metadata, hairline.
+- **Do** list product lines on product cards, read from each card's own popup, so nothing can drift.
+- **Do** present partners and accreditations as one register, with each statement in the company's own wording.
+- **Do** keep the hero, the About story and Contact human: photographs and prose.
+- **Do** keep every action visible at rest, and give everything that moves a way to stop and a reduced-motion version.
+- **Do** show equipment photos whole (`object-fit: contain`) in their image wells.
 
 ### Don't:
-- **Don't** put white text on the ribbon orange (#FF6600); it measures 2.9:1.
-- **Don't** reintroduce the retired redesign's navy bands, left-aligned headings with orange rules, credential register or client grid without the owner asking.
-- **Don't** use background-attachment: fixed for the ribbon; it lives on a fixed layer behind the page.
-- **Don't** put muted gray text (#666) directly on the page where the ribbon can pass behind it; keep it inside cards.
+- **Don't** turn counts into big-number "hero metric" figures.
+- **Don't** add navy bands mid-page, or set the whole page as a datasheet.
+- **Don't** add eyebrow labels above section titles; metadata sits beside the title.
+- **Don't** add any fact, figure, certificate number or project that the company hasn't supplied.
 - **Don't** introduce a second typeface or gradient text.
 - **Don't** drop functional text below 11px, even on phones.
