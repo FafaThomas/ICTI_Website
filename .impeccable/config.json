@@ -27,6 +27,16 @@
         ],
         "createdAt": "2026-11-30T06:52:18.005Z",
         "reason": "User confirmed: chose to restore the original site's client logo marquee instead of the static grid (2026-11-30). No visible button (owner's choice, 2026-11-30): the strip itself pauses on hover, keyboard focus (with a focus ring) and tap, and off screen; static rows under reduced motion."
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "Index.html",
+          "IndexStyle.css"
+        ],
+        "createdAt": "2026-11-30T16:15:43.408Z",
+        "reason": "User confirmed: owner chose the 'blueprint paper' sheet behind Our Products (2026-12-01) after rejecting a navy band; the grid is the Spec Sheet concept's drawing-sheet surface, used on that one section only, faint and masked at its edges."
       }
     ]
   }

@@ -3529,57 +3529,36 @@ h4,
    Showcase bands (build/spec-sheet): Products and Services lead the page
    ========================================================================== */
 
-/* Products: a full-width brand-navy band, so the white spec cards read as a
-   catalogue display. Brand navy (not the hero's night navy) marks a clear step
-   below the hero. */
+/* Products: blueprint paper. A white band with a faint engineering grid in navy
+   (a minor line every 24px, a major line every 120px) that fades out at the top
+   and bottom edges, so the white spec cards sit on a drawing sheet. The grid is a
+   background layer behind the content; it carries no information. */
 #products {
-  --focus: var(--focus-on-dark);
-  background-color: var(--navy);
-  color: var(--on-dark);
+  position: relative;
+  isolation: isolate;
+  background-color: var(--page);
 }
 
+#products::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgb(0 30 94 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 30 94 / 0.07) 1px, transparent 1px),
+    linear-gradient(rgb(0 30 94 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 30 94 / 0.035) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: center top;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #FFFFFF 18%, #FFFFFF 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #FFFFFF 18%, #FFFFFF 82%, transparent);
+  pointer-events: none;
+}
+
+/* The heading's hairline drops away; the grid already rules the sheet */
 #products .section-heading {
-  border-bottom-color: rgb(255 255 255 / 0.2);
-}
-
-#products .section-heading h2 {
-  color: var(--on-dark);
-}
-
-/* The icon tile turns over: white tile, navy drawing */
-#products .section-icon {
-  background-color: var(--on-dark);
-  color: var(--navy);
-}
-
-#products .section-meta,
-#products .slider-position {
-  color: var(--on-dark-muted);
-}
-
-#products .slider-btn {
-  color: var(--on-dark);
-}
-
-#products .slider-btn[aria-disabled="true"] {
-  opacity: 0.35;
-}
-
-/* Cards keep dark text; on the navy their white edge is enough, so no shadow
-   (a blurred shadow on a dark band reads as a glow) */
-#products .card {
-  color: var(--ink);
-  box-shadow: none;
-}
-
-#products .card:has(.card-open:focus-visible) {
-  box-shadow: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  #products .card:hover {
-    box-shadow: none;
-  }
+  border-bottom-color: transparent;
 }
 
 /* Services: the Canvas band, each service numbered 01 to 07 in the orange label
