@@ -354,7 +354,7 @@ Icons: one drawn style, inline SVG on a 24px grid with round caps and `currentCo
 ### Spec-sheet components (Concept C)
 - **Section header row:** drawn icon (30px, navy), title, Steel metadata pushed right ("7 product families · 30 product lines", "7 services · design to maintenance", "4 technology partners · 2 accreditations", "26 organizations"), 1px Hairline beneath; the metadata wraps under the title on phones.
 - **Company record (About):** a bordered definition list beside the story: Started, Incorporated, Scope, Systems, Technical support, Contractor licence, Government procurement, every value from the About copy. The collage (neutral graphite) sits beneath it.
-- **Register (Partners):** one bordered list of six rows: logo or text mark (PCAB, PhilGEPS), name and scope, statement; Schneider Electric's row carries its three certification badges.
+- **Register (Partners):** one bordered list of six rows: logo or text mark (PCAB, PhilGEPS), name and scope, statement. Schneider Electric's row lists its five certifications as text, exactly as printed on the badges (Certified Alliance System Integrator; EcoXpert Critical Power Certified; EcoStruxure Plant Certified: Control System, SCADA & Telemetry, PLC Modernization), with the badge images beside them as decoration.
 - **Client index:** a "All 26 clients, A–Z" disclosure (`<details>`) under the marquee, listing the names in columns (two on phones). A drawn chevron points down when closed and up when open (0.2s; instant under reduced motion).
 - **Pause logos:** left-aligned under the marquee, in line with the section header.
 - **Product popup (spec sheet):** left-aligned: partner logo, family name in navy, the family summary in Steel, Hardware/Software group labels over a hairline, then products as rows in a two-column grid (one column below about 940px): a 132×112 photo well on the left; the product line in navy as the lead; the description in Steel at label size; Inquire at the foot of the text, always visible. Phones use 88px wells.
@@ -363,6 +363,8 @@ Icons: one drawn style, inline SVG on a 24px grid with round caps and `currentCo
 - **Phones (600px and below):** popup products become compact rows (an 88px photo in a Canvas well on the left; name, description and Inquire on the right); register rows put the logo (96px) beside the name with the statement beneath and 44px badges; the company record keeps label and value side by side. Measured at 390px: page 9,930 → 9,337px, Partners 1,744 → 1,308px, the Energy popup 4,122 → 2,754px.
 
 - **Hover only on pointers:** every button's hover fill (Get in touch, Inquire, routes, Send, Copy address) applies only under `(hover: hover) and (pointer: fine)`, so a tap on a phone never leaves a button orange; presses still give a 97% scale.
+- **Services, desktop:** an odd last service row is centred at the width of one column instead of leaving a hole.
+- **Scrolled bar:** its background fades in (0.3s, opacity only); the padding and logo size change instantly, so no layout property animates on scroll.
 ## Do's and Don'ts
 
 ### Do:

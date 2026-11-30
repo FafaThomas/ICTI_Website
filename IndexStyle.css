@@ -324,7 +324,6 @@ button,
   align-items: center;
   gap: 24px;
   padding: 20px var(--gutter);
-  transition: padding 0.3s var(--ease-out);
 }
 
 /*Company Logo Section --Start-- */
@@ -363,7 +362,6 @@ button,
   height: var(--logo-height);
   width: auto;
   max-width: none;
-  transition: height 0.3s var(--ease-out);
 }
 
 .navbar.scrolled .CompanyLogo {
@@ -2871,4 +2869,57 @@ html.dialog-open {
   .client-index summary::after {
     transition: none;
   }
+}
+
+/* ==========================================================================
+   Polish pass (build/spec-sheet)
+   ========================================================================== */
+
+/* Schneider certifications as text: the badges beside them are too small to read */
+.register-certs {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 4px 20px;
+  margin-top: 12px;
+  font-size: var(--fs-label);
+  line-height: 1.45;
+}
+
+.register-certs li {
+  position: relative;
+  padding-left: 13px;
+}
+
+.register-certs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  background-color: var(--navy);
+}
+
+.register-badges {
+  margin-top: 12px;
+}
+
+/* Product cards: the product lines keep their distance from the footer rule */
+.card-lines {
+  margin-bottom: 16px;
+}
+
+/* Services: the odd seventh row centres instead of leaving a hole */
+@media (min-width: 901px) {
+  .service-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 8px);
+  }
+}
+
+/* Clients: the A–Z toggle sits close under the Pause control */
+.client-index {
+  margin-top: 12px;
 }
