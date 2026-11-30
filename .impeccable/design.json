@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T15:26:31.031Z",
+  "generatedAt": "2026-11-30T16:14:45.529Z",
   "title": "Design System: iControlTech Inc. Website",
   "extensions": {
     "colorMeta": {
@@ -454,12 +454,12 @@
   ],
   "narrative": {
     "northStar": "Spec Sheet",
-    "overview": "Engineers buy by product line and model number, and procurement buyers check credentials. Concept C sets that information the way a good technical catalogue does: each section opens with a header row (icon, title, and plain metadata such as \"7 product families · 30 product lines\" on the right, over a hairline); product cards are spec sheets that name their brand line and list their product lines; services are scannable rows; the four technology partners form a register; About pairs the company's story with a short company record; clients keep their marquee and gain an A–Z index.\n\nIt deliberately does not make the whole site a datasheet. The photographic hero, the About story, and Contact stay human. One mid-page navy band only: Products, chosen by the owner on 30 November 2026 to give the core offer emphasis. An earlier catalogue build (29–30 November, never committed) was rolled back because it felt bland, then too heavy, and lost the original's identity. This version keeps what worked there (model lines on cards, the register) and drops what didn't (big count figures, navy bands, a static client grid, a stock orange rule under every heading).",
+    "overview": "Engineers buy by product line and model number, and procurement buyers check credentials. Concept C sets that information the way a good technical catalogue does: each section opens with a header row (icon, title, and plain metadata such as \"7 product families · 30 product lines\" on the right, over a hairline); product cards are spec sheets that name their brand line and list their product lines; services are scannable rows; the four technology partners form a register; About pairs the company's story with a short company record; clients keep their marquee and gain an A–Z index.\n\nIt deliberately does not make the whole site a datasheet. The photographic hero, the About story, and Contact stay human. Products gets its emphasis from a blueprint sheet (a faint navy grid on white), chosen by the owner on 1 December 2026 after a navy band was tried and rejected as ugly; there are no mid-page navy bands. An earlier catalogue build (29–30 November, never committed) was rolled back because it felt bland, then too heavy, and lost the original's identity. This version keeps what worked there (model lines on cards, the register) and drops what didn't (big count figures, navy bands, a static client grid, a stock orange rule under every heading).",
     "keyCharacteristics": [
       "Section header rows: drawn icon, left-aligned title, plain metadata at right, hairline beneath.",
       "Product cards as spec sheets: image well, family name, brand line, up to four product lines, \"View N products\".",
       "A register of the four technology partners; a company record in About (accreditations live there and in the hero facts, not with the partners).",
-      "White and cool-grey bands for structure, plus one brand-navy showcase band for Products; night navy only for the hero, bar, menu and footer.",
+      "White and cool-grey bands for structure, and a blueprint-grid sheet behind Products; night navy only for the hero, bar, menu and footer.",
       "One orange action: Get in touch. Every other button is navy.",
       "The client marquee stays, with an A–Z index beneath for checking a reference."
     ],
@@ -510,7 +510,7 @@
     ],
     "donts": [
       "Don't turn counts into big-number \"hero metric\" figures.",
-      "Don't add navy bands mid-page beyond the one Products band, or set the whole page as a datasheet.",
+      "Don't add navy bands mid-page (a navy Products band was tried and rejected on 1 December 2026), or set the whole page as a datasheet.",
       "Don't add eyebrow labels above section titles; metadata sits beside the title.",
       "Don't add any fact, figure, certificate number or project that the company hasn't supplied.",
       "Don't introduce a second typeface or gradient text.",
