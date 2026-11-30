@@ -3524,3 +3524,86 @@ h4,
 .hero-text {
   max-width: 62ch;
 }
+
+/* ==========================================================================
+   Showcase bands (build/spec-sheet): Products and Services lead the page
+   ========================================================================== */
+
+/* Products: a full-width brand-navy band, so the white spec cards read as a
+   catalogue display. Brand navy (not the hero's night navy) marks a clear step
+   below the hero. */
+#products {
+  --focus: var(--focus-on-dark);
+  background-color: var(--navy);
+  color: var(--on-dark);
+}
+
+#products .section-heading {
+  border-bottom-color: rgb(255 255 255 / 0.2);
+}
+
+#products .section-heading h2 {
+  color: var(--on-dark);
+}
+
+/* The icon tile turns over: white tile, navy drawing */
+#products .section-icon {
+  background-color: var(--on-dark);
+  color: var(--navy);
+}
+
+#products .section-meta,
+#products .slider-position {
+  color: var(--on-dark-muted);
+}
+
+#products .slider-btn {
+  color: var(--on-dark);
+}
+
+#products .slider-btn[aria-disabled="true"] {
+  opacity: 0.35;
+}
+
+/* Cards keep dark text and sit on the navy with a deeper shadow */
+#products .card {
+  color: var(--ink);
+  box-shadow: 0 2px 4px rgb(4 16 44 / 0.3), 0 12px 28px rgb(4 16 44 / 0.4);
+}
+
+#products .card:has(.card-open:focus-visible) {
+  box-shadow: 0 4px 8px rgb(4 16 44 / 0.35), 0 18px 40px rgb(4 16 44 / 0.5);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #products .card:hover {
+    box-shadow: 0 4px 8px rgb(4 16 44 / 0.35), 0 18px 40px rgb(4 16 44 / 0.5);
+  }
+}
+
+/* Services: the Canvas band, each service numbered 01 to 07 in the orange label
+   style, so the list reads as a sequence from design to maintenance */
+#services {
+  background-color: var(--canvas);
+}
+
+#services .service-grid {
+  counter-reset: service;
+}
+
+#services .service-card h3::before {
+  counter-increment: service;
+  content: counter(service, decimal-leading-zero);
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--orange-text);
+}
+
+/* About moves to white, so it does not merge with the Services band; its panel
+   keeps its hairline and shadow */
+#about {
+  background-color: var(--page);
+}

@@ -181,13 +181,13 @@ components:
 
 Engineers buy by product line and model number, and procurement buyers check credentials. Concept C sets that information the way a good technical catalogue does: each section opens with a header row (icon, title, and plain metadata such as "7 product families · 30 product lines" on the right, over a hairline); product cards are spec sheets that name their brand line and list their product lines; services are scannable rows; the four technology partners form a register; About pairs the company's story with a short company record; clients keep their marquee and gain an A–Z index.
 
-It deliberately does not make the whole site a datasheet. The photographic hero, the About story, and Contact stay human, and there are no mid-page navy bands. An earlier catalogue build (29–30 November, never committed) was rolled back because it felt bland, then too heavy, and lost the original's identity. This version keeps what worked there (model lines on cards, the register) and drops what didn't (big count figures, navy bands, a static client grid, a stock orange rule under every heading).
+It deliberately does not make the whole site a datasheet. The photographic hero, the About story, and Contact stay human. One mid-page navy band only: Products, chosen by the owner on 30 November 2026 to give the core offer emphasis. An earlier catalogue build (29–30 November, never committed) was rolled back because it felt bland, then too heavy, and lost the original's identity. This version keeps what worked there (model lines on cards, the register) and drops what didn't (big count figures, navy bands, a static client grid, a stock orange rule under every heading).
 
 **Key Characteristics:**
 - Section header rows: drawn icon, left-aligned title, plain metadata at right, hairline beneath.
 - Product cards as spec sheets: image well, family name, brand line, up to four product lines, "View N products".
 - A register of the four technology partners; a company record in About (accreditations live there and in the hero facts, not with the partners).
-- White and cool-grey bands for structure; night navy only for the hero, bar, menu and footer.
+- White and cool-grey bands for structure, plus one brand-navy showcase band for Products; night navy only for the hero, bar, menu and footer.
 - One orange action: Get in touch. Every other button is navy.
 - The client marquee stays, with an A–Z index beneath for checking a reference.
 
@@ -206,7 +206,7 @@ The frontmatter keeps the original token keys so the tooling reads them: `icontr
 
 ### Neutral
 - **White** (#FFFFFF): the page and every card, register and record.
-- **Canvas** (#EEF1F6): the About and Clients bands, and the image wells in cards.
+- **Canvas** (#EEF1F6): the Services and Clients bands, and the image wells in cards.
 - **Ink** (#222222): text; 15.9:1 on white, 14.0:1 on Canvas.
 - **Steel** (#5C6370): metadata, scopes, brand lines; 6.0:1 on white, 5.3:1 on Canvas.
 - **Hairline** (#D3D9E2) and **Hairline Soft** (#E2E7EE): edges and dividers.
@@ -301,7 +301,7 @@ Icons: one drawn style, inline SVG on a 24px grid with round caps and `currentCo
 
 ### Cards / Containers
 - **Product card (spec sheet):** white, 1px Hairline edge, 6px radius, 8px inner padding, left-aligned: photo in a Canvas image well (12px padding, 4px corners), the family name in navy (a real button whose hit area covers the card), the brand line in Steel (read from the popup's partner logo, e.g. "Schneider Electric Industrial Automation"), up to four product lines with small navy square markers (three on phones; "+N more" beyond, except that a card shows every line when only one would be hidden, so it never says "+1 more"), then a navy "View N products ›" line (label size, 500) at the foot. N is counted by Products.Js from the card's own popup (3, 6, 8, 5, 3, 2, 3), and the title button is described by that line for screen readers. Hover lifts the card to 104% with a deeper shadow and nudges the chevron 3px right (pointer devices only).
-- **Service card (row):** white, 1px Hairline edge, 6px radius: a 150×120 photo in a Canvas well on the left, then the navy title, description and Inquire; two columns of rows from 901px, one below. Compact and left-aligned at 600px and below (see Layout).
+- **Service card (row):** white, 1px Hairline edge, 6px radius: a 150×120 photo in a Canvas well on the left, then a number label (01–07, CSS counter, 0.8125rem display face, Orange Text) above the navy title, description and Inquire; two columns of rows from 901px, one below. Compact and left-aligned at 600px and below (see Layout).
 - **Partner card:** no container: the logo, then its caption in Ink bold beneath (Schneider Electric, Nidec, Danfoss, Narada).
 
 ### Product Carousel (signature)
@@ -373,6 +373,7 @@ Icons: one drawn style, inline SVG on a 24px grid with round caps and `currentCo
 - **Section icon tile:** the drawn icon (24px, white, 1.6 stroke) in a 42px navy tile with 10px corners (38px on phones), before each section title.
 - **Hero actions:** Get in touch (the one orange button) and a quiet "Explore products" outline beside it (1.5px white inset ring; fills white on pointer hover). On phones both share the row and may wrap.
 - **Depth:** product cards, service rows, the record, the register and the Contact panel carry a soft two-layer navy-tinted shadow (0 1px 2px / 0 6px 18px at 6%); service rows lift 2px on pointer hover (none under reduced motion).
+- **Showcase bands:** Products sits on a full-width Navy band: white title, the icon tile turned over (white tile, navy drawing), metadata, position line and the hairline in white at 78% / 20%, white carousel arrows (disabled at 35%), white cards keeping Ink text with a deeper night-navy shadow, and focus rings in the light orange used on dark. Services sits on the Canvas band; About moves to white so the two grey areas do not merge (its panel keeps its edge and shadow).
 - **About:** on wide screens (901px and up) the honeycomb floats right and the story wraps around its hexagon outline (`shape-outside` with a polygon traced from the image's transparent edge, in percentages so it scales; 18px shape margin; the outline steps down around the caption). Story at 1.125rem, paragraphs capped at 66ch so lines stay under about 80 characters. The company record follows in the same flow as a two-column block (labels above values, each value pinned under its label; an odd last fact spans both columns) and fills the space left of the lower hexagons. On phones: story, honeycomb, record, stacked, the record keeping label and value side by side. Then a band of three colour field photos from the hero set (control room, panel work, cabinet wiring), 260px tall with 10px corners (150px on phones).
 - **About panel:** the whole of About (story, honeycomb, company record, field photos) sits in one white panel (1px Hairline, 6px radius, the soft card shadow; 36–40px padding, 24px below 900px, 20/16px on phones). Inside it the record becomes a Canvas-tinted band (4px corners, no border or shadow) whose cells have a 12px × 14px inset, and the photos drop their shadows, so there is no box inside a box. The honeycomb is 46% of the panel's width, up to 560px (260px on narrow screens), served from a 560px file (`Images/web/about/collage4-560.webp`).
 - **Team honeycomb (About):** the hexagon collage of the team at work, the section's emotional anchor ("family"), shown beside the story with the text following its edges (260px under the story on phones) with the caption "Our team, on site." in Steel. It is set in a warm brand duotone (an inline SVG filter, `#warm-duotone`: shadows Night Navy, mid-tones terracotta, highlights warm cream) with a soft navy drop shadow that follows the hexagons.
@@ -394,7 +395,7 @@ Icons: one drawn style, inline SVG on a 24px grid with round caps and `currentCo
 
 ### Don't:
 - **Don't** turn counts into big-number "hero metric" figures.
-- **Don't** add navy bands mid-page, or set the whole page as a datasheet.
+- **Don't** add navy bands mid-page beyond the one Products band, or set the whole page as a datasheet.
 - **Don't** add eyebrow labels above section titles; metadata sits beside the title.
 - **Don't** add any fact, figure, certificate number or project that the company hasn't supplied.
 - **Don't** introduce a second typeface or gradient text.
