@@ -256,7 +256,7 @@ The frontmatter keeps the original token keys so the tooling reads them: `icontr
 - **Services:** an auto-fill grid (280px minimum, 20px gap): four columns at full width. At 600px and below, compact cards in one column: a 96px photo on the left, title, description and Inquire on the right, 12px apart (the Services section went from 2,492px to 1,905px tall at 390px wide).
 - **About:** text beside the hexagon collage; stacked below 900px with the collage centred.
 - **Partners:** four columns. Schneider Electric's logo, EcoXpert and Certified Alliance in row one, Nidec, Danfoss and Narada in row two, and the certification badges spanning both rows on the right. Two columns below 900px.
-- **Clients:** the marquee, with the pause button centred under it.
+- **Clients:** the marquee, with the Pause logos button left-aligned under it and the A–Z index below that.
 - **Contact:** the white panel, routes and guidance left, details and map right; one column below 900px.
 - **Breakpoints:** 1200px, 1024px (desktop links above, hamburger below), 900px, 768px, 600px, plus `hover`/`pointer` for touch.
 
@@ -297,7 +297,7 @@ Icons: one drawn style, inline SVG on a 24px grid with round caps and `currentCo
 - **Send (form on):** filled navy, min 220px, 48px; while sending, navy at 70% with a progress cursor.
 
 ### Cards / Containers
-- **Product card (spec sheet):** white, 1px Hairline edge, 6px radius, 8px inner padding, left-aligned: photo in a Canvas image well (12px padding, 4px corners), the family name in navy (a real button whose hit area covers the card), the brand line in Steel (read from the popup's partner logo, e.g. "Schneider Electric Industrial Automation"), up to four product lines with small navy square markers (three on phones; "+N more" beyond), then a navy "View N products ›" line (label size, 500) at the foot. N is counted by Products.Js from the card's own popup (3, 6, 8, 5, 3, 2, 3), and the title button is described by that line for screen readers. Hover lifts the card to 104% with a deeper shadow and nudges the chevron 3px right (pointer devices only).
+- **Product card (spec sheet):** white, 1px Hairline edge, 6px radius, 8px inner padding, left-aligned: photo in a Canvas image well (12px padding, 4px corners), the family name in navy (a real button whose hit area covers the card), the brand line in Steel (read from the popup's partner logo, e.g. "Schneider Electric Industrial Automation"), up to four product lines with small navy square markers (three on phones; "+N more" beyond, except that a card shows every line when only one would be hidden, so it never says "+1 more"), then a navy "View N products ›" line (label size, 500) at the foot. N is counted by Products.Js from the card's own popup (3, 6, 8, 5, 3, 2, 3), and the title button is described by that line for screen readers. Hover lifts the card to 104% with a deeper shadow and nudges the chevron 3px right (pointer devices only).
 - **Service card (row):** white, 1px Hairline edge, 6px radius: a 150×120 photo in a Canvas well on the left, then the navy title, description and Inquire; two columns of rows from 901px, one below. Compact and left-aligned at 600px and below (see Layout).
 - **Partner card:** no container: the logo, then its caption in Ink bold beneath (Schneider Electric, Nidec, Danfoss, Narada).
 
@@ -355,9 +355,14 @@ Icons: one drawn style, inline SVG on a 24px grid with round caps and `currentCo
 - **Section header row:** drawn icon (30px, navy), title, Steel metadata pushed right ("7 product families · 30 product lines", "7 services · design to maintenance", "4 technology partners · 2 accreditations", "26 organizations"), 1px Hairline beneath; the metadata wraps under the title on phones.
 - **Company record (About):** a bordered definition list beside the story: Started, Incorporated, Scope, Systems, Technical support, Contractor licence, Government procurement, every value from the About copy. The collage (neutral graphite) sits beneath it.
 - **Register (Partners):** one bordered list of six rows: logo or text mark (PCAB, PhilGEPS), name and scope, statement; Schneider Electric's row carries its three certification badges.
-- **Client index:** a "All 26 clients, A–Z" disclosure (`<details>`) under the marquee, listing the names in columns.
+- **Client index:** a "All 26 clients, A–Z" disclosure (`<details>`) under the marquee, listing the names in columns (two on phones). A drawn chevron points down when closed and up when open (0.2s; instant under reduced motion).
+- **Pause logos:** left-aligned under the marquee, in line with the section header.
+- **Product popup (spec sheet):** left-aligned: partner logo, family name in navy, the family summary in Steel, Hardware/Software group labels over a hairline, then products as rows in a two-column grid (one column below about 940px): a 132×112 photo well on the left; the product line in navy as the lead; the description in Steel at label size; Inquire at the foot of the text, always visible. Phones use 88px wells.
+- **Carousel position:** Steel metadata under the row: "1–4 of 7 product families" when several cards show, "1 of 7 · Family name" when one does; it updates as the row scrolls.
+- **About on phones:** the story shows its first paragraph and a "Read the full company story" button (44px, navy outline, `aria-expanded`); the rest stays in the page and opens in place. Wider screens show the whole story. The company record and register carry the same facts at a glance.
 - **Phones (600px and below):** popup products become compact rows (an 88px photo in a Canvas well on the left; name, description and Inquire on the right); register rows put the logo (96px) beside the name with the statement beneath and 44px badges; the company record keeps label and value side by side. Measured at 390px: page 9,930 → 9,337px, Partners 1,744 → 1,308px, the Energy popup 4,122 → 2,754px.
 
+- **Hover only on pointers:** every button's hover fill (Get in touch, Inquire, routes, Send, Copy address) applies only under `(hover: hover) and (pointer: fine)`, so a tap on a phone never leaves a button orange; presses still give a 97% scale.
 ## Do's and Don'ts
 
 ### Do:

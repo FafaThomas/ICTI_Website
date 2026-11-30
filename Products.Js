@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const cards = [...document.querySelectorAll(".card")];
   const prevButton = document.querySelector(".slider-prev");
   const nextButton = document.querySelector(".slider-next");
+  const position = document.getElementById("slider-position");
   const contactSection = document.getElementById("contact");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -94,6 +95,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const atEnd = slider.scrollLeft >= slider.scrollWidth - slider.clientWidth - 2;
     prevButton.setAttribute("aria-disabled", String(atStart));
     nextButton.setAttribute("aria-disabled", String(atEnd));
+    // Plain metadata under the row: "1–4 of 7" on wide screens, "1 of 7 · Family" on phones
+    if (position && cards.length) {
+      const stepSize = cardStep() || 1;
+      const first = Math.min(cards.length, Math.round(slider.scrollLeft / stepSize) + 1);
+      const perView = Math.max(1, Math.floor((slider.clientWidth + 20) / stepSize));
+      const last = Math.min(cards.length, first + perView - 1);
+      if (first === last) {
+        const name = cards[first - 1].querySelector(".card-open");
+        position.textContent = first + " of " + cards.length + (name ? " \u00b7 " + clean(name.textContent) : "");
+      } else {
+        position.textContent = first + "\u2013" + last + " of " + cards.length + " product families";
+      }
+    }
   }
 
   function step(direction, button) {

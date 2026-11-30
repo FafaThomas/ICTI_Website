@@ -660,8 +660,10 @@ button,
   transition: background-color 0.3s;
 }
 
-.dbtn:hover {
-  background-color: var(--accent-strong);
+@media (hover: hover) and (pointer: fine) {
+  .dbtn:hover {
+    background-color: var(--accent-strong);
+  }
 }
 
 .dbtn:focus-visible {
@@ -1120,9 +1122,11 @@ html.dialog-open {
   transition: opacity 0.25s var(--ease-out), transform 0.15s var(--ease-out), background-color 0.2s;
 }
 
-.InqBtn:hover,
-.ProdInqBtn:hover {
-  background-color: var(--accent-strong);
+@media (hover: hover) and (pointer: fine) {
+  .InqBtn:hover,
+  .ProdInqBtn:hover {
+    background-color: var(--accent-strong);
+  }
 }
 
 /* Service cards keep the original reveal: pointing at a card (or focusing its link)
@@ -1547,8 +1551,10 @@ html.dialog-open {
   color: var(--on-dark);
 }
 
-.submitbtn:hover {
-  background-color: var(--accent-strong);
+@media (hover: hover) and (pointer: fine) {
+  .submitbtn:hover {
+    background-color: var(--accent-strong);
+  }
 }
 
 /* While sending: still navy, so it reads as busy rather than unavailable */
@@ -1564,10 +1570,12 @@ html.dialog-open {
   color: var(--navy);
 }
 
-.route-support:hover {
-  border-color: var(--accent-strong);
-  background-color: var(--accent-strong);
-  color: var(--on-dark);
+@media (hover: hover) and (pointer: fine) {
+  .route-support:hover {
+    border-color: var(--accent-strong);
+    background-color: var(--accent-strong);
+    color: var(--on-dark);
+  }
 }
 
 .contact-form {
@@ -2123,10 +2131,12 @@ html.dialog-open {
   transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s var(--ease-out);
 }
 
-.copy-address:hover {
-  border-color: var(--accent-strong);
-  background-color: var(--accent-strong);
-  color: var(--on-dark);
+@media (hover: hover) and (pointer: fine) {
+  .copy-address:hover {
+    border-color: var(--accent-strong);
+    background-color: var(--accent-strong);
+    color: var(--on-dark);
+  }
 }
 
 .copy-address:active {
@@ -2153,8 +2163,10 @@ html.dialog-open {
   border-radius: var(--radius-sm);
 }
 
-.dbtn:hover {
-  background-color: var(--accent-strong);
+@media (hover: hover) and (pointer: fine) {
+  .dbtn:hover {
+    background-color: var(--accent-strong);
+  }
 }
 
 /* Bands: About and Clients sit on cool grey, everything else on white */
@@ -2662,5 +2674,201 @@ html.dialog-open {
 
   .about-collage {
     width: min(160px, 50%);
+  }
+}
+
+/* ==========================================================================
+   Build pass 2 (build/spec-sheet)
+   ========================================================================== */
+
+/* Product popup as a spec sheet: left-aligned header, products as rows with the
+   photo in a well on the left, the product line as the lead, the description in
+   Steel, Inquire in the same place on every row */
+.expanded-card .Expanded-Logo {
+  margin: 0 0 8px;
+  width: 180px;
+}
+
+.Expanded-Header h3 {
+  margin: 0 56px 8px 0;
+  text-align: left;
+  color: var(--navy);
+}
+
+.Expanded-Intro {
+  max-width: 72ch;
+  margin: 0 0 20px;
+  text-align: left;
+}
+
+.Expanded-Category {
+  margin: 24px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.Expanded-Content {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+  gap: 12px;
+}
+
+.Product-Item-Card {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: start;
+  padding: 14px;
+  text-align: left;
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.Product-Item-Card > :not(img) {
+  grid-column: 2;
+}
+
+.Product-Item-Card img {
+  grid-row: 1 / span 3;
+  width: 132px;
+  height: 112px;
+  margin: 0;
+  padding: 8px;
+  background-color: var(--canvas);
+  border-radius: var(--radius-sm);
+  box-sizing: border-box;
+}
+
+.Product-Item-Card h4 {
+  margin: 0 0 6px;
+  font-size: var(--fs-body);
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.Product-Item-Card p {
+  margin-bottom: 12px;
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.Product-Item-Card .ProdInqBtn {
+  justify-self: start;
+  margin-top: 0;
+  padding: 8px 18px;
+}
+
+/* Carousel position: plain Steel metadata under the row */
+.slider-position {
+  max-width: var(--wide-width);
+  margin: 8px auto 0;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider-position:empty {
+  display: none;
+}
+
+/* A–Z client index: a drawn chevron shows whether it is open */
+.client-index summary {
+  gap: 8px;
+  list-style: none;
+}
+
+.client-index summary::-webkit-details-marker {
+  display: none;
+}
+
+.client-index summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s var(--ease-out), margin 0.2s var(--ease-out);
+}
+
+.client-index[open] summary::after {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .client-index summary:hover {
+    border-color: var(--navy);
+  }
+}
+
+/* About story toggle: phones only */
+.about-toggle {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  /* Popup rows: the phone sizes from pass 1 */
+  .Product-Item-Card {
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 14px;
+    padding: 12px;
+  }
+
+  .Product-Item-Card img {
+    width: 88px;
+    height: 88px;
+    padding: 4px;
+  }
+
+  .Product-Item-Card h4 {
+    font-size: var(--fs-small);
+  }
+
+  /* Carousel: the next card peeks in, and cards are as tall as their content */
+  .card {
+    flex-basis: 86%;
+  }
+
+  .card-slider {
+    align-items: flex-start;
+  }
+
+  .client-index ul {
+    columns: 2;
+    column-gap: 20px;
+  }
+
+  .about_text.is-collapsed > :not(:first-child) {
+    display: none;
+  }
+
+  .about-toggle {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 4px;
+    padding: 8px 18px;
+    border: 1.5px solid var(--navy);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--navy);
+    font: inherit;
+    font-size: var(--fs-label);
+    font-weight: 500;
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-index summary::after {
+    transition: none;
   }
 }

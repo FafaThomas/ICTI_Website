@@ -48,3 +48,26 @@ if (marquee && marqueeToggle) {
     loader.observe(marquee);
   }
 }
+
+// About on phones: the story after its first paragraph folds behind a button.
+// The text stays in the page (and is all there on wider screens); the company
+// record and the partner register beside it carry the same facts at a glance.
+const aboutText = document.querySelector(".about_text");
+if (aboutText && aboutText.children.length > 1) {
+  const phone = window.matchMedia("(max-width: 600px)");
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "about-toggle";
+  toggle.setAttribute("aria-controls", "about-story");
+  aboutText.id = aboutText.id || "about-story";
+  aboutText.after(toggle);
+  const setOpen = (open) => {
+    aboutText.classList.toggle("is-collapsed", !open && phone.matches);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? "Show less" : "Read the full company story";
+  };
+  let open = false;
+  toggle.addEventListener("click", () => { open = !open; setOpen(open); if (!open) { aboutText.scrollIntoView({ block: "start" }); } });
+  phone.addEventListener("change", () => setOpen(open));
+  setOpen(open);
+}
