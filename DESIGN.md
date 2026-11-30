@@ -17,6 +17,8 @@ colors:
   field-border: "#7C8794"
   tint: "#EAF2F7"
   error-red: "#C8102E"
+  action-deep: "#00577F"
+  steel-light: "#B8C4CE"
 typography:
   display:
     fontFamily: "Roboto, Arial, sans-serif"
