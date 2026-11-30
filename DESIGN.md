@@ -1,6 +1,6 @@
 ---
 name: iControlTech Inc. Website
-description: Concept C, "Spec Sheet". Technical information set like a well-made catalogue (section headers with plain metadata, product cards that list their lines, a register of partners and accreditations, a company record) inside a photographic, human page.
+description: Concept C, "Spec Sheet". Technical information set like a well-made catalogue (section headers with plain metadata, product cards that list their lines, a register of the four technology partners, a company record) inside a photographic, human page.
 colors:
   icontrol-navy: "#001E5E"
   icontrol-orange: "#CC4A00"
@@ -179,14 +179,14 @@ components:
 
 **Creative North Star: "Spec Sheet"** (Phase 3, Concept C, branch `design/concept-c-spec-sheet`)
 
-Engineers buy by product line and model number, and procurement buyers check credentials. Concept C sets that information the way a good technical catalogue does: each section opens with a header row (icon, title, and plain metadata such as "7 product families · 30 product lines" on the right, over a hairline); product cards are spec sheets that name their brand line and list their product lines; services are scannable rows; partners and accreditations form one register; About pairs the company's story with a short company record; clients keep their marquee and gain an A–Z index.
+Engineers buy by product line and model number, and procurement buyers check credentials. Concept C sets that information the way a good technical catalogue does: each section opens with a header row (icon, title, and plain metadata such as "7 product families · 30 product lines" on the right, over a hairline); product cards are spec sheets that name their brand line and list their product lines; services are scannable rows; the four technology partners form a register; About pairs the company's story with a short company record; clients keep their marquee and gain an A–Z index.
 
 It deliberately does not make the whole site a datasheet. The photographic hero, the About story, and Contact stay human, and there are no mid-page navy bands. An earlier catalogue build (29–30 November, never committed) was rolled back because it felt bland, then too heavy, and lost the original's identity. This version keeps what worked there (model lines on cards, the register) and drops what didn't (big count figures, navy bands, a static client grid, a stock orange rule under every heading).
 
 **Key Characteristics:**
 - Section header rows: drawn icon, left-aligned title, plain metadata at right, hairline beneath.
 - Product cards as spec sheets: image well, family name, brand line, up to four product lines, "View N products".
-- A register for four partners and two accreditations; a company record beside the About story.
+- A register of the four technology partners; a company record in About (accreditations live there and in the hero facts, not with the partners).
 - White and cool-grey bands for structure; night navy only for the hero, bar, menu and footer.
 - One orange action: Get in touch. Every other button is navy.
 - The client marquee stays, with an A–Z index beneath for checking a reference.
@@ -388,7 +388,7 @@ Icons: one drawn style, inline SVG on a 24px grid with round caps and `currentCo
 ### Do:
 - **Do** open every section with the header row: icon, title, plain metadata, hairline.
 - **Do** list product lines on product cards, read from each card's own popup, so nothing can drift.
-- **Do** present partners and accreditations as one register, with each statement in the company's own wording.
+- **Do** present the technology partners as one register, with each statement in the company's own wording; keep accreditations (PCAB, PhilGEPS) out of it.
 - **Do** keep the hero, the About story and Contact human: photographs and prose.
 - **Do** keep every action visible at rest, and give everything that moves a way to stop and a reduced-motion version.
 - **Do** show equipment photos whole (`object-fit: contain`) in their image wells.
