@@ -3417,3 +3417,110 @@ h4,
     cursor: default;
   }
 }
+
+/* ==========================================================================
+   About: the story wraps around the honeycomb (build/spec-sheet)
+   ========================================================================== */
+
+/* Wide screens: the honeycomb floats right and the story follows its hexagon
+   outline, so there is no box of white space between them. The outline is a
+   polygon traced from the image's transparent edge, in percentages, so it scales
+   with the honeycomb. The company record joins the flow as a two-column block and
+   fills the space left of the lower hexagons. */
+@media (min-width: 901px) {
+  .about-panel .about-content {
+    display: flow-root;
+  }
+
+  .about-panel .about-honeycomb {
+    position: relative;
+    float: right;
+    width: min(46%, 560px);
+    margin: 0 0 36px 24px;
+    shape-outside: polygon(100% 0%, 12.1% 0%, 6.8% 4.9%, 4.9% 6.7%, 2.9% 8.3%, 1% 10.1%, 0.7% 11.7%, 4.2% 15%, 6.2% 16.6%, 11.7% 21.7%, 11.1% 23.3%, 9.1% 24.9%, 3.6% 30%, 0% 33.4%, 2% 35%, 7.2% 39.9%, 9.1% 41.7%, 11.1% 43.3%, 11.4% 45.1%, 6.2% 50%, 4.2% 51.6%, 0.7% 54.9%, 1.3% 56.7%, 4.9% 60.1%, 6.8% 61.7%, 12.1% 66.6%, 10.4% 68.4%, 6.8% 71.7%, 4.9% 73.3%, 1.3% 76.7%, 1.3% 78.3%, 3.3% 80%, 5.2% 81.6%, 10.7% 86.8%, 12.4% 88.3%, 37.8% 89.9%, 39.7% 91.7%, 41.7% 93.3%, 47.2% 98.4%, 48.9% 100%, 38% 100%, 38% calc(100% + 30px), 100% calc(100% + 30px)) border-box;
+    shape-margin: 18px;
+  }
+
+  .about-panel .about-honeycomb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+  /* The caption hangs under the bottom hexagon, outside the float's box, so the
+     outline percentages measure the image alone; the outline's last step reaches
+     down around the caption (inside the float's bottom margin) to keep text off it */
+  .about-panel .about-honeycomb figcaption {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 38%;
+    margin-top: 6px;
+  }
+
+  .about-panel .about_text {
+    max-width: none;
+    font-size: 1.125rem;
+  }
+
+  /* Lines that pass the honeycomb keep a readable measure */
+  .about-panel .about_text p {
+    max-width: 66ch;
+  }
+
+  .about-panel .record--strip {
+    width: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 24px 0 0;
+  }
+
+  .about-panel .record--strip > div:nth-child(-n + 4) {
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .about-panel .record--strip > div:nth-child(-n + 2) {
+    border-top: 0;
+  }
+
+  .about-panel .record--strip > div:not(:nth-child(4n + 1)) {
+    border-left: 0;
+  }
+
+  .about-panel .record--strip > div:nth-child(even) {
+    border-left: 1px solid var(--border-soft);
+  }
+
+  /* An odd last fact spans both columns */
+  .about-panel .record--strip > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Narrow screens: story, honeycomb, then the record (the markup puts the figure
+   first so the float can wrap on wide screens) */
+@media (max-width: 900px) {
+  .about-panel .about-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-panel .about-honeycomb {
+    order: 2;
+  }
+
+  .about-panel .record--strip {
+    order: 3;
+    margin-top: 28px;
+  }
+}
+
+/* Company record: each value sits right under its label, whatever the row height */
+.record--strip > div {
+  align-content: start;
+}
+
+/* Hero sentence: a readable measure at every width */
+.hero-text {
+  max-width: 62ch;
+}
