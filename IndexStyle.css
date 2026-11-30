@@ -3565,19 +3565,20 @@ h4,
   opacity: 0.35;
 }
 
-/* Cards keep dark text and sit on the navy with a deeper shadow */
+/* Cards keep dark text; on the navy their white edge is enough, so no shadow
+   (a blurred shadow on a dark band reads as a glow) */
 #products .card {
   color: var(--ink);
-  box-shadow: 0 2px 4px rgb(4 16 44 / 0.3), 0 12px 28px rgb(4 16 44 / 0.4);
+  box-shadow: none;
 }
 
 #products .card:has(.card-open:focus-visible) {
-  box-shadow: 0 4px 8px rgb(4 16 44 / 0.35), 0 18px 40px rgb(4 16 44 / 0.5);
+  box-shadow: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
   #products .card:hover {
-    box-shadow: 0 4px 8px rgb(4 16 44 / 0.35), 0 18px 40px rgb(4 16 44 / 0.5);
+    box-shadow: none;
   }
 }
 
