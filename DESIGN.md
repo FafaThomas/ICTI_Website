@@ -356,6 +356,7 @@ Icons: one drawn style, inline SVG on a 24px grid with round caps and `currentCo
 - **Company record (About):** a bordered definition list beside the story: Started, Incorporated, Scope, Systems, Technical support, Contractor licence, Government procurement, every value from the About copy. The collage (neutral graphite) sits beneath it.
 - **Register (Partners):** one bordered list of six rows: logo or text mark (PCAB, PhilGEPS), name and scope, statement; Schneider Electric's row carries its three certification badges.
 - **Client index:** a "All 26 clients, A–Z" disclosure (`<details>`) under the marquee, listing the names in columns.
+- **Phones (600px and below):** popup products become compact rows (an 88px photo in a Canvas well on the left; name, description and Inquire on the right); register rows put the logo (96px) beside the name with the statement beneath and 44px badges; the company record keeps label and value side by side. Measured at 390px: page 9,930 → 9,337px, Partners 1,744 → 1,308px, the Energy popup 4,122 → 2,754px.
 
 ## Do's and Don'ts
 

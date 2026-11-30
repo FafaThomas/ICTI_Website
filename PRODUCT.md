@@ -76,7 +76,7 @@ iControlTech is a certified system integrator that covers automation and power/e
   - full logo: `Images/Company Logo/Logo Green Lit.png`
   - short mark: `Images/Company Logo/iCTI ShortLogo.png`
 - **Tagline:** "Enabling business to stay ahead through Innovation."
-- **Look:** stay close to the original live design at icontroltech.com: the orange ribbon, the gray photo hero with the navy button, centred headings with their icons. The owner said on 30 November 2026: "I don't want to move away too much from the original design." Improvements go under the hood first; visible departures are proposed before they are built (see [DESIGN.md](DESIGN.md)).
+- **Look:** Concept C, "Spec Sheet" (see [DESIGN.md](DESIGN.md)). On 30 November 2026 the owner first asked to stay close to the original live design, then, after comparing three working concepts, chose C: technical information set like a catalogue inside a photographic, human page. Large visible departures are still proposed before they are built.
 - **Voice:** professional and technical. Copy names real product lines, model numbers and standards instead of generic marketing claims.
 - **Experience:** the site should communicate precision, reliability, engineering excellence and technological sophistication. Motion and interaction carry this too: purposeful, precise and restrained, never decorative for its own sake (see [docs/DESIGN-WORKFLOW.md](docs/DESIGN-WORKFLOW.md)).
 - **Sign-off:** this is a live company site, so new claims, figures or changes to factual copy need the company's sign-off.

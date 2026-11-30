@@ -2571,3 +2571,95 @@ html.dialog-open {
     gap: 2px;
   }
 }
+
+/* ==========================================================================
+   Build pass 1 (build/spec-sheet): phones carry the same content in less height
+   ========================================================================== */
+@media (max-width: 600px) {
+  /* Popup products as compact rows: photo left, name, description and Inquire right */
+  .Product-Item-Card {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
+    padding: 12px;
+    text-align: left;
+  }
+
+  .Product-Item-Card > :not(img) {
+    grid-column: 2;
+  }
+
+  .Product-Item-Card img {
+    grid-row: 1 / span 3;
+    width: 88px;
+    height: 88px;
+    margin: 0;
+    padding: 4px;
+    background-color: var(--canvas);
+    border-radius: var(--radius-sm);
+  }
+
+  .Product-Item-Card h4 {
+    margin: 0 0 4px;
+    font-size: var(--fs-small);
+  }
+
+  .Product-Item-Card p {
+    margin-bottom: 10px;
+    font-size: var(--fs-label);
+    line-height: 1.5;
+  }
+
+  .Product-Item-Card .ProdInqBtn {
+    justify-self: start;
+    padding: 8px 16px;
+  }
+
+  .Expanded-Content {
+    gap: 10px;
+  }
+
+  /* Register: logo beside the name, the statement beneath, smaller badges */
+  .register-row {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 8px 14px;
+    padding: 16px;
+  }
+
+  .register-mark {
+    height: 40px;
+  }
+
+  .register-mark img {
+    max-height: 36px;
+  }
+
+  .register-mark--text {
+    font-size: 1rem;
+  }
+
+  .register-detail {
+    grid-column: 1 / -1;
+  }
+
+  .register-badges {
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .register-badges img {
+    height: 44px;
+  }
+
+  /* Company record: label and value side by side */
+  .record > div {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 10px;
+    padding: 9px 12px;
+  }
+
+  .about-collage {
+    width: min(160px, 50%);
+  }
+}
