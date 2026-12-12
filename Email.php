@@ -45,7 +45,7 @@ function respond(int $status, bool $ok, string $message, array $errors = []): vo
         . '<style>body{font-family:Roboto,Arial,sans-serif;color:#333;max-width:36rem;margin:15vh auto;padding:0 16px;line-height:1.6}'
         . 'a{color:#001E5E;font-weight:700}</style></head><body>'
         . '<p>' . $text . '</p>' . $list
-        . '<p><a href="Index.html#contact">Back to the contact page</a></p></body></html>';
+        . '<p><a href="index.html#contact">Back to the contact page</a></p></body></html>';
     exit;
 }
 

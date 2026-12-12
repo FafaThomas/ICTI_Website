@@ -43,7 +43,7 @@ iControlTech is a certified system integrator that covers automation and power/e
 ## Capabilities and Constraints
 
 **Structure**
-- A single-page static site: `Index.html`, `IndexStyle.css` and small vanilla JS files (`Header.Js`, `Products.Js`, `ContactForm.Js`, `IndexPage.Js`, `map.js`). There is no framework and no build step.
+- A single-page static site: `index.html`, `IndexStyle.css` and small vanilla JS files (`Header.Js`, `Products.Js`, `ContactForm.Js`, `IndexPage.Js`, `map.js`). There is no framework and no build step.
 - Roboto is self-hosted (`assets/fonts/`). Images are served as WebP copies from `Images/web/`.
 - **Sections (the original order):**
   - Hero, with a facts row

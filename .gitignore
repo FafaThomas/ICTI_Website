@@ -1,5 +1,5 @@
 # Files the website never needs at run time: generated reports, captures, caches,
-# per-machine settings and secrets. The site itself (Index.html, CSS, JS, Email.php,
+# per-machine settings and secrets. The site itself (index.html, CSS, JS, Email.php,
 # Images/, Images/web/, assets/fonts/) and the design docs stay in git.
 
 # --- Impeccable (design tooling) ---------------------------------------------

@@ -4,7 +4,7 @@
  *
  * Copy it to icti-mail-config.php in the folder ABOVE the web root (so no browser
  * can fetch it), or put it anywhere and point the ICTI_MAIL_CONFIG environment
- * variable at it. Then set data-form="on" on .contact-area in Index.html.
+ * variable at it. Then set data-form="on" on .contact-area in index.html.
  */
 return [
     // The company address the messages are sent from. Use one the server is allowed to send as.

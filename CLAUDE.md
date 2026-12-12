@@ -1,6 +1,6 @@
 # iControlTech website: notes for agents
 
-A static company site: `Index.html`, `IndexStyle.css`, vanilla JS (`Header.Js`, `Products.Js`, `ContactForm.Js`, `map.js`, `IndexPage.Js`) and one PHP form handler (`Email.php`). There is no build step and no package manager.
+A static company site: `index.html`, `IndexStyle.css`, vanilla JS (`Header.Js`, `Products.Js`, `ContactForm.Js`, `map.js`, `IndexPage.Js`) and one PHP form handler (`Email.php`). There is no build step and no package manager.
 
 Before building or changing UI, read:
 1. [PRODUCT.md](PRODUCT.md): audience, brand commitments, and facts that must not be invented
